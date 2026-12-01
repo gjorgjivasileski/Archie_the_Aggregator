@@ -1,9 +1,84 @@
 {
   "posts": [
     {
-    "SN": "X",
-    "postURL": "https://x.com/SpaceX/status/2121684113526858011",
-    "category": "Space"
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@warriors/post/DgWjApqEksi",
+      "category": "Sport"
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@corbinleach/post/DgYRLOgllnr",
+      "category": "Art"
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@instapagejoanie/post/DgWfkAUFYds",
+      "category": "Satire"
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@esoastronomy/117704547996928491",
+      "category": "Space"
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@Richard_Littler/117705085705961814",
+      "category": "Art"
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@bagder/117704803839786166",
+      "category": "IT"
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/corti.com/post/3n3efc72vuj2y",
+      "category": "IT"
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/rfksbrainworm.bsky.social/post/3n3hztkpsrc2o",
+      "category": "Satire"
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/olaren.dev/post/3n3hwiyppfk22",
+      "category": "IT"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/kmcnam1/status/2127482945237835859",
+      "category": "IT"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/alexinexxx/status/2127501014878056449",
+      "category": "Satire"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/rsa/status/2127481632961782009",
+      "category": "Satire"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/Bombadiluss/status/2127361331619668435",
+      "category": "Art"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/GandaIfHardcore/status/2127423083648635366",
+      "category": "Art"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/skdh/status/2127432478948278610",
+      "category": "Space"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/SpaceX/status/2121684113526858011",
+      "category": "Space"
     },
     {
       "SN": "X",
@@ -331,7 +406,7 @@
       "category": "Art"
     },
     {
-      "SN": "Mastodon", 
+      "SN": "Mastodon",
       "postURL":"https://mastodon.social/@scalzi/117633898351957229",
       "category": "Satire"
     },
