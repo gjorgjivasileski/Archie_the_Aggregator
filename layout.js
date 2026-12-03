@@ -12,7 +12,7 @@ export function createMasonry(feed, getCards, mobile) {
     cancelAnimationFrame(scheduled);
     scheduled = 0;
     const cards = getCards();
-    if (mobile.matches || !cards.length) {
+    if (!cards.length) {
       feed.classList.remove('is-masonry');
       feed.style.removeProperty('height');
       feed.style.removeProperty('--column-width');
@@ -22,7 +22,8 @@ export function createMasonry(feed, getCards, mobile) {
     const width = feed.getBoundingClientRect().width;
     const gap = parseFloat(getComputedStyle(feed).columnGap);
     const minimumWidth = 19 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const columns = Math.max(1, Math.floor((width + gap) / (minimumWidth + gap)));
+    // Mobile keeps two compact columns; larger screens use the available width.
+    const columns = mobile.matches ? 2 : Math.max(1, Math.floor((width + gap) / (minimumWidth + gap)));
     const columnWidth = (width - gap * (columns - 1)) / columns;
     feed.classList.add('is-masonry');
     feed.style.setProperty('--column-width', `${columnWidth}px`);

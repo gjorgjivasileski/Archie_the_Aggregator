@@ -1,5 +1,5 @@
-import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=posts-json-20261022';
-import { createMasonry } from './layout.js?v=batches-20261013';
+import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=mobile-20261203';
+import { createMasonry } from './layout.js?v=mobile-20261203';
 import { enableGrabScroll } from './navigation.js';
 import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=controls-20261025';
 import { createFeedButtons } from './Buttons/feed-buttons.js?v=buttons-20261029';

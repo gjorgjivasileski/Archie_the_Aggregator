@@ -96,7 +96,9 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   .card-stage[data-interactive="true"] .post-card { cursor: auto; }
   body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select: none !important; }
 }
-.embed-mount { width: 100%; min-width: 0; overflow: hidden; border-radius: var(--card-radius); color-scheme: light; }
+.embed-mount { width: 100%; min-width: 0; height: var(--embed-height, auto); overflow: hidden; border-radius: var(--card-radius); color-scheme: light; }
+/* Keep native embeds at a usable internal width, then fit the complete card. */
+.embed-viewport { width: var(--embed-width, 100%); transform: scale(var(--embed-scale, 1)); transform-origin: top left; }
 .embed-mount iframe { display: block; width: 100%; border: 0; }
 /* Some Mastodon servers use dark text on a transparent embed canvas. */
 .post-card[data-network="mastodon"] .embed-mount { background-color: #fff; }
@@ -120,10 +122,6 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .placeholder-message { margin: 0; color: #8da4b7; font-size: .8rem; line-height: 1.5; }
 .original-link { font-size: .8rem; text-underline-offset: .25em; }
 .post-card[data-state="unavailable"] .placeholder-lines { display: none; }
-/* Threads doesn't consistently report a new height after a width change.
-   A stable inner viewport keeps its native content and videos uncropped. */
-.post-card[data-network="threads"] .embed-mount { height: calc(var(--embed-height, 400px) * var(--embed-scale, 1)); }
-.post-card[data-network="threads"] iframe { width: 384px; height: var(--embed-height, 400px); transform: scale(var(--embed-scale, 1)); transform-origin: top left; }
 .site-footer { display: flex; align-items: center; justify-content: center; gap: .65rem; margin-top: 3rem; padding-block: 1rem; color: #7f94a6; font-size: .72rem; text-align: center; }
 .footer-spark { color: #8fbbdb; font-size: 1.2rem; }
 
@@ -149,11 +147,21 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .filter-status { min-height: 2.9em; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #9abed329; }
 
 @media (max-width: 700px) {
-  :root { --page-gutter: 1rem; --card-gap: 1.5rem; --fade-duration: 325ms; }
-  .intro { max-width: 550px; margin-inline: auto; padding-block: 2.25rem 1.75rem; }
+  :root { --page-gutter: 1rem; --card-gap: .35rem; --fade-duration: 325ms; }
+  html { scroll-padding-bottom: var(--mobile-toolbar-clearance, 6rem); }
+  body { padding-bottom: var(--mobile-toolbar-clearance, 6rem); }
+  .demo {
+    --page-gutter: .35rem;
+    padding-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  }
+  .intro { max-width: none; padding: 1rem .65rem; }
   .eyebrow { font-size: .56rem; }
   .description { font-size: .82rem; }
-  .card-stage { grid-template-columns: minmax(0, 1fr); max-width: 550px; margin-inline: auto; }
+  .card-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin-inline: 0; }
+  .embed-placeholder { min-height: 12rem; gap: .6rem; padding: .75rem; }
+  .original-link { overflow-wrap: anywhere; }
+  .feed-message { padding-inline: .65rem; }
   .site-footer { margin-top: 2rem; font-size: .65rem; }
   .help-heading { flex-direction: column; gap: 1.5rem; padding-block: 2.25rem 2rem; }
   .help-item { grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding-block: 1.5rem; scroll-margin-top: 5.5rem; }
