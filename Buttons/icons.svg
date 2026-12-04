@@ -48,6 +48,22 @@
     <path d="M4 4h10l10 10-10 10L4 14V4Z"/>
     <circle cx="9" cy="9" r="1.5"/><path d="M13 15h5"/>
   </symbol>
+  <symbol id="date-day" viewBox="0 0 28 28">
+    <circle cx="14" cy="14" r="9"/>
+    <path d="M14 8v6l4 2M14 2v1m0 22v1M2 14h1m22 0h1"/>
+  </symbol>
+  <symbol id="date-week" viewBox="0 0 28 28">
+    <rect x="4" y="5" width="20" height="20" rx="2"/>
+    <path d="M8 3v4m12-4v4M4 10h20M10 13h8l-5 8"/>
+  </symbol>
+  <symbol id="date-month" viewBox="0 0 28 28">
+    <rect x="4" y="5" width="20" height="20" rx="2"/>
+    <path d="M8 3v4m12-4v4M4 10h20M8 13h3a2 2 0 0 1 0 4H9m2 0a2 2 0 0 1 0 4H8"/>
+    <rect x="16" y="13" width="4" height="8" rx="2"/>
+  </symbol>
+  <symbol id="date-all" viewBox="0 0 28 28">
+    <path d="M14 14c-3-4-5-6-7-5-5 1-5 9 0 10 2 1 4-1 7-5s5-6 7-5c5 1 5 9 0 10-2 1-4-1-7-5Z"/>
+  </symbol>
   <symbol id="x" viewBox="0 0 28 28">
     <path d="M5 4h5l13 20h-5L5 4ZM22 4l-8 10M6 24l8-10"/>
   </symbol>

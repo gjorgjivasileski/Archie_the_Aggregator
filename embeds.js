@@ -1,4 +1,4 @@
-// Only the URL, network, and native embed container are managed here.
+// Post metadata and the native embed container are managed here.
 // Post bodies, media, links, and counts stay inside the networks' own views.
 const NETWORKS = {
   x: { name: 'X' },
@@ -31,7 +31,15 @@ export function parsePosts(data) {
     // The declared network must match the URL used for the native embed.
     if (!post || entry.SN.trim().toLowerCase() !== post.network) skipped++;
     else if (posts.has(post.key)) duplicates++;
-    else posts.set(post.key, { ...post, category: entry.category.trim() });
+    else {
+      const undated = entry.Date == null || (typeof entry.Date === 'string' && !entry.Date.trim());
+      const publishedAt = typeof entry.Date === 'string' ? Date.parse(entry.Date) : NaN;
+      posts.set(post.key, {
+        ...post, category: entry.category.trim(),
+        publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
+        undated,
+      });
+    }
   }
   return { posts: [...posts.values()], skipped, duplicates };
 }

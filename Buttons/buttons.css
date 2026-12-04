@@ -122,9 +122,9 @@ button { font: inherit; }
 .filter-shortcut:disabled { opacity: .55; cursor: default; }
 .filter-options { display: flex; flex-wrap: wrap; gap: .75rem; }
 .filter-button { justify-content: flex-start; min-width: 9rem; }
-.category-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.category-options .filter-button { min-width: 0; }
-.category-options .control-label { min-width: 0; overflow-wrap: anywhere; }
+.category-options, .date-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:is(.category-options, .date-options) .filter-button { min-width: 0; }
+:is(.category-options, .date-options) .control-label { min-width: 0; overflow-wrap: anywhere; }
 
 @media (min-width: 701px) and (max-width: 900px) {
   .toolbar .control-label { display: none; }
@@ -164,7 +164,7 @@ button { font: inherit; }
   .control-button { min-width: 2.75rem; min-height: 2.75rem; padding: .6rem; }
   .control-button .control-label { display: none; }
   .filter-button { justify-content: center; min-width: 3.25rem; min-height: 3.25rem; }
-  .category-options { gap: .5rem; }
+  .category-options, .date-options { gap: .5rem; }
   .help-symbol { width: 3rem; height: 3rem; }
   .help-symbol svg { width: 1.75rem; height: 1.75rem; }
 }
