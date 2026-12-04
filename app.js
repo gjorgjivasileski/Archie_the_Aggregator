@@ -1,13 +1,15 @@
-import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=posts-json-20261022';
-import { createMasonry } from './layout.js?v=batches-20261013';
+import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=undated-posts-20261204';
+import { createMasonry } from './layout.js?v=mobile-20261203';
 import { enableGrabScroll } from './navigation.js';
-import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=controls-20261025';
+import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=undated-posts-20261204';
 import { createFeedButtons } from './Buttons/feed-buttons.js?v=buttons-20261029';
 
 const feed = document.querySelector('#feed');
 const controls = createFeedButtons({ onInteract: setInteraction, onShuffle: shufflePosts });
 const message = document.querySelector('#feed-message');
 const announcement = document.querySelector('#shuffle-status');
+const feedIntro = document.querySelector('#feed-intro');
+const feedCount = document.querySelector('#feed-count');
 const quoteSection = document.querySelector('#quote');
 const quoteAuthor = document.querySelector('#quote-author');
 const quoteText = document.querySelector('#quote-text');
@@ -73,15 +75,30 @@ function showNextBatch() {
   cards.forEach(card => cardObserver.observe(card.element));
 }
 
-function refreshFilters() {
-  if (!postsLoaded || shuffling) return;
+function updateFilterPool() {
   const filters = readFilters();
   const signature = JSON.stringify(filters);
-  if (signature === activeFilters) return;
+  const matchingPosts = filterPosts(sourcePosts, filters);
+  // Rolling date ranges can expire even when the saved selection hasn't changed.
+  if (signature === activeFilters && matchingPosts.length === allPosts.length
+    && matchingPosts.every((post, index) => post.key === allPosts[index].key)) return false;
   activeFilters = signature;
-  allPosts = filterPosts(sourcePosts, filters);
+  allPosts = matchingPosts;
   unseenPosts = shuffledCopy(allPosts);
+  return true;
+}
+
+function refreshFilters() {
+  if (!postsLoaded || shuffling || !updateFilterPool()) return;
   showNextBatch();
+  updateFeedStatus();
+}
+
+function updateFeedStatus() {
+  const count = allPosts.length;
+  feedCount.textContent = `${count.toLocaleString()} ${count === 1 ? 'post' : 'posts'}`;
+  feedCount.hidden = false;
+  feedIntro.hidden = false;
   controls.setAvailable(allPosts.length);
   message.hidden = false;
   if (!sourcePosts.length) {
@@ -100,6 +117,10 @@ function refreshFilters() {
 
 // Restore the selection even when Back returns a cached feed, or another tab changes it.
 window.addEventListener('pageshow', refreshFilters);
+window.addEventListener('focus', refreshFilters);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshFilters();
+});
 window.addEventListener('storage', event => {
   if (event.key === null || event.key === FILTER_STORAGE_KEY) refreshFilters();
 });
@@ -143,6 +164,7 @@ function showRandomQuote() {
   quoteAuthor.textContent = currentQuote.author;
   quoteText.textContent = currentQuote.text;
   quoteSection.hidden = false;
+  feedIntro.hidden = false;
 }
 
 function updatePositions() {
@@ -184,7 +206,9 @@ async function shufflePosts() {
   try {
     await fade(true);
     showRandomQuote();
+    updateFilterPool();
     showNextBatch();
+    updateFeedStatus();
     if (!reducedMotion.matches) await pause(50);
     await fade(false);
     announcement.textContent = `Showing ${cards.length} posts. Shuffle ${++shuffleCount}.`;

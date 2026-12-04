@@ -122,9 +122,9 @@ button { font: inherit; }
 .filter-shortcut:disabled { opacity: .55; cursor: default; }
 .filter-options { display: flex; flex-wrap: wrap; gap: .75rem; }
 .filter-button { justify-content: flex-start; min-width: 9rem; }
-.category-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.category-options .filter-button { min-width: 0; }
-.category-options .control-label { min-width: 0; overflow-wrap: anywhere; }
+.category-options, .date-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:is(.category-options, .date-options) .filter-button { min-width: 0; }
+:is(.category-options, .date-options) .control-label { min-width: 0; overflow-wrap: anywhere; }
 
 @media (min-width: 701px) and (max-width: 900px) {
   .toolbar .control-label { display: none; }
@@ -132,19 +132,40 @@ button { font: inherit; }
 }
 
 @media (max-width: 700px) {
-  :root { --button-gap: .4rem; }
-  .toolbar { transition: transform 220ms ease; }
-  .toolbar.is-hidden:not(:has(:focus-visible)) { transform: translateY(-105%); }
-  .toolbar-inner { min-height: 4.5rem; }
+  :root {
+    --button-gap: .4rem;
+    --mobile-toolbar-clearance: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  /* Only the buttons float over the feed; the spaces between them stay scrollable. */
+  .toolbar {
+    position: fixed;
+    top: auto;
+    bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+    left: max(.5rem, env(safe-area-inset-left, 0px));
+    right: max(.5rem, env(safe-area-inset-right, 0px));
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+  .toolbar-inner {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 0;
+    justify-content: center;
+    padding: 0;
+  }
+  .toolbar-navigation { margin-right: 0; }
+  .toolbar .control-button {
+    width: clamp(2.75rem, 12vw, 3.25rem);
+    height: clamp(2.75rem, 12vw, 3.25rem);
+    pointer-events: auto;
+  }
   .control-button { min-width: 2.75rem; min-height: 2.75rem; padding: .6rem; }
   .control-button .control-label { display: none; }
   .filter-button { justify-content: center; min-width: 3.25rem; min-height: 3.25rem; }
-  .category-options { gap: .5rem; }
+  .category-options, .date-options { gap: .5rem; }
   .help-symbol { width: 3rem; height: 3rem; }
   .help-symbol svg { width: 1.75rem; height: 1.75rem; }
 }
 
-@media (max-width: 319px) {
-  .toolbar-inner { flex-wrap: wrap; }
-  .toolbar-actions { margin-left: auto; }
-}

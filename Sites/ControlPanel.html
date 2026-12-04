@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0d141d">
-  <meta name="description" content="Choose the categories and social networks in your Archie feed.">
+  <meta name="description" content="Choose the categories, social networks, and date range in your Archie feed.">
   <title>Control Panel — Archie</title>
   <link rel="canonical" href="https://aggregate.mk/Sites/ControlPanel.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Archie">
   <meta property="og:title" content="Control Panel — Archie">
-  <meta property="og:description" content="Choose the categories and social networks in your Archie feed.">
+  <meta property="og:description" content="Choose the categories, social networks, and date range in your Archie feed.">
   <meta property="og:url" content="https://aggregate.mk/Sites/ControlPanel.html">
   <meta property="og:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -20,14 +20,14 @@
   <meta property="og:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Control Panel — Archie">
-  <meta name="twitter:description" content="Choose the categories and social networks in your Archie feed.">
+  <meta name="twitter:description" content="Choose the categories, social networks, and date range in your Archie feed.">
   <meta name="twitter:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <link rel="icon" href="../Buttons/favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=buttons-20261029">
-  <link rel="stylesheet" href="../Buttons/buttons.css?v=tools-highlight-20261029">
-  <script type="module" src="../Buttons/toolbar.js?v=tools-highlight-20261029"></script>
-  <script type="module" src="../Buttons/filter-buttons.js?v=buttons-20261029"></script>
+  <link rel="stylesheet" href="../styles.css?v=aligned-content-20261204">
+  <link rel="stylesheet" href="../Buttons/buttons.css?v=date-filter-20261204">
+  <script type="module" src="../Buttons/toolbar.js?v=mobile-20261203"></script>
+  <script type="module" src="../Buttons/filter-buttons.js?v=undated-posts-20261204"></script>
 </head>
 <body>
   <a class="skip-link" href="#filters">Skip to filters</a>
@@ -61,7 +61,7 @@
       <div>
         <p class="eyebrow"><span aria-hidden="true"></span>Archie / Your feed</p>
         <h1>Control Panel</h1>
-        <p class="description">Choose your categories and social networks. A post must match one selection from each group.</p>
+        <p class="description">Choose your categories, social networks, and date range. A post must match all three filters.</p>
       </div>
     </div>
 
@@ -104,6 +104,28 @@
             <span class="control-label">Threads</span>
           </button>
         </div>
+      </fieldset>
+      <fieldset class="filter-group" aria-labelledby="date-label" aria-describedby="date-description">
+        <legend id="date-label">Date</legend>
+        <div class="filter-options date-options" id="date-options">
+          <button class="control-button filter-button" type="button" data-date-range="day" aria-label="Last day" title="Last day — past 24 hours" aria-pressed="false" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-day"/></svg>
+            <span class="control-label">Last day</span>
+          </button>
+          <button class="control-button filter-button" type="button" data-date-range="week" aria-label="Last week" title="Last week — past 7 days" aria-pressed="false" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-week"/></svg>
+            <span class="control-label">Last week</span>
+          </button>
+          <button class="control-button filter-button" type="button" data-date-range="month" aria-label="Last month" title="Last month — past 30 days" aria-pressed="false" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-month"/></svg>
+            <span class="control-label">Last month</span>
+          </button>
+          <button class="control-button filter-button" type="button" data-date-range="all" aria-label="All Time" title="All Time — any publication date" aria-pressed="true" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-all"/></svg>
+            <span class="control-label">All Time</span>
+          </button>
+        </div>
+        <p class="filter-description" id="date-description">Choose one range: the past 24 hours, 7 days, 30 days, or All Time.</p>
       </fieldset>
       <fieldset class="filter-group" aria-labelledby="category-label">
         <legend>

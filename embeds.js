@@ -1,4 +1,4 @@
-// Only the URL, network, and native embed container are managed here.
+// Post metadata and the native embed container are managed here.
 // Post bodies, media, links, and counts stay inside the networks' own views.
 const NETWORKS = {
   x: { name: 'X' },
@@ -10,7 +10,9 @@ const NETWORKS = {
 const frameRecords = new Set();
 const handleRequests = new Map();
 const EMBED_TIMEOUT = 25000;
+const MIN_EMBED_WIDTH = 320;
 const THREADS_WIDTH = 384;
+const compactFeed = matchMedia('(max-width: 700px)');
 let twitterRequest;
 let nextId = 0;
 
@@ -29,7 +31,15 @@ export function parsePosts(data) {
     // The declared network must match the URL used for the native embed.
     if (!post || entry.SN.trim().toLowerCase() !== post.network) skipped++;
     else if (posts.has(post.key)) duplicates++;
-    else posts.set(post.key, { ...post, category: entry.category.trim() });
+    else {
+      const undated = entry.Date == null || (typeof entry.Date === 'string' && !entry.Date.trim());
+      const publishedAt = typeof entry.Date === 'string' ? Date.parse(entry.Date) : NaN;
+      posts.set(post.key, {
+        ...post, category: entry.category.trim(),
+        publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
+        undated,
+      });
+    }
   }
   return { posts: [...posts.values()], skipped, duplicates };
 }
@@ -73,7 +83,7 @@ export function createCard(post) {
   // Everything interpolated here is a local constant, never post content.
   element.innerHTML = `
     <div class="card-shell"><div class="card-surface" inert>
-      <div class="embed-mount" aria-hidden="true" inert></div>
+      <div class="embed-mount" aria-hidden="true" inert><div class="embed-viewport"></div></div>
       <div class="embed-placeholder">
         <span class="placeholder-network">${network.name}</span>
         <span class="placeholder-lines" aria-hidden="true"></span>
@@ -82,13 +92,17 @@ export function createCard(post) {
       </div>
     </div></div>`;
   element.querySelector('.original-link').href = post.url;
-  return { post, element, mount: element.querySelector('.embed-mount'), id: ++nextId, started: false };
+  return {
+    post, element, mount: element.querySelector('.embed-mount'),
+    viewport: element.querySelector('.embed-viewport'), id: ++nextId, started: false,
+  };
 }
 
 export function disposeCard(card) {
   card.disposed = true;
   clearTimeout(card.timeout);
   clearInterval(card.handshake);
+  cancelAnimationFrame(card.resizeFrame);
   card.resizeObserver?.disconnect();
   frameRecords.delete(card);
   // Removing an iframe stops its media and releases its browsing context.
@@ -135,19 +149,21 @@ export async function loadCard(card) {
       original.href = post.url;
       original.textContent = `Open on ${network.name} ↗`;
     }
+    observeEmbedSize(card);
     if (post.network === 'x') {
       const twitter = await loadTwitter();
       if (card.disposed) return;
-      const iframe = await twitter.widgets.createTweet(post.id, card.mount, {
+      const iframe = await twitter.widgets.createTweet(post.id, card.viewport, {
         theme: 'light', conversation: 'none', dnt: true, align: 'center',
-        width: Math.min(550, Math.round(card.mount.getBoundingClientRect().width)),
+        width: Math.min(550, Math.round(card.embedWidth)),
       });
       if (card.disposed) {
-        card.mount.replaceChildren();
+        card.viewport.replaceChildren();
         return;
       }
       if (!iframe) throw new Error('No X embed returned');
       iframe.title = 'X post';
+      sizeEmbed(card);
       markReady(card);
       return;
     }
@@ -176,18 +192,11 @@ export async function loadCard(card) {
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
       frame.addEventListener('load', () => requestMastodonHeight(card));
     }
-    if (post.network === 'threads') {
-      card.resizeObserver = new ResizeObserver(() => scaleThreads(card));
-      card.resizeObserver.observe(card.mount);
-      scaleThreads(card);
-    }
-    card.mount.append(frame);
+    card.viewport.append(frame);
+    sizeEmbed(card);
     if (post.network === 'mastodon') {
       // Images can delay iframe.onload even after its message listener is ready.
       card.handshake = setInterval(() => requestMastodonHeight(card), 1000);
-      // Re-request after width changes, even on older Mastodon instances.
-      card.resizeObserver = new ResizeObserver(() => requestMastodonHeight(card));
-      card.resizeObserver.observe(card.mount);
     }
   } catch {
     markUnavailable(card);
@@ -195,13 +204,50 @@ export async function loadCard(card) {
 }
 
 function requestMastodonHeight(card) {
-  if (card.disposed) return;
+  if (card.disposed || !card.frame?.contentWindow) return;
   card.frame.contentWindow?.postMessage({ type: 'setHeight', id: card.id }, card.origin);
 }
 
-function scaleThreads(card) {
+function observeEmbedSize(card) {
+  // The viewport keeps the embed's natural height, independently of the scaled mount.
+  // Watching it also catches X widget height changes after images or videos load.
+  card.resizeObserver = new ResizeObserver(() => {
+    if (card.resizeFrame || card.disposed) return;
+    card.resizeFrame = requestAnimationFrame(() => {
+      card.resizeFrame = 0;
+      sizeEmbed(card);
+    });
+  });
+  card.resizeObserver.observe(card.mount);
+  card.resizeObserver.observe(card.viewport);
+  sizeEmbed(card);
+}
+
+function sizeEmbed(card) {
   if (card.disposed) return;
-  card.mount.style.setProperty('--embed-scale', card.mount.getBoundingClientRect().width / THREADS_WIDTH);
+  const width = card.mount.getBoundingClientRect().width;
+  if (width <= 0) return;
+  // Narrow mobile columns show a scaled native card instead of forcing the network
+  // to render below its usable width. Threads always needs a stable inner viewport.
+  const embedWidth = card.post.network === 'threads'
+    ? THREADS_WIDTH : Math.max(compactFeed.matches ? MIN_EMBED_WIDTH : 0, width);
+  const widthChanged = embedWidth !== card.embedWidth;
+  if (widthChanged) {
+    card.embedWidth = embedWidth;
+    card.mount.style.setProperty('--embed-width', `${embedWidth}px`);
+  }
+  const scale = width / embedWidth;
+  if (scale !== card.embedScale) {
+    card.embedScale = scale;
+    card.mount.style.setProperty('--embed-scale', String(scale));
+  }
+  // offsetHeight is untransformed; getBoundingClientRect would apply scale twice.
+  const height = Math.ceil(card.viewport.offsetHeight * scale);
+  if (height !== card.embedHeight) {
+    card.embedHeight = height;
+    card.mount.style.setProperty('--embed-height', `${height}px`);
+  }
+  if (widthChanged && card.post.network === 'mastodon') requestMastodonHeight(card);
 }
 
 window.addEventListener('message', event => {
@@ -216,7 +262,7 @@ window.addEventListener('message', event => {
     }
     if (!Number.isFinite(height) || height < 50 || height > 20000) return;
     card.frame.height = String(Math.ceil(height));
-    if (card.post.network === 'threads') card.mount.style.setProperty('--embed-height', `${Math.ceil(height)}px`);
+    sizeEmbed(card);
     markReady(card);
     return;
   }
