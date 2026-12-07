@@ -1,7 +1,7 @@
-import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=undated-posts-20261204';
+import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=content-20261207';
 import { createMasonry } from './layout.js?v=mobile-20261203';
 import { enableGrabScroll } from './navigation.js';
-import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=undated-posts-20261204';
+import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=content-20261207';
 import { createFeedButtons } from './Buttons/feed-buttons.js?v=buttons-20261029';
 
 const feed = document.querySelector('#feed');

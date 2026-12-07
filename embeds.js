@@ -1,5 +1,7 @@
 // Post metadata and the native embed container are managed here.
 // Post bodies, media, links, and counts stay inside the networks' own views.
+import { normalizeContent } from './filters.js?v=content-20261207';
+
 const NETWORKS = {
   x: { name: 'X' },
   bluesky: { name: 'Bluesky' },
@@ -38,6 +40,7 @@ export function parsePosts(data) {
         ...post, category: entry.category.trim(),
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
+        contentTypes: normalizeContent(entry.Content),
       });
     }
   }

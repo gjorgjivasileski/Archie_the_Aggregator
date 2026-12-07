@@ -1,15 +1,17 @@
-import { CATEGORIES, NETWORKS, FILTER_STORAGE_KEY, readFilters, saveFilters } from '../filters.js?v=undated-posts-20261204';
+import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters } from '../filters.js?v=content-20261207';
 
 const buttons = [...document.querySelectorAll('[data-filter-group]')];
 const dateButtons = [...document.querySelectorAll('[data-date-range]')];
 const networkShortcuts = [...document.querySelectorAll('[data-network-selection]')];
 const categoryShortcuts = [...document.querySelectorAll('[data-category-selection]')];
+const contentShortcuts = [...document.querySelectorAll('[data-content-selection]')];
 const status = document.querySelector('#filter-status');
 let filters = readFilters();
 
 function render(saved = true) {
   networkShortcuts.forEach(button => { button.disabled = false; });
   categoryShortcuts.forEach(button => { button.disabled = false; });
+  contentShortcuts.forEach(button => { button.disabled = false; });
   for (const button of buttons) {
     button.disabled = false;
     button.setAttribute('aria-pressed', String(filters[button.dataset.filterGroup].includes(button.dataset.value)));
@@ -20,10 +22,11 @@ function render(saved = true) {
   }
   const categories = filters.categories.length;
   const networks = filters.networks.length;
+  const contentTypes = filters.contentTypes.length;
   const dateLabel = dateButtons.find(button => button.dataset.dateRange === filters.dateRange).getAttribute('aria-label');
-  const summary = `${categories} ${categories === 1 ? 'category' : 'categories'} and ${networks} ${networks === 1 ? 'network' : 'networks'} selected. Date: ${dateLabel}.`;
+  const summary = `${categories} ${categories === 1 ? 'category' : 'categories'}, ${networks} ${networks === 1 ? 'network' : 'networks'}, and ${contentTypes} content ${contentTypes === 1 ? 'type' : 'types'} selected. Date: ${dateLabel}.`;
   status.textContent = saved
-    ? `${summary} ${categories && networks ? 'Selections are remembered in this browser.' : 'Select at least one of each to see posts.'}`
+    ? `${summary} ${categories && networks && contentTypes ? 'Selections are remembered in this browser.' : 'Select at least one category, network, and content type to see posts.'}`
     : `${summary} Your browser couldn’t save these filters. Allow site storage to keep them when returning to the feed.`;
 }
 
@@ -37,6 +40,13 @@ for (const button of networkShortcuts) {
 for (const button of categoryShortcuts) {
   button.addEventListener('click', () => {
     filters.categories = button.dataset.categorySelection === 'all' ? [...CATEGORIES] : [];
+    render(saveFilters(filters));
+  });
+}
+
+for (const button of contentShortcuts) {
+  button.addEventListener('click', () => {
+    filters.contentTypes = button.dataset.contentSelection === 'all' ? [...CONTENT_TYPES] : [];
     render(saveFilters(filters));
   });
 }
