@@ -118,15 +118,6 @@
       ]
     },
     {
-      "SN": "Bluesky",
-      "postURL": "https://bsky.app/profile/rfksbrainworm.bsky.social/post/3n43bx4zabs2f",
-      "category": "Art",
-      "Date": "2026-12-07T12:00:51.914Z",
-      "Content": [
-        "Image"
-      ]
-    },
-    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@kimhu/117744676113271576",
       "category": "Art",
@@ -828,13 +819,6 @@
       "Content": [
         "Image"
       ]
-    },
-    {
-      "SN": "Bluesky",
-      "postURL": "https://bsky.app/profile/aw-sylwester.bsky.social/post/3n2nhfcgyls2p",
-      "category": "Politics",
-      "Date": "2026-11-19T06:35:48.113Z",
-      "Content": []
     },
     {
       "SN": "Threads",
