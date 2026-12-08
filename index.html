@@ -24,11 +24,11 @@
   <meta name="twitter:description" content="A little space for posts worth keeping. A different perspective with every shuffle.">
   <meta name="twitter:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
-  <link rel="icon" href="Buttons/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=aligned-content-20261204">
-  <link rel="stylesheet" href="Buttons/buttons.css?v=content-20261207">
+  <link rel="icon" type="image/png" sizes="64x64" href="Buttons/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=count-colors-20261208">
+  <link rel="stylesheet" href="Buttons/buttons.css?v=filter-layout-20261208">
   <script type="module" src="Buttons/toolbar.js?v=mobile-20261203"></script>
-  <script type="module" src="app.js?v=content-20261207"></script>
+  <script type="module" src="app.js?v=embed-loading-20261208"></script>
 </head>
 <body>
   <a class="skip-link" href="#feed">Skip to posts</a>
@@ -70,7 +70,7 @@
         <p class="eyebrow"><span aria-hidden="true"></span><span id="quote-author"></span></p>
         <p class="description" id="quote-text"></p>
       </section>
-      <p class="feed-count" id="feed-count" role="status" aria-live="polite" aria-atomic="true" title="Posts matching your filters" hidden></p>
+      <p class="post-count feed-count" id="feed-count" role="status" aria-live="polite" aria-atomic="true" title="Posts seen / posts matching your filters" hidden><span class="feed-count-seen" id="feed-seen"></span>/<span id="feed-total"></span></p>
     </div>
 
     <p class="feed-message" id="feed-message" role="status">Gathering the posts…</p>

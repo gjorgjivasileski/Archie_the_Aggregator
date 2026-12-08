@@ -23,11 +23,11 @@
   <meta name="twitter:description" content="Choose social networks, dates, content types, and categories for your Archie feed.">
   <meta name="twitter:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
-  <link rel="icon" href="../Buttons/favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=aligned-content-20261204">
-  <link rel="stylesheet" href="../Buttons/buttons.css?v=content-20261207">
+  <link rel="icon" type="image/png" sizes="64x64" href="../Buttons/favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=count-colors-20261208">
+  <link rel="stylesheet" href="../Buttons/buttons.css?v=filter-layout-20261208">
   <script type="module" src="../Buttons/toolbar.js?v=mobile-20261203"></script>
-  <script type="module" src="../Buttons/filter-buttons.js?v=content-20261207"></script>
+  <script type="module" src="../Buttons/filter-buttons.js?v=embed-loading-20261208"></script>
 </head>
 <body>
   <a class="skip-link" href="#filters">Skip to filters</a>
@@ -63,6 +63,7 @@
         <h1>Control Panel</h1>
         <p class="description">Choose social networks, a date range, content types, and categories. A post must match all four filters.</p>
       </div>
+      <p class="post-count filter-count" id="filter-count" role="status" aria-live="polite" aria-atomic="true" title="Posts matching your filters">Loading…</p>
     </div>
 
     <section class="filter-panel" aria-labelledby="filter-heading">
@@ -109,23 +110,31 @@
         <legend id="date-label">Date</legend>
         <div class="filter-options date-options" id="date-options">
           <button class="control-button filter-button" type="button" data-date-range="day" aria-label="Last day" title="Last day — past 24 hours" aria-pressed="false" disabled>
-            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-day"/></svg>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=filter-layout-20261208#date-day"/></svg>
             <span class="control-label">Last day</span>
           </button>
+          <button class="control-button filter-button" type="button" data-date-range="three-days" aria-label="Last 3 days" title="Last 3 days — past 72 hours" aria-pressed="false" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=filter-layout-20261208#date-three-days"/></svg>
+            <span class="control-label">Last 3 days</span>
+          </button>
+          <button class="control-button filter-button" type="button" data-date-range="five-days" aria-label="Last 5 days" title="Last 5 days — past 120 hours" aria-pressed="false" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=filter-layout-20261208#date-five-days"/></svg>
+            <span class="control-label">Last 5 days</span>
+          </button>
           <button class="control-button filter-button" type="button" data-date-range="week" aria-label="Last week" title="Last week — past 7 days" aria-pressed="false" disabled>
-            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-week"/></svg>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=filter-layout-20261208#date-week"/></svg>
             <span class="control-label">Last week</span>
           </button>
           <button class="control-button filter-button" type="button" data-date-range="month" aria-label="Last month" title="Last month — past 30 days" aria-pressed="false" disabled>
-            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-month"/></svg>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=filter-layout-20261208#date-month"/></svg>
             <span class="control-label">Last month</span>
           </button>
           <button class="control-button filter-button" type="button" data-date-range="all" aria-label="All Time" title="All Time — any publication date" aria-pressed="true" disabled>
-            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=date-filter-20261204#date-all"/></svg>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=filter-layout-20261208#date-all"/></svg>
             <span class="control-label">All Time</span>
           </button>
         </div>
-        <p class="filter-description" id="date-description">Choose one range: the past 24 hours, 7 days, 30 days, or All Time.</p>
+        <p class="filter-description" id="date-description">Choose one range: the past 24 hours, 3 days, 5 days, 7 days, 30 days, or All Time.</p>
       </fieldset>
       <fieldset class="filter-group" aria-labelledby="content-label" aria-describedby="content-description">
         <legend>

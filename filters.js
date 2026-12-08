@@ -1,10 +1,13 @@
 export const FILTER_STORAGE_KEY = 'archie.filters.v1';
 export const CATEGORIES = ['Satire', 'IT', 'Politics', 'Sport', 'Art', 'Space', ''];
 export const NETWORKS = ['x', 'mastodon', 'bluesky', 'threads'];
-export const DATE_RANGES = ['day', 'week', 'month', 'all'];
+export const DATE_RANGES = ['day', 'three-days', 'five-days', 'week', 'month', 'all'];
 export const CONTENT_TYPES = ['text', 'image', 'video'];
 const DAY = 24 * 60 * 60 * 1000;
-const DATE_WINDOWS = new Map([['day', DAY], ['week', 7 * DAY], ['month', 30 * DAY]]);
+const DATE_WINDOWS = new Map([
+  ['day', DAY], ['three-days', 3 * DAY], ['five-days', 5 * DAY],
+  ['week', 7 * DAY], ['month', 30 * DAY],
+]);
 
 export function normalizeContent(value) {
   const values = Array.isArray(value) ? value : [value];

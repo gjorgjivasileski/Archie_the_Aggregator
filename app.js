@@ -1,7 +1,7 @@
-import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=content-20261207';
+import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=embed-loading-20261208';
 import { createMasonry } from './layout.js?v=mobile-20261203';
 import { enableGrabScroll } from './navigation.js';
-import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=content-20261207';
+import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=filter-layout-20261208';
 import { createFeedButtons } from './Buttons/feed-buttons.js?v=buttons-20261029';
 
 const feed = document.querySelector('#feed');
@@ -10,18 +10,24 @@ const message = document.querySelector('#feed-message');
 const announcement = document.querySelector('#shuffle-status');
 const feedIntro = document.querySelector('#feed-intro');
 const feedCount = document.querySelector('#feed-count');
+const feedSeen = document.querySelector('#feed-seen');
+const feedTotal = document.querySelector('#feed-total');
 const quoteSection = document.querySelector('#quote');
 const quoteAuthor = document.querySelector('#quote-author');
 const quoteText = document.querySelector('#quote-text');
 const mobile = matchMedia('(max-width: 700px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const BATCH_SIZE = 14;
+const PRELOAD_DISTANCE = 200;
+const MAX_CONCURRENT_EMBEDS = 3;
 let allPosts = [];
 let sourcePosts = [];
 let postsLoaded = false;
 let skippedPosts = 0;
 let activeFilters = '';
 let unseenPosts = [];
+// Progress belongs to this page load; repeated cards count only once.
+const seenPostKeys = new Set();
 let cards = [];
 let shuffling = false;
 let shuffleCount = 0;
@@ -32,15 +38,38 @@ const masonry = createMasonry(feed, () => cards, mobile);
 const stopGrab = enableGrabScroll(document.querySelector('.demo'), target =>
   !mobile.matches && !shuffling && !(interactive && target.closest('.post-card')));
 let cardsByElement = new Map();
-// Observe only the current batch; offscreen cards start loading as they approach.
+const pendingEmbeds = new Set();
+const loadingEmbeds = new Set();
+// Keep waiting cards observed so scrolling away removes them from the queue.
 const cardObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
     const card = cardsByElement.get(entry.target);
-    if (!entry.isIntersecting || !card) continue;
-    cardObserver.unobserve(entry.target);
-    loadCard(card);
+    if (!card || card.started || card.disposed) continue;
+    if (entry.isIntersecting) pendingEmbeds.add(card);
+    else pendingEmbeds.delete(card);
   }
-}, { rootMargin: '700px 0px' });
+  loadPendingEmbeds();
+}, { rootMargin: `${PRELOAD_DISTANCE}px 0px` });
+
+function loadPendingEmbeds() {
+  for (const card of pendingEmbeds) {
+    if (loadingEmbeds.size >= MAX_CONCURRENT_EMBEDS) break;
+    pendingEmbeds.delete(card);
+    if (card.disposed || card.started || cardsByElement.get(card.element) !== card) continue;
+    // Layout and scroll may have changed since the observer queued this card.
+    const bounds = card.element.getBoundingClientRect();
+    if (bounds.bottom < -PRELOAD_DISTANCE || bounds.top > innerHeight + PRELOAD_DISTANCE
+      || bounds.right <= 0 || bounds.left >= document.documentElement.clientWidth) continue;
+    cardObserver.unobserve(card.element);
+    loadingEmbeds.add(card);
+    // loadCard settles on readiness, failure, timeout, or disposal, not insertion.
+    const finished = () => {
+      loadingEmbeds.delete(card);
+      loadPendingEmbeds();
+    };
+    loadCard(card).then(finished, finished);
+  }
+}
 
 function shuffledCopy(posts) {
   const shuffled = [...posts];
@@ -65,11 +94,13 @@ function showNextBatch() {
     posts.push(...[...otherPosts, ...currentPosts].slice(0, BATCH_SIZE - posts.length));
   }
   cardObserver.disconnect();
+  pendingEmbeds.clear();
   cards.forEach(disposeCard);
   cards = shuffledCopy(posts).map(createCard);
   cards.forEach(card => { card.element.querySelector('.card-surface').inert = !interactive; });
   cardsByElement = new Map(cards.map(card => [card.element, card]));
   feed.replaceChildren(...cards.map(card => card.element));
+  posts.forEach(post => seenPostKeys.add(post.key));
   updatePositions();
   masonry.observe(cards);
   cards.forEach(card => cardObserver.observe(card.element));
@@ -84,7 +115,7 @@ function updateFilterPool() {
     && matchingPosts.every((post, index) => post.key === allPosts[index].key)) return false;
   activeFilters = signature;
   allPosts = matchingPosts;
-  unseenPosts = shuffledCopy(allPosts);
+  unseenPosts = shuffledCopy(allPosts.filter(post => !seenPostKeys.has(post.key)));
   return true;
 }
 
@@ -96,7 +127,13 @@ function refreshFilters() {
 
 function updateFeedStatus() {
   const count = allPosts.length;
-  feedCount.textContent = `${count.toLocaleString()} ${count === 1 ? 'post' : 'posts'}`;
+  const seen = allPosts.filter(post => seenPostKeys.has(post.key)).length;
+  feedSeen.textContent = seen.toLocaleString();
+  feedTotal.textContent = count.toLocaleString();
+  feedCount.classList.toggle('is-complete', count > 0 && seen === count);
+  const progress = `${seen.toLocaleString()} of ${count.toLocaleString()} matching posts seen since this page loaded`;
+  feedCount.setAttribute('aria-label', progress);
+  feedCount.title = progress;
   feedCount.hidden = false;
   feedIntro.hidden = false;
   controls.setAvailable(allPosts.length);

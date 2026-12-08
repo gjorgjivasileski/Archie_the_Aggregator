@@ -120,12 +120,12 @@ button { font: inherit; }
 .filter-shortcut { min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 0; border-radius: var(--button-radius); background: none; color: #a6d9ff; font: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .filter-shortcut:hover:not(:disabled), .filter-shortcut:focus-visible { color: #e0f4ff; text-shadow: 0 0 8px #91d4ff80; }
 .filter-shortcut:disabled { opacity: .55; cursor: default; }
-.filter-options { display: flex; flex-wrap: wrap; gap: .75rem; }
-.filter-button { justify-content: flex-start; min-width: 9rem; }
-.category-options, .date-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.content-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-:is(.category-options, .date-options, .content-options) .filter-button { min-width: 0; }
-:is(.category-options, .date-options, .content-options) .control-label { min-width: 0; overflow-wrap: anywhere; }
+/* Network, date, and category buttons share equal columns across the panel. */
+.filter-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.filter-button { justify-content: flex-start; }
+.content-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.filter-options .filter-button { min-width: 0; }
+.filter-options .control-label { min-width: 0; overflow-wrap: anywhere; }
 
 @media (min-width: 701px) and (max-width: 900px) {
   .toolbar .control-label { display: none; }
@@ -165,7 +165,7 @@ button { font: inherit; }
   .control-button { min-width: 2.75rem; min-height: 2.75rem; padding: .6rem; }
   .control-button .control-label { display: none; }
   .filter-button { justify-content: center; min-width: 3.25rem; min-height: 3.25rem; }
-  .category-options, .date-options, .content-options { gap: .5rem; }
+  .filter-options { gap: .5rem; }
   .help-symbol { width: 3rem; height: 3rem; }
   .help-symbol svg { width: 1.75rem; height: 1.75rem; }
 }

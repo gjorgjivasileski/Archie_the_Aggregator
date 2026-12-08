@@ -1,6 +1,6 @@
 // Post metadata and the native embed container are managed here.
 // Post bodies, media, links, and counts stay inside the networks' own views.
-import { normalizeContent } from './filters.js?v=content-20261207';
+import { normalizeContent } from './filters.js?v=filter-layout-20261208';
 
 const NETWORKS = {
   x: { name: 'X' },
@@ -103,46 +103,76 @@ export function createCard(post) {
 
 export function disposeCard(card) {
   card.disposed = true;
+  clearEmbed(card);
+  card.element.remove();
+  finishLoad(card);
+}
+
+function clearEmbed(card) {
   clearTimeout(card.timeout);
   clearInterval(card.handshake);
   cancelAnimationFrame(card.resizeFrame);
   card.resizeObserver?.disconnect();
   frameRecords.delete(card);
   // Removing an iframe stops its media and releases its browsing context.
+  // Detach the viewport too: a late X widget must not attach to the live card.
   card.mount.replaceChildren();
-  card.element.remove();
+  card.viewport.replaceChildren();
+}
+
+function stopped(card) {
+  return card.disposed || card.failed;
+}
+
+function finishLoad(card) {
+  const resolve = card.resolveLoad;
+  card.resolveLoad = null;
+  resolve?.();
 }
 
 function markReady(card) {
-  if (card.disposed) return;
+  if (stopped(card)) return;
   clearTimeout(card.timeout);
   clearInterval(card.handshake);
   card.element.dataset.state = 'ready';
   card.mount.removeAttribute('aria-hidden');
   card.mount.inert = false;
+  finishLoad(card);
 }
 
 function markUnavailable(card) {
-  if (card.disposed || card.element.dataset.state === 'ready') return;
-  clearTimeout(card.timeout);
-  clearInterval(card.handshake);
+  if (stopped(card) || card.element.dataset.state === 'ready') return;
+  card.failed = true;
+  clearEmbed(card);
   card.element.dataset.state = 'unavailable';
   card.element.querySelector('.placeholder-message').textContent = 'The preview couldn’t load. You can still open the original post.';
+  finishLoad(card);
 }
 
-export async function loadCard(card) {
-  if (card.started || card.disposed) return;
+// The queue waits for readiness, failure, or cancellation—not iframe insertion.
+export function loadCard(card) {
+  if (card.loadPromise) return card.loadPromise;
+  card.loadPromise = new Promise(resolve => { card.resolveLoad = resolve; });
+  if (stopped(card)) {
+    finishLoad(card);
+    return card.loadPromise;
+  }
   card.started = true;
-  card.element.dataset.state = 'loading';
-  card.element.querySelector('.placeholder-message').textContent = 'Loading the original post…';
-  card.timeout = setTimeout(() => markUnavailable(card), EMBED_TIMEOUT);
+  startCard(card);
+  return card.loadPromise;
+}
+
+async function startCard(card) {
   try {
+    card.element.dataset.state = 'loading';
+    card.element.querySelector('.placeholder-message').textContent = 'Loading the original post…';
+    card.timeout = setTimeout(() => markUnavailable(card), EMBED_TIMEOUT);
     let { post } = card;
     if (post.network === 'mastodon' && /^\/@[^/]+@[^/]+\//.test(new URL(post.url).pathname)) {
       // A Mastodon instance redirects remote embeds instead of rendering them.
       // Resolve the original, including Bluesky posts shared through Bridgy.
       post = await resolveFederatedPost(post);
-      if (card.disposed) return;
+      if (stopped(card)) return;
       card.post = post;
       const network = NETWORKS[post.network];
       card.element.dataset.network = post.network;
@@ -155,12 +185,13 @@ export async function loadCard(card) {
     observeEmbedSize(card);
     if (post.network === 'x') {
       const twitter = await loadTwitter();
-      if (card.disposed) return;
+      if (stopped(card)) return;
       const iframe = await twitter.widgets.createTweet(post.id, card.viewport, {
         theme: 'light', conversation: 'none', dnt: true, align: 'center',
         width: Math.min(550, Math.round(card.embedWidth)),
       });
-      if (card.disposed) {
+      if (stopped(card)) {
+        iframe?.remove();
         card.viewport.replaceChildren();
         return;
       }
@@ -174,7 +205,7 @@ export async function loadCard(card) {
     let src = `${post.url}/embed`;
     if (post.network === 'bluesky') {
       const did = post.handle.startsWith('did:') ? post.handle : await resolveHandle(post.handle);
-      if (card.disposed) return;
+      if (stopped(card)) return;
       const identity = encodeURIComponent(did).replaceAll('%3A', ':');
       src = `https://embed.bsky.app/embed/${identity}/app.bsky.feed.post/${post.id}?id=${card.id}&colorMode=light`;
     } else if (post.network === 'threads') {
@@ -207,7 +238,7 @@ export async function loadCard(card) {
 }
 
 function requestMastodonHeight(card) {
-  if (card.disposed || !card.frame?.contentWindow) return;
+  if (stopped(card) || !card.frame?.contentWindow) return;
   card.frame.contentWindow?.postMessage({ type: 'setHeight', id: card.id }, card.origin);
 }
 
@@ -215,7 +246,7 @@ function observeEmbedSize(card) {
   // The viewport keeps the embed's natural height, independently of the scaled mount.
   // Watching it also catches X widget height changes after images or videos load.
   card.resizeObserver = new ResizeObserver(() => {
-    if (card.resizeFrame || card.disposed) return;
+    if (card.resizeFrame || stopped(card)) return;
     card.resizeFrame = requestAnimationFrame(() => {
       card.resizeFrame = 0;
       sizeEmbed(card);
@@ -227,7 +258,7 @@ function observeEmbedSize(card) {
 }
 
 function sizeEmbed(card) {
-  if (card.disposed) return;
+  if (stopped(card)) return;
   const width = card.mount.getBoundingClientRect().width;
   if (width <= 0) return;
   // Narrow mobile columns show a scaled native card instead of forcing the network

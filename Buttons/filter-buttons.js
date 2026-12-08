@@ -1,4 +1,5 @@
-import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters } from '../filters.js?v=content-20261207';
+import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../filters.js?v=filter-layout-20261208';
+import { parsePosts } from '../embeds.js?v=embed-loading-20261208';
 
 const buttons = [...document.querySelectorAll('[data-filter-group]')];
 const dateButtons = [...document.querySelectorAll('[data-date-range]')];
@@ -6,7 +7,26 @@ const networkShortcuts = [...document.querySelectorAll('[data-network-selection]
 const categoryShortcuts = [...document.querySelectorAll('[data-category-selection]')];
 const contentShortcuts = [...document.querySelectorAll('[data-content-selection]')];
 const status = document.querySelector('#filter-status');
+const postCount = document.querySelector('#filter-count');
 let filters = readFilters();
+let sourcePosts = null;
+let countUnavailable = false;
+
+function renderPostCount() {
+  let text = 'Loading…';
+  let description = 'Loading the number of posts matching your filters.';
+  if (countUnavailable) {
+    text = '—';
+    description = 'Post count unavailable. Reload the page to try again.';
+  } else if (sourcePosts !== null) {
+    const count = filterPosts(sourcePosts, filters).length;
+    text = `${count.toLocaleString()} ${count === 1 ? 'post' : 'posts'}`;
+    description = `${text} matching your filters.`;
+  }
+  if (postCount.textContent !== text) postCount.textContent = text;
+  postCount.title = description;
+  postCount.setAttribute('aria-label', description);
+}
 
 function render(saved = true) {
   networkShortcuts.forEach(button => { button.disabled = false; });
@@ -28,6 +48,7 @@ function render(saved = true) {
   status.textContent = saved
     ? `${summary} ${categories && networks && contentTypes ? 'Selections are remembered in this browser.' : 'Select at least one category, network, and content type to see posts.'}`
     : `${summary} Your browser couldn’t save these filters. Allow site storage to keep them when returning to the feed.`;
+  renderPostCount();
 }
 
 for (const button of networkShortcuts) {
@@ -69,14 +90,32 @@ for (const button of dateButtons) {
   });
 }
 
-window.addEventListener('pageshow', () => {
+function refreshFilters() {
   filters = readFilters();
   render();
+}
+
+window.addEventListener('pageshow', refreshFilters);
+window.addEventListener('focus', refreshFilters);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshFilters();
 });
 window.addEventListener('storage', event => {
   if (event.key !== null && event.key !== FILTER_STORAGE_KEY) return;
-  filters = readFilters();
-  render();
+  refreshFilters();
 });
 
+async function loadPostCount() {
+  try {
+    const response = await fetch('../posts.json', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error('posts-unavailable');
+    // Use the feed's parser so invalid links and duplicates never inflate this count.
+    sourcePosts = parsePosts(await response.json()).posts;
+  } catch {
+    countUnavailable = true;
+  }
+  renderPostCount();
+}
+
 render();
+loadPostCount();
