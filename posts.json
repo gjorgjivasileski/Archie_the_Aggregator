@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/SorcererShane/status/2130074940166848591",
+      "category": "Art",
+      "Date": "2026-12-07T23:00:15.000Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@AbandonedAmerica/117747428475863707",
       "category": "Art",
@@ -88,6 +97,15 @@
       "Date": "2026-12-07T17:43:53.697Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@sysxplore/post/Dgp9Fr1AuhH",
+      "category": "IT",
+      "Date": "2026-12-07T17:21:58.000Z",
+      "Content": [
+        "Image"
       ]
     },
     {
