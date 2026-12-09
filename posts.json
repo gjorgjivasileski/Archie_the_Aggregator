@@ -1,6 +1,42 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@valentinloiseau.ai/post/Dgr_RdHkpE_?hl=en",
+      "category": "Satire",
+      "Date": "2026-12-08T04:19:00.000Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@imanijoy/117755987462176489",
+      "category": "Art",
+      "Date": "2026-12-09T11:56:01.330Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/elderman.bsky.social/post/3n46ped6akc2v",
+      "category": "Art",
+      "Date": "2026-12-08T21:35:01.330Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/88probs/status/2130452370676953517",
+      "category": "Art",
+      "Date": "2026-12-09T09:26:01.330Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.de/@ErikUden/117750245708986855",
       "category": "Politics",
