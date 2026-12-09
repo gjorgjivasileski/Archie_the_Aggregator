@@ -1,5 +1,41 @@
 {
   "posts": [
+      {
+        "SN": "Bluesky",
+        "postURL": "https://bsky.app/profile/danmentos.com/post/3n46co4wkck2a",
+        "category": "Satire",
+        "Date": "2026-12-09T12:55:00.000Z",
+        "Content": [
+          "Text"
+        ]
+      },
+      {
+        "SN": "Mastodon",
+        "postURL": "https://mastodon.social/@imanijoy/117755987462176489",
+        "category": "Satire",
+        "Date": "2026-12-09T12:55:00.000Z",
+        "Content": [
+          "Text"
+        ]
+      },
+     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@jc.park_creative_studios/post/Dguff3rI9FU",
+      "category": "Art",
+      "Date": "2026-12-09T12:39:00.000Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/KhlorosP/status/2130577313062650275",
+      "category": "Art",
+      "Date": "2026-12-09T09:16:00.000Z",
+      "Content": [
+        "Image"
+      ]
+    },
     {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@valentinloiseau.ai/post/Dgr_RdHkpE_?hl=en",
