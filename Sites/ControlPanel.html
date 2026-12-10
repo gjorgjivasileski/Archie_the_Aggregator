@@ -24,10 +24,11 @@
   <meta name="twitter:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <link rel="icon" type="image/png" sizes="64x64" href="../Buttons/favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=count-colors-20261208">
-  <link rel="stylesheet" href="../Buttons/buttons.css?v=filter-layout-20261208">
-  <script type="module" src="../Buttons/toolbar.js?v=mobile-20261203"></script>
+  <link rel="stylesheet" href="../styles.css?v=mobile-layout-20261210">
+  <link rel="stylesheet" href="../Buttons/buttons.css?v=mobile-layout-20261210">
+  <script type="module" src="../Buttons/toolbar.js?v=mobile-toolbar-20261210"></script>
   <script type="module" src="../Buttons/filter-buttons.js?v=day-window-20261210"></script>
+  <script type="module" src="../Buttons/layout-buttons.js?v=mobile-layout-20261210"></script>
 </head>
 <body>
   <a class="skip-link" href="#filters">Skip to filters</a>
@@ -65,6 +66,24 @@
       </div>
       <p class="post-count filter-count" id="filter-count" role="status" aria-live="polite" aria-atomic="true" title="Posts matching your filters">Loading…</p>
     </div>
+
+    <section class="filter-panel mobile-layout-panel" aria-labelledby="mobile-layout-label">
+      <fieldset class="filter-group" aria-describedby="mobile-layout-description">
+        <legend id="mobile-layout-label">Mobile layout</legend>
+        <div class="filter-options mobile-layout-options">
+          <button class="control-button filter-button" type="button" data-mobile-columns="1" aria-label="One column" title="One column" aria-pressed="false" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=mobile-layout-20261210#layout-one-column"/></svg>
+            <span class="control-label">One column</span>
+          </button>
+          <button class="control-button filter-button" type="button" data-mobile-columns="2" aria-label="Two columns" title="Two columns" aria-pressed="true" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=mobile-layout-20261210#layout-two-columns"/></svg>
+            <span class="control-label">Two columns</span>
+          </button>
+        </div>
+        <p class="filter-description" id="mobile-layout-description">Choose one or two columns for your mobile feed. Your choice is saved automatically.</p>
+        <p class="filter-description" id="mobile-layout-status" role="status" aria-live="polite">Two columns selected.</p>
+      </fieldset>
+    </section>
 
     <section class="filter-panel" aria-labelledby="filter-heading">
       <h2 id="filter-heading">Filters</h2>
@@ -134,7 +153,7 @@
             <span class="control-label">All Time</span>
           </button>
         </div>
-        <p class="filter-description" id="date-description">Last day covers the past 48 hours. Other ranges are 3 days, 5 days, 7 days, 30 days, or All Time.</p>
+        <p class="filter-description" id="date-description">Last day covers the past 24 hours in every timezone. Other ranges are 3 days, 5 days, 7 days, 30 days, or All Time.</p>
       </fieldset>
       <fieldset class="filter-group" aria-labelledby="content-label" aria-describedby="content-description">
         <legend>

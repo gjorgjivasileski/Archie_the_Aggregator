@@ -25,10 +25,10 @@
   <meta name="twitter:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <link rel="icon" type="image/png" sizes="64x64" href="Buttons/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=count-colors-20261208">
-  <link rel="stylesheet" href="Buttons/buttons.css?v=filter-layout-20261208">
-  <script type="module" src="Buttons/toolbar.js?v=mobile-20261203"></script>
-  <script type="module" src="app.js?v=day-window-20261210"></script>
+  <link rel="stylesheet" href="styles.css?v=mobile-layout-20261210">
+  <link rel="stylesheet" href="Buttons/buttons.css?v=mobile-layout-20261210">
+  <script type="module" src="Buttons/toolbar.js?v=mobile-toolbar-20261210"></script>
+  <script type="module" src="app.js?v=mobile-layout-20261210"></script>
 </head>
 <body>
   <a class="skip-link" href="#feed">Skip to posts</a>
@@ -55,9 +55,10 @@
           <svg class="shield-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use class="shield-outline" href="Buttons/icons.svg#shield-outline"/><use class="shield-core" href="Buttons/icons.svg#shield-core"/><use href="Buttons/icons.svg#shield-detail"/></svg>
           <span class="control-label">Interact</span>
         </button>
-        <button class="control-button shuffle-button" id="shuffle" type="button" aria-label="Shuffle" aria-controls="feed quote" disabled>
+        <button class="control-button shuffle-button" id="shuffle" type="button" data-mode="shuffle" aria-label="Shuffle" title="Shuffle — hold for 3 seconds to browse newest first" aria-controls="feed quote" aria-describedby="feed-mode-hint" disabled>
           <!-- An original warp-crystal icon, inspired by StarCraft's blue light. -->
           <svg class="warp-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use class="warp-orbit" href="Buttons/icons.svg#warp-orbit"/><use class="warp-crystal" href="Buttons/icons.svg#warp-crystal"/><use href="Buttons/icons.svg#warp-detail"/></svg>
+          <svg class="time-sort-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="Buttons/icons.svg?v=time-feed-20261210#time-sort"/></svg>
           <span class="control-label">Shuffle</span>
         </button>
       </div>
@@ -75,6 +76,7 @@
 
     <p class="feed-message" id="feed-message" role="status">Gathering the posts…</p>
     <p class="sr-only" id="interaction-hint">Enable “Interact with posts” in the toolbar to use post links and videos.</p>
+    <p class="sr-only" id="feed-mode-hint">Press and hold the feed button with your mouse, touch, Space, or Enter for 3 seconds to switch between Shuffle and newest-first browsing.</p>
     <ul class="card-stage" id="feed" role="list" data-interactive="false" aria-label="Posts from across your networks" aria-describedby="interaction-hint" aria-busy="true" tabindex="-1"></ul>
     <p class="sr-only" id="shuffle-status" role="status" aria-live="polite"></p>
     <noscript><p class="feed-message">Enable JavaScript to load the embedded posts.</p></noscript>

@@ -1,8 +1,12 @@
+import { MOBILE_COLUMNS_STORAGE_KEY, readMobileColumns } from './layout-preferences.js?v=mobile-layout-20261210';
+
 // Measure only the native cards' outer boxes; their contents stay untouched.
 export function createMasonry(feed, getCards, mobile) {
   let scheduled = 0;
   let observedWidth = 0;
   let observedCards = [];
+  let mobileColumns = readMobileColumns();
+  feed.style.setProperty('--mobile-columns', mobileColumns);
 
   function schedule() {
     if (!scheduled) scheduled = requestAnimationFrame(layout);
@@ -22,8 +26,8 @@ export function createMasonry(feed, getCards, mobile) {
     const width = feed.getBoundingClientRect().width;
     const gap = parseFloat(getComputedStyle(feed).columnGap);
     const minimumWidth = 19 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-    // Mobile keeps two compact columns; larger screens use the available width.
-    const columns = mobile.matches ? 2 : Math.max(1, Math.floor((width + gap) / (minimumWidth + gap)));
+    // Mobile uses the saved choice; larger screens continue using the available width.
+    const columns = mobile.matches ? mobileColumns : Math.max(1, Math.floor((width + gap) / (minimumWidth + gap)));
     const columnWidth = (width - gap * (columns - 1)) / columns;
     feed.classList.add('is-masonry');
     feed.style.setProperty('--column-width', `${columnWidth}px`);
@@ -55,6 +59,24 @@ export function createMasonry(feed, getCards, mobile) {
   observer.observe(feed);
   mobile.addEventListener('change', schedule);
   window.addEventListener('resize', schedule, { passive: true });
+
+  function refreshLayout() {
+    const columns = readMobileColumns();
+    if (columns === mobileColumns) return;
+    mobileColumns = columns;
+    feed.style.setProperty('--mobile-columns', columns);
+    // Reposition the existing cards without changing the batch or reloading embeds.
+    schedule();
+  }
+
+  window.addEventListener('pageshow', refreshLayout);
+  window.addEventListener('focus', refreshLayout);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshLayout();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key === MOBILE_COLUMNS_STORAGE_KEY) refreshLayout();
+  });
 
   return {
     layout,
