@@ -1,6 +1,6 @@
 // Post metadata and the native embed container are managed here.
 // Post bodies, media, links, and counts stay inside the networks' own views.
-import { normalizeContent } from './filters.js?v=filter-layout-20261208';
+import { normalizeContent } from './filters.js?v=day-window-20261210';
 
 const NETWORKS = {
   x: { name: 'X' },

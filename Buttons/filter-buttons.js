@@ -1,5 +1,5 @@
-import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../filters.js?v=filter-layout-20261208';
-import { parsePosts } from '../embeds.js?v=embed-loading-20261208';
+import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../filters.js?v=day-window-20261210';
+import { parsePosts } from '../embeds.js?v=day-window-20261210';
 
 const buttons = [...document.querySelectorAll('[data-filter-group]')];
 const dateButtons = [...document.querySelectorAll('[data-date-range]')];
