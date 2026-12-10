@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0d141d">
-  <meta name="description" content="A little guidance on Archie's Help, Interact, and Shuffle controls.">
+  <meta name="description" content="A little guidance on Archie's Help, Interact, Shuffle, and Time sort controls.">
   <title>Help — Archie</title>
   <link rel="canonical" href="https://aggregate.mk/Sites/help.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Archie">
   <meta property="og:title" content="Help — Archie">
-  <meta property="og:description" content="A little guidance on Archie's Help, Interact, and Shuffle controls.">
+  <meta property="og:description" content="A little guidance on Archie's Help, Interact, Shuffle, and Time sort controls.">
   <meta property="og:url" content="https://aggregate.mk/Sites/help.html">
   <meta property="og:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -20,14 +20,14 @@
   <meta property="og:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Help — Archie">
-  <meta name="twitter:description" content="A little guidance on Archie's Help, Interact, and Shuffle controls.">
+  <meta name="twitter:description" content="A little guidance on Archie's Help, Interact, Shuffle, and Time sort controls.">
   <meta name="twitter:image" content="https://aggregate.mk/Images/archie-preview.png">
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <link rel="icon" type="image/png" sizes="64x64" href="../Buttons/favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=count-colors-20261208">
-  <link rel="stylesheet" href="../Buttons/buttons.css?v=filter-layout-20261208">
-  <script type="module" src="../Buttons/toolbar.js?v=mobile-20261203"></script>
-  <script type="module" src="../Buttons/help-buttons.js?v=buttons-20261029"></script>
+  <link rel="stylesheet" href="../styles.css?v=mobile-layout-20261210">
+  <link rel="stylesheet" href="../Buttons/buttons.css?v=mobile-layout-20261210">
+  <script type="module" src="../Buttons/toolbar.js?v=mobile-toolbar-20261210"></script>
+  <script type="module" src="../Buttons/help-buttons.js?v=mobile-toolbar-20261210"></script>
 </head>
 <body>
   <a class="skip-link" href="#help-content">Skip to help</a>
@@ -52,8 +52,9 @@
           <svg class="shield-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use class="shield-outline" href="../Buttons/icons.svg#shield-outline"/><use class="shield-core" href="../Buttons/icons.svg#shield-core"/><use href="../Buttons/icons.svg#shield-detail"/></svg>
           <span class="control-label">Interact</span>
         </a>
-        <a class="control-button shuffle-button" href="#help-shuffle" aria-label="About Shuffle" title="About Shuffle">
+        <a class="control-button shuffle-button" id="help-feed-mode" data-mode="shuffle" href="#help-shuffle" aria-label="About Shuffle" title="About Shuffle">
           <svg class="warp-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use class="warp-orbit" href="../Buttons/icons.svg#warp-orbit"/><use class="warp-crystal" href="../Buttons/icons.svg#warp-crystal"/><use href="../Buttons/icons.svg#warp-detail"/></svg>
+          <svg class="time-sort-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=time-feed-20261210#time-sort"/></svg>
           <span class="control-label">Shuffle</span>
         </a>
       </div>
@@ -90,7 +91,7 @@
         <div>
           <h2>Interact</h2>
           <p>Turns post interaction on or off. Switch it on to follow links, play videos, and use the controls inside each post.</p>
-          <p>Interaction starts off, so you can grab and drag across cards to scroll on a computer. On mobile, swipe through the two-column feed and use the floating buttons at the bottom.</p>
+          <p>Interaction starts off, so you can grab and drag across cards to scroll on a computer. On mobile, choose one or two feed columns in the Control Panel, then swipe through the posts. The bottom buttons hide while scrolling down and reappear when you scroll up.</p>
         </div>
       </li>
       <li class="help-item" id="help-shuffle">
@@ -100,7 +101,21 @@
         <div>
           <h2>Shuffle</h2>
           <p>Fades the cards out with a blue glow, brings in up to 14 posts matching your filters, and changes the quote. Unseen posts come first; familiar ones fill any remaining spaces.</p>
-          <p>Once you have seen every matching post, each shuffle avoids the previous batch when enough other posts are available. Reloading the feed starts a fresh visit and keeps your filters.</p>
+          <p>Once you have seen every matching post, each shuffle avoids the previous batch when enough other posts are available. Reloading the feed starts a fresh visit and keeps your filters and selected feed mode.</p>
+          <p>Hold Shuffle for 3 seconds to switch to <a href="#help-time-sort">Time sort</a>.</p>
+        </div>
+      </li>
+      <li class="help-item" id="help-time-sort">
+        <button class="help-symbol help-demo-button" type="button" data-help-demo aria-label="Preview the Time sort icon highlight" title="Preview the Time sort icon highlight">
+          <svg class="time-sort-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=time-feed-20261210#time-sort"/></svg>
+        </button>
+        <div>
+          <h2>Time sort</h2>
+          <p>Press and hold Shuffle for 3 seconds to reveal the clock-and-arrow button and browse your matching posts newest first. You can hold with a mouse or touch, or focus the button and hold Space or Enter.</p>
+          <p>Click the clock button to show the next 14 posts. The last batch may contain fewer posts; the following click returns to the newest. Hold the button for 3 seconds again to return to Shuffle.</p>
+          <p>Your browser remembers whether you selected Shuffle or Time sort, even after refreshing or reopening the page.</p>
+          <p>The toolbar on this Help page shows your selected feed mode. Click its clock button to return to this section.</p>
+          <p>During the same visit, switching back to Time sort or returning from Help or the Control Panel keeps your place when the filters have not changed. Fully refreshing the feed or closing the page ends that visit; Time sort then starts from the newest posts.</p>
         </div>
       </li>
     </ul>

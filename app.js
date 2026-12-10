@@ -1,11 +1,16 @@
 import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=day-window-20261210';
-import { createMasonry } from './layout.js?v=mobile-20261203';
+import { createMasonry } from './layout.js?v=mobile-layout-20261210';
 import { enableGrabScroll } from './navigation.js';
 import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=day-window-20261210';
-import { createFeedButtons } from './Buttons/feed-buttons.js?v=buttons-20261029';
+import { createFeedButtons } from './Buttons/feed-buttons.js?v=time-feed-20261210';
+import { readFeedMode, saveFeedMode, readTimePosition, saveTimePosition } from './feed-state.js?v=time-memory-20261210';
 
 const feed = document.querySelector('#feed');
-const controls = createFeedButtons({ onInteract: setInteraction, onShuffle: shufflePosts });
+const controls = createFeedButtons({
+  onInteract: setInteraction,
+  onShuffle: () => changeFeed(),
+  onToggleMode: () => changeFeed(feedMode === 'shuffle' ? 'date' : 'shuffle'),
+});
 const message = document.querySelector('#feed-message');
 const announcement = document.querySelector('#shuffle-status');
 const feedIntro = document.querySelector('#feed-intro');
@@ -26,7 +31,11 @@ let postsLoaded = false;
 let skippedPosts = 0;
 let activeFilters = '';
 let unseenPosts = [];
-// Progress belongs to this page load; repeated cards count only once.
+let feedMode = readFeedMode();
+controls.setMode(feedMode);
+let datedPosts = [];
+let dateCursor = 0;
+// Returning to a date batch restores this visit's progress; a full reload starts over.
 const seenPostKeys = new Set();
 let cards = [];
 let shuffling = false;
@@ -80,7 +89,7 @@ function shuffledCopy(posts) {
   return shuffled;
 }
 
-function showNextBatch() {
+function nextShuffleBatch() {
   const posts = unseenPosts.splice(0, BATCH_SIZE);
   if (posts.length < BATCH_SIZE) {
     // The unseen queue is now empty. Prefer posts outside the current batch.
@@ -93,14 +102,60 @@ function showNextBatch() {
     // If fewer than 28 posts exist, repeat only as many as needed to fill the batch.
     posts.push(...[...otherPosts, ...currentPosts].slice(0, BATCH_SIZE - posts.length));
   }
+  return shuffledCopy(posts);
+}
+
+function nextDateBatch() {
+  // The last batch stays short; the following click starts again at the newest.
+  if (dateCursor >= datedPosts.length) dateCursor = 0;
+  const posts = datedPosts.slice(dateCursor, dateCursor + BATCH_SIZE);
+  dateCursor += posts.length;
+  return posts;
+}
+
+function resetDateOrder() {
+  // Undated posts count as new, matching the date filter's existing behavior.
+  const timestamp = post => post.undated ? Infinity : post.publishedAt ?? -Infinity;
+  datedPosts = [...allPosts].sort((a, b) => timestamp(b) - timestamp(a)
+    || a.key.localeCompare(b.key));
+  dateCursor = 0;
+}
+
+function restoreTimePosition() {
+  const saved = readTimePosition();
+  if (!saved || !Array.isArray(saved.seen)) return;
+  const validKeys = new Set(sourcePosts.map(post => post.key));
+  saved.seen.forEach(key => { if (validKeys.has(key)) seenPostKeys.add(key); });
+  // A changed filter or post collection starts a new chronological traversal.
+  if (saved.filters !== activeFilters || !Array.isArray(saved.order)
+    || saved.order.length !== datedPosts.length
+    || saved.order.some((key, index) => key !== datedPosts[index].key)
+    || !Number.isInteger(saved.start) || saved.start < 0 || saved.start % BATCH_SIZE !== 0
+    || saved.start >= datedPosts.length) return;
+  dateCursor = saved.start;
+}
+
+function rememberTimePosition() {
+  if (feedMode !== 'date') return;
+  saveTimePosition({
+    filters: activeFilters,
+    order: datedPosts.map(post => post.key),
+    start: dateCursor - cards.length,
+    seen: [...seenPostKeys],
+  });
+}
+
+function showNextBatch() {
+  const posts = feedMode === 'date' ? nextDateBatch() : nextShuffleBatch();
   cardObserver.disconnect();
   pendingEmbeds.clear();
   cards.forEach(disposeCard);
-  cards = shuffledCopy(posts).map(createCard);
+  cards = posts.map(createCard);
   cards.forEach(card => { card.element.querySelector('.card-surface').inert = !interactive; });
   cardsByElement = new Map(cards.map(card => [card.element, card]));
   feed.replaceChildren(...cards.map(card => card.element));
   posts.forEach(post => seenPostKeys.add(post.key));
+  rememberTimePosition();
   updatePositions();
   masonry.observe(cards);
   cards.forEach(card => cardObserver.observe(card.element));
@@ -116,6 +171,7 @@ function updateFilterPool() {
   activeFilters = signature;
   allPosts = matchingPosts;
   unseenPosts = shuffledCopy(allPosts.filter(post => !seenPostKeys.has(post.key)));
+  resetDateOrder();
   return true;
 }
 
@@ -131,7 +187,7 @@ function updateFeedStatus() {
   feedSeen.textContent = seen.toLocaleString();
   feedTotal.textContent = count.toLocaleString();
   feedCount.classList.toggle('is-complete', count > 0 && seen === count);
-  const progress = `${seen.toLocaleString()} of ${count.toLocaleString()} matching posts seen since this page loaded`;
+  const progress = `${seen.toLocaleString()} of ${count.toLocaleString()} matching posts seen during this visit`;
   feedCount.setAttribute('aria-label', progress);
   feedCount.title = progress;
   feedCount.hidden = false;
@@ -170,7 +226,10 @@ async function init() {
     sourcePosts = posts;
     skippedPosts = skipped;
     postsLoaded = true;
-    refreshFilters();
+    updateFilterPool();
+    if (feedMode === 'date') restoreTimePosition();
+    showNextBatch();
+    updateFeedStatus();
   } catch {
     message.textContent = 'The post list couldn’t load. Check that posts.json is next to index.html and contains valid post data, then reload the page.';
   } finally {
@@ -231,24 +290,37 @@ async function fade(hidden) {
   await pause(duration + 20);
 }
 
-async function shufflePosts() {
-  if (shuffling || allPosts.length < 2) return;
+async function changeFeed(mode = feedMode) {
+  if (shuffling || !allPosts.length) return;
   stopGrab();
   shuffling = true;
   controls.setShuffling(true);
   feed.inert = true;
   feed.setAttribute('aria-busy', 'true');
   feed.style.minHeight = `${feed.getBoundingClientRect().height}px`;
-  announcement.textContent = 'Shuffling posts…';
+  const modeChanged = mode !== feedMode;
+  feedMode = mode;
+  controls.setMode(feedMode);
+  if (modeChanged) saveFeedMode(feedMode);
+  announcement.textContent = feedMode === 'date' ? 'Loading posts, newest first…' : 'Shuffling posts…';
   try {
     await fade(true);
     showRandomQuote();
     updateFilterPool();
+    if (modeChanged) {
+      if (feedMode === 'date') {
+        resetDateOrder();
+        restoreTimePosition();
+      }
+      else unseenPosts = shuffledCopy(allPosts.filter(post => !seenPostKeys.has(post.key)));
+    }
     showNextBatch();
     updateFeedStatus();
     if (!reducedMotion.matches) await pause(50);
     await fade(false);
-    announcement.textContent = `Showing ${cards.length} posts. Shuffle ${++shuffleCount}.`;
+    announcement.textContent = feedMode === 'date'
+      ? `Newest first. Showing posts ${cards.length ? dateCursor - cards.length + 1 : 0}–${dateCursor} of ${allPosts.length}.`
+      : `Showing ${cards.length} posts. Shuffle ${++shuffleCount}.`;
   } finally {
     feed.classList.remove('is-faded');
     feed.style.removeProperty('min-height');
