@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://hachyderm.io/@selfcare/117769828263869159",
+      "category": "Satire",
+      "Date": "2026-12-11T21:36:00.000Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nasaspaceflight_ig/post/Dg0sgdYDirG",
       "category": "Space",
