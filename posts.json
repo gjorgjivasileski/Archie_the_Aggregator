@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sylvia_ritter/117773575730755249",
+      "category": "Art",
+      "Date": "2026-12-12T13:29:09.211Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/OmegaNekoSimp/status/2131743150234603833",
       "category": "Satire",
