@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mstdn.social/@kibcol1049/117772269749280983",
+      "category": "Satire",
+      "Date": "2026-12-12T07:57:01.516Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@fide_chess/post/Dg2OAjMo2RQ",
       "category": "Sport",
