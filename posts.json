@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n4hgbjughc2a",
+      "category": "Satire",
+      "Date": "2026-12-12T07:50:00.000Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://hachyderm.io/@selfcare/117769828263869159",
       "category": "Satire",
