@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@david_chisnall/117772486296106188",
+      "category": "Satire",
+      "Date": "2026-12-12T08:52:05.758Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/nlrg.bsky.social/post/3n4gza6msrs2b",
       "category": "Satire",
