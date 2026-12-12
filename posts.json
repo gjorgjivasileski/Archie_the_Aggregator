@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@wongmjane/post/Dg1AG-mowqw",
+      "category": "Satire",
+      "Date": "2026-12-12T00:20:00.000Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://sauropods.win/@futurebird/117772620777691417",
       "category": "Space",
