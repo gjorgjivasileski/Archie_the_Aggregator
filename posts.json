@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@inkican/117774240562574407",
+      "category": "Satire",
+      "Date": "2026-12-12T16:18:13.740Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/clutchpoints.bsky.social/post/3n4ijq3dhac2g",
       "category": "Sport",
