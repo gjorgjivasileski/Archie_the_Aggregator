@@ -2,6 +2,24 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/dougboneparth/status/2132190129343377843",
+      "category": "Satire",
+      "Date": "2026-12-13T19:05:15.669Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@digitalcortex/117780846265049839",
+      "category": "Satire",
+      "Date": "2026-12-13T20:18:08.761Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/twentyone21___/status/2132112222730018855",
       "category": "Art",
       "Date": "2026-12-13T13:55:41.285Z",
