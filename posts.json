@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mas.to/@skeletor/117781080914906815",
+      "category": "Satire",
+      "Date": "2026-12-13T21:17:49.233Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mrjonesspace.bsky.social/post/3n4l2wpo37s23",
       "category": "Space",
