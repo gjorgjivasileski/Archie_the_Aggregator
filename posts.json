@@ -2,6 +2,15 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/michaelmicasso/status/2132059006164426757",
+      "category": "Art",
+      "Date": "2026-12-13T10:24:13.467Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/VitalikButerin/status/2132091765842972908",
       "category": "Satire",
       "Date": "2026-12-13T12:34:23.983Z",
