@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/poteto/status/2132239697800048735",
+      "category": "Satire",
+      "Date": "2026-12-13T22:22:13.710Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mas.to/@skeletor/117781080914906815",
       "category": "Satire",
