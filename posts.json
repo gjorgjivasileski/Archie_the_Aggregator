@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.online/@streetartutopia/117780986478198606",
+      "category": "Art",
+      "Date": "2026-12-13T20:53:48.243Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/alxfazio/status/2132128390333321497",
       "category": "Satire",
