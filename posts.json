@@ -2,6 +2,24 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/SorcererShane/status/2132546464639516731",
+      "category": "Art",
+      "Date": "2026-12-14T18:41:12.624Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/alexinexxx/status/2132536197025042884",
+      "category": "Satire",
+      "Date": "2026-12-14T18:00:24.634Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/astro4pics/status/2132488499597386041",
       "category": "Space",
       "Date": "2026-12-14T14:50:52.681Z",
@@ -455,6 +473,15 @@
       "postURL": "https://x.com/twentyone21___/status/2132112222730018855",
       "category": "Art",
       "Date": "2026-12-13T13:55:41.285Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nurseratched64.bsky.social/post/3n4khol2xd22r",
+      "category": "Satire",
+      "Date": "2026-12-13T12:53:23.188Z",
       "Content": [
         "Image"
       ]
