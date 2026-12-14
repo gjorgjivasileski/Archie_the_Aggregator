@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/apod.shinyakato.dev/post/3n4mhrrdp4ka6",
+      "category": "Space",
+      "Date": "2026-12-14T08:00:29.906Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nba/post/Dg6J1r9D8si",
       "category": "Sport",
