@@ -1,10 +1,28 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/clintolsen/status/2132617502245195960",
+      "category": "Satire",
+      "Date": "2026-12-14T23:23:29.309Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@bagder/117787038324807350",
       "category": "IT",
       "Date": "2026-12-14T22:32:52.094Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/zoeloveshouses/status/2132597227550015649",
+      "category": "Satire",
+      "Date": "2026-12-14T22:02:55.445Z",
       "Content": [
         "Text"
       ]
