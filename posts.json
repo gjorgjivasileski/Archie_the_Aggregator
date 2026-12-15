@@ -1,12 +1,39 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@karltrew_art/post/Dg-sDuVDfrp",
+      "category": "Art",
+      "Date": "2026-12-15T18:37:12.835Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/paulnoth.bsky.social/post/3n4px6rlxos2u",
+      "category": "Satire",
+      "Date": "2026-12-15T17:14:11.727Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/finkd/status/2132868314942824880",
       "category": "Satire",
       "Date": "2026-12-15T16:00:07.716Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://beige.party/@Alice/117791149099266812",
+      "category": "Satire",
+      "Date": "2026-12-15T15:58:17.535Z",
+      "Content": [
+        "Text"
       ]
     },
     {
