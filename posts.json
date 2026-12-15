@@ -46,6 +46,24 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/Keyboards_bot/status/2132732540372893897",
+      "category": "IT",
+      "Date": "2026-12-15T07:00:36.536Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/headzoo/status/2132732473557565861",
+      "category": "Satire",
+      "Date": "2026-12-15T07:00:20.606Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://dair-community.social/@emilymbender/117788878803339894",
       "category": "Satire",
@@ -277,6 +295,15 @@
       "Date": "2026-12-14T18:00:24.634Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/snuffbait.bsky.social/post/3n4njbowhdk2m",
+      "category": "Satire",
+      "Date": "2026-12-14T17:59:57.726Z",
+      "Content": [
+        "Image"
       ]
     },
     {
