@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@alboardman/post/Dg-O-iVAYjP",
+      "category": "Satire",
+      "Date": "2026-12-15T14:23:05.987Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/gunnarmorling/status/2132832227536826422",
+      "category": "Satire",
+      "Date": "2026-12-15T13:36:43.808Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.online/@streetartutopia/117790263241150554",
+      "category": "Art",
+      "Date": "2026-12-15T12:13:00.413Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/Pontifex/status/2132796561302118568",
       "category": "IT",
