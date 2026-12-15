@@ -67,6 +67,11 @@ function parsePost(value) {
       && (match = url.pathname.match(/^\/(@[^/]+)\/post\/([\w-]+)$/))) {
       return { network: 'threads', id: match[2], key: `threads:${match[2]}`, url: `https://www.threads.com/${match[1]}/post/${match[2]}` };
     }
+    // Sharkey/Misskey notes use a different native iframe protocol, but
+    // remain in the existing Mastodon (Fediverse) network filter.
+    if (host === 'mk.absturztau.be' && (match = url.pathname.match(/^\/notes\/([a-z0-9]+)$/))) {
+      return { network: 'mastodon', embedType: 'misskey', id: match[1], key: `mastodon:${host}/notes/${match[1]}`, url: url.href };
+    }
     if ((match = url.pathname.match(/^\/@[^/]+\/(\d+)$/))
       || (match = url.pathname.match(/^\/users\/[^/]+\/statuses\/(\d+)$/))) {
       return { network: 'mastodon', id: match[1], key: `mastodon:${host}/${match[1]}`, url: url.href };
@@ -208,6 +213,8 @@ async function startCard(card) {
       if (stopped(card)) return;
       const identity = encodeURIComponent(did).replaceAll('%3A', ':');
       src = `https://embed.bsky.app/embed/${identity}/app.bsky.feed.post/${post.id}?id=${card.id}&colorMode=light`;
+    } else if (post.embedType === 'misskey') {
+      src = `${new URL(post.url).origin}/embed/notes/${post.id}`;
     } else if (post.network === 'threads') {
       src += '/';
     }
@@ -224,11 +231,11 @@ async function startCard(card) {
     frame.addEventListener('error', () => markUnavailable(card));
     if (post.network === 'mastodon') {
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
-      frame.addEventListener('load', () => requestMastodonHeight(card));
+      if (post.embedType !== 'misskey') frame.addEventListener('load', () => requestMastodonHeight(card));
     }
     card.viewport.append(frame);
     sizeEmbed(card);
-    if (post.network === 'mastodon') {
+    if (post.network === 'mastodon' && post.embedType !== 'misskey') {
       // Images can delay iframe.onload even after its message listener is ready.
       card.handshake = setInterval(() => requestMastodonHeight(card), 1000);
     }
@@ -238,7 +245,7 @@ async function startCard(card) {
 }
 
 function requestMastodonHeight(card) {
-  if (stopped(card) || !card.frame?.contentWindow) return;
+  if (stopped(card) || card.post.embedType === 'misskey' || !card.frame?.contentWindow) return;
   card.frame.contentWindow?.postMessage({ type: 'setHeight', id: card.id }, card.origin);
 }
 
@@ -289,7 +296,14 @@ window.addEventListener('message', event => {
     if (event.source !== card.frame.contentWindow || event.origin !== card.origin) continue;
     const data = event.data;
     let height;
-    if (card.post.network === 'threads') {
+    if (card.post.embedType === 'misskey') {
+      const iframeId = `v1_archie_${card.id}`;
+      if (data?.type === 'misskey:embed:ready') {
+        card.frame.contentWindow?.postMessage({ type: 'misskey:embedParent:registerIframeId', payload: { iframeId } }, card.origin);
+        return;
+      }
+      if (data?.type === 'misskey:embed:changeHeight' && data.iframeId === iframeId) height = Number(data.payload?.height);
+    } else if (card.post.network === 'threads') {
       if (typeof data === 'number' || (typeof data === 'string' && /^\d+(\.\d+)?$/.test(data))) height = Number(data);
     } else if (data && typeof data === 'object' && String(data.id) === String(card.id)) {
       if (card.post.network === 'bluesky' || data.type === 'setHeight') height = Number(data.height);
