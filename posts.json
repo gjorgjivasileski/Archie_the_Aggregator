@@ -2,6 +2,15 @@
   "posts": [
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@bagder/117789198143634874",
+      "category": "IT",
+      "Date": "2026-12-15T07:42:08.314Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://dair-community.social/@emilymbender/117788878803339894",
       "category": "Satire",
       "Date": "2026-12-15T06:20:55.568Z",
