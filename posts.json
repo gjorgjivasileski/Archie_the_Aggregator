@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/nasaearth/status/2133239020238877082",
+      "category": "Space",
+      "Date": "2026-12-16T16:33:10.746Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/plso.bsky.social/post/3n4rqly3vg22a",
       "category": "Satire",
@@ -248,6 +257,15 @@
       "postURL": "https://bsky.app/profile/introvertproblems.bsky.social/post/3n4prg36ha22x",
       "category": "Art",
       "Date": "2026-12-15T15:30:54.200Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/nasahubble/status/2132853186620747866",
+      "category": "Space",
+      "Date": "2026-12-15T15:00:00.843Z",
       "Content": [
         "Image"
       ]
