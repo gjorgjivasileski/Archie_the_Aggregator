@@ -2,6 +2,15 @@
   "posts": [
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.online/@streetartutopia/117795451947643400",
+      "category": "Art",
+      "Date": "2026-12-16T10:12:33.790Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@fesshole/117795029381568539",
       "category": "Satire",
       "Date": "2026-12-16T08:25:05.944Z",
