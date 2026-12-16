@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@fesshole/117795029381568539",
+      "category": "Satire",
+      "Date": "2026-12-16T08:25:05.944Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@g_art_space/post/Dg_3TkzmrZn",
       "category": "Art",
@@ -68,6 +77,15 @@
       "postURL": "https://x.com/0xgingergirl/status/2132949933653168288",
       "category": "Satire",
       "Date": "2026-12-15T21:24:27.133Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/webdesignmuseum.org/post/3n4qdg4jr522x",
+      "category": "Art",
+      "Date": "2026-12-15T20:53:02.972Z",
       "Content": [
         "Image"
       ]
