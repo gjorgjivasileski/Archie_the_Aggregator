@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://framapiaf.org/@davidrevoy/117797084391957375",
+      "category": "Art",
+      "Date": "2026-12-16T17:07:42.914Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/NASAAmes/status/2133245774934749421",
+      "category": "Space",
+      "Date": "2026-12-16T17:00:01.191Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/lcamtuf/status/2133239908261326956",
       "category": "Satire",
