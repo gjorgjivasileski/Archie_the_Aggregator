@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/craigweiss/status/2133283171483734026",
+      "category": "Satire",
+      "Date": "2026-12-16T19:28:37.223Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/olaren.dev/post/3n4sjyzaxsm22",
       "category": "Satire",
@@ -59,6 +68,15 @@
       "postURL": "https://x.com/NASA/status/2133232115403628798",
       "category": "Space",
       "Date": "2026-12-16T16:05:44.505Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/scotnational.bsky.social/post/3n4rtwdai3m24",
+      "category": "Politics",
+      "Date": "2026-12-16T11:21:06.486Z",
       "Content": [
         "Image"
       ]
