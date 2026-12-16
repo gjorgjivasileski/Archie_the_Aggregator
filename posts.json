@@ -145,12 +145,30 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/ArtOfTolkien/status/2132895445311521154",
+      "category": "Art",
+      "Date": "2026-12-15T17:47:56.100Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/paulnoth.bsky.social/post/3n4px6rlxos2u",
       "category": "Satire",
       "Date": "2026-12-15T17:14:11.727Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/elonmusk/status/2132871227039416589",
+      "category": "Politics",
+      "Date": "2026-12-15T16:11:42.014Z",
+      "Content": [
+        "Text"
       ]
     },
     {
