@@ -154,10 +154,9 @@ button { font: inherit; }
 .filter-shortcut { min-width: 2.75rem; min-height: 2.75rem; padding: .25rem; border: 0; border-radius: var(--button-radius); background: none; color: #a6d9ff; font: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .filter-shortcut:hover:not(:disabled), .filter-shortcut:focus-visible { color: #e0f4ff; text-shadow: 0 0 8px #91d4ff80; }
 .filter-shortcut:disabled { opacity: .55; cursor: default; }
-/* Network, date, and category buttons share equal columns across the panel. */
+/* All filters share equal columns across the panel. */
 .filter-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
 .filter-button { justify-content: flex-start; }
-.content-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .filter-options .filter-button { min-width: 0; }
 .filter-options .control-label { min-width: 0; overflow-wrap: anywhere; }
 .mobile-layout-panel { display: none; }

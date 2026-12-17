@@ -25,9 +25,9 @@
   <meta name="twitter:image:alt" content="Archie — A different perspective. A screenshot of native social posts beside the Archie wordmark.">
   <link rel="icon" type="image/png" sizes="64x64" href="../Buttons/favicon.png">
   <link rel="stylesheet" href="../styles.css?v=mobile-layout-20261210">
-  <link rel="stylesheet" href="../Buttons/buttons.css?v=mobile-layout-20261210">
+  <link rel="stylesheet" href="../Buttons/buttons.css?v=content-link-20261217">
   <script type="module" src="../Buttons/toolbar.js?v=mobile-toolbar-20261210"></script>
-  <script type="module" src="../Buttons/filter-buttons.js?v=day-window-20261210"></script>
+  <script type="module" src="../Buttons/filter-buttons.js?v=content-link-20261217"></script>
   <script type="module" src="../Buttons/layout-buttons.js?v=mobile-layout-20261210"></script>
 </head>
 <body>
@@ -178,8 +178,12 @@
             <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=content-20261207#content-video"/></svg>
             <span class="control-label">Video</span>
           </button>
+          <button class="control-button filter-button" type="button" data-filter-group="contentTypes" data-value="link" aria-label="Link" title="Posts that share a link" aria-pressed="true" disabled>
+            <svg class="filter-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><use href="../Buttons/icons.svg?v=content-link-20261217#content-link"/></svg>
+            <span class="control-label">Link</span>
+          </button>
         </div>
-        <p class="filter-description" id="content-description">Choose one or more types. Posts with images and video match either. Unclassified posts appear when all types are selected.</p>
+        <p class="filter-description" id="content-description">Posts match any selected type. To see only posts that share a link, choose None, then Link. Unclassified posts appear when all types are selected.</p>
       </fieldset>
       <fieldset class="filter-group" aria-labelledby="category-label">
         <legend>

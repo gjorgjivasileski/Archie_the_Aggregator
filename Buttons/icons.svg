@@ -98,6 +98,9 @@
     <rect x="3" y="5" width="22" height="18" rx="2"/>
     <path d="m11 10 7 4-7 4v-8ZM7 5v18m14-18v18M3 11h4m-4 6h4m14-6h4m-4 6h4"/>
   </symbol>
+  <symbol id="content-link" viewBox="0 0 28 28">
+    <path d="m12 9 4-4a5 5 0 0 1 7 7l-4 4M16 19l-4 4a5 5 0 0 1-7-7l4-4M10 18l8-8"/>
+  </symbol>
   <symbol id="x" viewBox="0 0 28 28">
     <path d="M5 4h5l13 20h-5L5 4ZM22 4l-8 10M6 24l8-10"/>
   </symbol>

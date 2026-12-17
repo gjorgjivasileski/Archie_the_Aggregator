@@ -1,7 +1,7 @@
 // Post metadata and the native embed container are managed here.
 // Native post bodies, media, links, and counts stay inside the networks' own views.
 // Optional editorial caption translations are displayed outside native embeds.
-import { normalizeContent } from './filters.js?v=day-window-20261210';
+import { normalizeContent } from './filters.js?v=content-link-20261217';
 
 const NETWORKS = {
   x: { name: 'X' },
