@@ -2,7 +2,7 @@ export const FILTER_STORAGE_KEY = 'archie.filters.v1';
 export const CATEGORIES = ['Satire', 'IT', 'Politics', 'Sport', 'Art', 'Space', ''];
 export const NETWORKS = ['x', 'mastodon', 'bluesky', 'threads'];
 export const DATE_RANGES = ['day', 'three-days', 'five-days', 'week', 'month', 'all'];
-export const CONTENT_TYPES = ['text', 'image', 'video'];
+export const CONTENT_TYPES = ['text', 'image', 'video', 'link'];
 const DAY = 24 * 60 * 60 * 1000;
 // Give the existing Last day selection a two-day window for global coverage.
 const DATE_WINDOWS = new Map([
@@ -13,9 +13,9 @@ const DATE_WINDOWS = new Map([
 export function normalizeContent(value) {
   const values = Array.isArray(value) ? value : [value];
   const selected = new Set(values.filter(item => typeof item === 'string').map(item => item.trim().toLowerCase()));
-  const media = CONTENT_TYPES.filter(type => type !== 'text' && selected.has(type));
-  // Text means text-only; a caption does not turn a media post into a text post.
-  return media.length ? media : selected.has('text') ? ['text'] : [];
+  // A link can accompany any format. Only images and videos displace text-only.
+  if (selected.has('image') || selected.has('video')) selected.delete('text');
+  return CONTENT_TYPES.filter(type => selected.has(type));
 }
 
 function normalizeFilters(filters) {
@@ -30,7 +30,12 @@ function normalizeFilters(filters) {
 export function readFilters() {
   try {
     const saved = JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY));
-    return normalizeFilters(saved?.version === 1 ? saved : null);
+    // Keep the old "All" selection inclusive without changing narrower choices.
+    if (saved?.version === 1 && Array.isArray(saved.contentTypes)
+      && ['text', 'image', 'video'].every(type => saved.contentTypes.includes(type))) {
+      saved.contentTypes = CONTENT_TYPES;
+    }
+    return normalizeFilters(saved?.version === 1 || saved?.version === 2 ? saved : null);
   } catch {
     return normalizeFilters(null);
   }
@@ -38,7 +43,7 @@ export function readFilters() {
 
 export function saveFilters(filters) {
   try {
-    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ version: 1, ...normalizeFilters(filters) }));
+    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ version: 2, ...normalizeFilters(filters) }));
     return true;
   } catch {
     return false;
