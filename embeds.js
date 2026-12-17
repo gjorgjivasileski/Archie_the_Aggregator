@@ -1,6 +1,6 @@
 // Post metadata and the native embed container are managed here.
 // Native post bodies, media, links, and counts stay inside the networks' own views.
-// Optional editorial caption translations are displayed outside native embeds.
+// Optional caption translations and related links are displayed outside native embeds.
 import { normalizeContent } from './filters.js?v=content-link-20261217';
 
 const NETWORKS = {
@@ -42,6 +42,7 @@ export function parsePosts(data) {
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes: normalizeContent(entry.Content),
+        relatedLink: normalizeRelatedLink(entry.RelatedLink),
         translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
           && typeof entry.Translation.from === 'string' && entry.Translation.from.trim()
           ? { text: entry.Translation.text.trim(), from: entry.Translation.from.trim() } : null,
@@ -49,6 +50,17 @@ export function parsePosts(data) {
     }
   }
   return { posts: [...posts.values()], skipped, duplicates };
+}
+
+function normalizeRelatedLink(value) {
+  if (typeof value?.url !== 'string' || typeof value.label !== 'string' || !value.label.trim()) return null;
+  try {
+    const url = new URL(value.url.trim());
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    return { url: url.href, label: value.label.trim() };
+  } catch {
+    return null;
+  }
 }
 
 function parsePost(value) {
@@ -115,6 +127,20 @@ export function createCard(post) {
     text.textContent = post.translation.text;
     caption.append(label, text);
     element.querySelector('.card-surface').append(caption);
+  }
+  if (post.relatedLink) {
+    const related = document.createElement('div');
+    related.className = 'related-post';
+    const label = document.createElement('span');
+    label.className = 'caption-translation-label';
+    label.textContent = 'Related post';
+    const link = document.createElement('a');
+    link.href = post.relatedLink.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = post.relatedLink.label + ' ↗';
+    related.append(label, link);
+    element.querySelector('.card-surface').append(related);
   }
   return {
     post, element, mount: element.querySelector('.embed-mount'),

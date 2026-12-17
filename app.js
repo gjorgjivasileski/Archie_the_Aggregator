@@ -1,4 +1,4 @@
-import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=content-link-20261217';
+import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=related-link-20261217';
 import { createMasonry } from './layout.js?v=mobile-layout-20261210';
 import { enableGrabScroll } from './navigation.js';
 import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=content-link-20261217';
