@@ -101,15 +101,16 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   .card-stage[data-interactive="true"] .post-card { cursor: auto; }
   body.is-grabbing, body.is-grabbing * { cursor: grabbing !important; user-select: none !important; }
 }
+.embed-slot { position: relative; }
 .embed-mount { width: 100%; min-width: 0; height: var(--embed-height, auto); overflow: hidden; border-radius: var(--card-radius); color-scheme: light; }
 /* Keep native embeds at a usable internal width, then fit the complete card. */
 .embed-viewport { width: var(--embed-width, 100%); transform: scale(var(--embed-scale, 1)); transform-origin: top left; }
 .embed-mount iframe { display: block; width: 100%; border: 0; }
 /* Some Mastodon servers use dark text on a transparent embed canvas. */
-.post-card[data-network="mastodon"] .embed-mount { background-color: #fff; }
+.embed-slot[data-network="mastodon"] .embed-mount { background-color: #fff; }
 .embed-mount .twitter-tweet { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
-.post-card:not([data-state="ready"]) .embed-mount { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.post-card[data-state="ready"] .embed-placeholder { display: none; }
+.embed-slot:not([data-state="ready"]) .embed-mount { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.embed-slot[data-state="ready"] .embed-placeholder { display: none; }
 .embed-placeholder {
   display: flex;
   flex-direction: column;
@@ -137,9 +138,10 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 }
 .caption-translation-label { display: block; color: #b4c9d9; font-size: .75rem; }
 .caption-translation p { margin: .25rem 0 0; white-space: pre-line; }
-.related-post a { display: inline-block; margin-top: .25rem; text-underline-offset: .2em; }
+.related-post { padding: 0; border: 0; }
+.related-post > .caption-translation-label { padding: .5rem .75rem; }
 .original-link { font-size: .8rem; text-underline-offset: .25em; }
-.post-card[data-state="unavailable"] .placeholder-lines { display: none; }
+.embed-slot[data-state="unavailable"] .placeholder-lines { display: none; }
 .site-footer { display: flex; align-items: center; justify-content: center; gap: .65rem; margin-top: 3rem; padding-block: 1rem; color: #7f94a6; font-size: .72rem; text-align: center; }
 .footer-spark { color: #8fbbdb; font-size: 1.2rem; }
 

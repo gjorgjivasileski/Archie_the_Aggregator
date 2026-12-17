@@ -61,10 +61,7 @@
         "Video",
         "Link"
       ],
-      "RelatedLink": {
-        "url": "https://x.com/DarioAmodei/status/2133656852638634030",
-        "label": "Dario Amodei’s post on X"
-      }
+      "RelatedPost": "https://x.com/DarioAmodei/status/2133656852638634030"
     },
     {
       "SN": "X",
