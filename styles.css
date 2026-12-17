@@ -125,6 +125,18 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .placeholder-network { color: #b4c9d9; font-size: .75rem; }
 .placeholder-lines { width: 100%; height: 4rem; background: linear-gradient(#94b2c41a 0 0) 0 0 / 65% 7px no-repeat, linear-gradient(#94b2c412 0 0) 0 24px / 100% 7px no-repeat, linear-gradient(#94b2c412 0 0) 0 48px / 84% 7px no-repeat; }
 .placeholder-message { margin: 0; color: #8da4b7; font-size: .8rem; line-height: 1.5; }
+.caption-translation {
+  margin-top: .5rem;
+  padding: .75rem 1rem;
+  border: 1px solid #9abed329;
+  border-radius: var(--card-radius);
+  background: #182a3a;
+  font-size: .85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.caption-translation-label { display: block; color: #b4c9d9; font-size: .75rem; }
+.caption-translation p { margin: .25rem 0 0; white-space: pre-line; }
 .original-link { font-size: .8rem; text-underline-offset: .25em; }
 .post-card[data-state="unavailable"] .placeholder-lines { display: none; }
 .site-footer { display: flex; align-items: center; justify-content: center; gap: .65rem; margin-top: 3rem; padding-block: 1rem; color: #7f94a6; font-size: .72rem; text-align: center; }

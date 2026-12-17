@@ -1,5 +1,6 @@
 // Post metadata and the native embed container are managed here.
-// Post bodies, media, links, and counts stay inside the networks' own views.
+// Native post bodies, media, links, and counts stay inside the networks' own views.
+// Optional editorial caption translations are displayed outside native embeds.
 import { normalizeContent } from './filters.js?v=day-window-20261210';
 
 const NETWORKS = {
@@ -41,6 +42,9 @@ export function parsePosts(data) {
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes: normalizeContent(entry.Content),
+        translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
+          && typeof entry.Translation.from === 'string' && entry.Translation.from.trim()
+          ? { text: entry.Translation.text.trim(), from: entry.Translation.from.trim() } : null,
       });
     }
   }
@@ -100,6 +104,18 @@ export function createCard(post) {
       </div>
     </div></div>`;
   element.querySelector('.original-link').href = post.url;
+  if (post.translation) {
+    const caption = document.createElement('div');
+    caption.className = 'caption-translation';
+    caption.lang = 'en';
+    const label = document.createElement('span');
+    label.className = 'caption-translation-label';
+    label.textContent = `Caption translated from ${post.translation.from}`;
+    const text = document.createElement('p');
+    text.textContent = post.translation.text;
+    caption.append(label, text);
+    element.querySelector('.card-surface').append(caption);
+  }
   return {
     post, element, mount: element.querySelector('.embed-mount'),
     viewport: element.querySelector('.embed-viewport'), id: ++nextId, started: false,
