@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@koen_hufkens/117803196333212012",
+      "category": "IT",
+      "Date": "2026-12-17T19:02:03.749Z",
+      "Content": [
+        "Text",
+        "Link"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/juliet.paris/post/3n4v2xq4v4v2w",
       "category": "Satire",
