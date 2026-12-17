@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/sjbastro.bsky.social/post/3n4ulp4lrnv2s",
+      "category": "Space",
+      "Date": "2026-12-17T13:31:53.896Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/TheLinuxITGuy/status/2133547778542362745",
+      "category": "IT",
+      "Date": "2026-12-17T13:00:04.462Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@gregfromenteau_art/post/DhDLQQIjM0O",
       "category": "Art",
@@ -74,6 +92,15 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@nixCraft/117801257892799147",
+      "category": "IT",
+      "Date": "2026-12-17T10:49:05.481Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@marijn/117801250624708870",
       "category": "Satire",
       "Date": "2026-12-17T10:47:14.581Z",
@@ -93,11 +120,29 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@bagder/117801170345397226",
+      "category": "IT",
+      "Date": "2026-12-17T10:26:49.713Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://merveilles.town/@prahou/117800998781193884",
       "category": "Art",
       "Date": "2026-12-17T09:43:11.754Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/B3laze/status/2133446612919664667",
+      "category": "Satire",
+      "Date": "2026-12-17T06:18:04.698Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -150,6 +195,15 @@
       "postURL": "https://bsky.app/profile/mouse-wife.bsky.social/post/3n4t2o5tos22w",
       "category": "Satire",
       "Date": "2026-12-16T22:54:30.255Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/realretroism/status/2133334594606817418",
+      "category": "Satire",
+      "Date": "2026-12-16T22:52:57.451Z",
       "Content": [
         "Image"
       ]
