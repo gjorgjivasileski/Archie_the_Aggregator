@@ -1,6 +1,42 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@marijn/117801250624708870",
+      "category": "Satire",
+      "Date": "2026-12-17T10:47:14.581Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@itsfoss/117801192479666390",
+      "category": "IT",
+      "Date": "2026-12-17T10:32:27.358Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://merveilles.town/@prahou/117800998781193884",
+      "category": "Art",
+      "Date": "2026-12-17T09:43:11.754Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/crumb.bsky.social/post/3n4timgydek2e",
+      "category": "Art",
+      "Date": "2026-12-17T03:04:06.240Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mouse-wife.bsky.social/post/3n4t2o5tos22w",
       "category": "Satire",
@@ -127,6 +163,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@n3rdi3bynatur3/post/DhBCCAxnfWQ",
+      "category": "Satire",
+      "Date": "2026-12-16T16:27:42.012Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/NASA/status/2133232115403628798",
       "category": "Space",
@@ -250,6 +295,15 @@
       "Date": "2026-12-16T02:32:18.079Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@pabloparedes.mx/post/Dg_aXi-iqSP",
+      "category": "Art",
+      "Date": "2026-12-16T01:21:52.470Z",
+      "Content": [
+        "Video"
       ]
     },
     {
