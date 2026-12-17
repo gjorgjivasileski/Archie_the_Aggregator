@@ -2,6 +2,24 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/eigenrobot/status/2133322704652575149",
+      "category": "Satire",
+      "Date": "2026-12-16T22:05:42.665Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nvidiaai/post/DhBnmr_ieGE",
+      "category": "IT",
+      "Date": "2026-12-16T22:04:05.000Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/craigweiss/status/2133283171483734026",
       "category": "Satire",
       "Date": "2026-12-16T19:28:37.223Z",
@@ -79,6 +97,15 @@
       "Date": "2026-12-16T16:05:44.505Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/DEEP_RED_BELLS/status/2133202661704871996",
+      "category": "Satire",
+      "Date": "2026-12-16T14:08:42.196Z",
+      "Content": [
+        "Text"
       ]
     },
     {
