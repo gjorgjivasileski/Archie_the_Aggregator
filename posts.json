@@ -101,6 +101,24 @@
     },
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/dame.is/post/3n4t4cwi3tc2v",
+      "category": "Satire",
+      "Date": "2026-12-16T23:23:59.852Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@tansuyegen/post/DhBv0LdhHrN",
+      "category": "Satire",
+      "Date": "2026-12-16T23:07:45.940Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mouse-wife.bsky.social/post/3n4t2o5tos22w",
       "category": "Satire",
       "Date": "2026-12-16T22:54:30.255Z",
