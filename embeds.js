@@ -50,6 +50,7 @@ export function parsePosts(data) {
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes: normalizeContent(entry.Content),
+        darkTheme: post.network === 'x' && entry.Theme === 'dark',
         relatedPost: related && related.key !== post.key ? related : null,
         translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
           && typeof entry.Translation.from === 'string' && entry.Translation.from.trim()
@@ -241,7 +242,7 @@ async function startEmbed(card) {
       const twitter = await loadTwitter();
       if (stopped(card)) return;
       const iframe = await twitter.widgets.createTweet(post.id, card.viewport, {
-        theme: 'light', conversation: 'none', dnt: true, align: 'center',
+        theme: post.darkTheme ? 'dark' : 'light', conversation: 'none', dnt: true, align: 'center',
         width: Math.min(550, Math.round(card.embedWidth)),
       });
       if (stopped(card)) {
