@@ -1,7 +1,7 @@
-import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=related-embed-20261217';
+import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=multi-category-20261218';
 import { createMasonry } from './layout.js?v=mobile-layout-20261210';
 import { enableGrabScroll } from './navigation.js';
-import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=content-link-20261217';
+import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=multi-category-20261218';
 import { createFeedButtons } from './Buttons/feed-buttons.js?v=time-feed-20261210';
 import { readFeedMode, saveFeedMode, readTimePosition, saveTimePosition } from './feed-state.js?v=time-memory-20261210';
 
