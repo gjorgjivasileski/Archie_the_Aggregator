@@ -1,6 +1,29 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/EhemijaMk/status/2133640154589868252",
+      "category": "Satire",
+      "Date": "2026-12-17T19:07:08.628Z",
+      "Content": [
+        "Video"
+      ],
+      "Translation": {
+        "from": "Macedonian",
+        "text": "Composition is not the only thing that matters; architecture matters too.\nLonsdaleite has a hexagonal lattice, unlike the cubic lattice of diamond.\nTheoretical calculations and simulations suggest that perfect, pure lonsdaleite should be harder than diamond, which has the highest hardness on the Mohs scale: 10."
+      }
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@koen_hufkens/117803196333212012",
+      "category": "IT",
+      "Date": "2026-12-17T19:02:03.749Z",
+      "Content": [
+        "Text",
+        "Link"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/juliet.paris/post/3n4v2xq4v4v2w",
       "category": "Satire",
