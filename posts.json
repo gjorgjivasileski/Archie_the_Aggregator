@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@AbandonedAmerica/117803277982145254",
+      "category": "Art",
+      "Date": "2026-12-17T19:22:49.608Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/EhemijaMk/status/2133640154589868252",
       "category": "Satire",
