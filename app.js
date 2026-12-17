@@ -1,4 +1,4 @@
-import { parsePosts, createCard, loadCard, disposeCard } from './embeds.js?v=content-link-20261217';
+import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=related-embed-20261217';
 import { createMasonry } from './layout.js?v=mobile-layout-20261210';
 import { enableGrabScroll } from './navigation.js';
 import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=content-link-20261217';
@@ -46,37 +46,37 @@ let currentQuote;
 const masonry = createMasonry(feed, () => cards, mobile);
 const stopGrab = enableGrabScroll(document.querySelector('.demo'), target =>
   !mobile.matches && !shuffling && !(interactive && target.closest('.post-card')));
-let cardsByElement = new Map();
+let embedsByElement = new Map();
 const pendingEmbeds = new Set();
 const loadingEmbeds = new Set();
-// Keep waiting cards observed so scrolling away removes them from the queue.
-const cardObserver = new IntersectionObserver(entries => {
+// Keep waiting embeds observed so scrolling away removes them from the queue.
+const embedObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    const card = cardsByElement.get(entry.target);
-    if (!card || card.started || card.disposed) continue;
-    if (entry.isIntersecting) pendingEmbeds.add(card);
-    else pendingEmbeds.delete(card);
+    const embed = embedsByElement.get(entry.target);
+    if (!embed || embed.started || embed.disposed) continue;
+    if (entry.isIntersecting) pendingEmbeds.add(embed);
+    else pendingEmbeds.delete(embed);
   }
   loadPendingEmbeds();
 }, { rootMargin: `${PRELOAD_DISTANCE}px 0px` });
 
 function loadPendingEmbeds() {
-  for (const card of pendingEmbeds) {
+  for (const embed of pendingEmbeds) {
     if (loadingEmbeds.size >= MAX_CONCURRENT_EMBEDS) break;
-    pendingEmbeds.delete(card);
-    if (card.disposed || card.started || cardsByElement.get(card.element) !== card) continue;
-    // Layout and scroll may have changed since the observer queued this card.
-    const bounds = card.element.getBoundingClientRect();
+    pendingEmbeds.delete(embed);
+    if (embed.disposed || embed.started || embedsByElement.get(embed.element) !== embed) continue;
+    // Layout and scroll may have changed since the observer queued this embed.
+    const bounds = embed.element.getBoundingClientRect();
     if (bounds.bottom < -PRELOAD_DISTANCE || bounds.top > innerHeight + PRELOAD_DISTANCE
       || bounds.right <= 0 || bounds.left >= document.documentElement.clientWidth) continue;
-    cardObserver.unobserve(card.element);
-    loadingEmbeds.add(card);
-    // loadCard settles on readiness, failure, timeout, or disposal, not insertion.
+    embedObserver.unobserve(embed.element);
+    loadingEmbeds.add(embed);
+    // loadEmbed settles on readiness, failure, timeout, or disposal, not insertion.
     const finished = () => {
-      loadingEmbeds.delete(card);
+      loadingEmbeds.delete(embed);
       loadPendingEmbeds();
     };
-    loadCard(card).then(finished, finished);
+    loadEmbed(embed).then(finished, finished);
   }
 }
 
@@ -147,18 +147,20 @@ function rememberTimePosition() {
 
 function showNextBatch() {
   const posts = feedMode === 'date' ? nextDateBatch() : nextShuffleBatch();
-  cardObserver.disconnect();
+  embedObserver.disconnect();
   pendingEmbeds.clear();
   cards.forEach(disposeCard);
   cards = posts.map(createCard);
   cards.forEach(card => { card.element.querySelector('.card-surface').inert = !interactive; });
-  cardsByElement = new Map(cards.map(card => [card.element, card]));
+  // Queue each native embed independently while counting and laying out one feed card.
+  const embeds = cards.flatMap(card => card.embeds);
+  embedsByElement = new Map(embeds.map(embed => [embed.element, embed]));
   feed.replaceChildren(...cards.map(card => card.element));
   posts.forEach(post => seenPostKeys.add(post.key));
   rememberTimePosition();
   updatePositions();
   masonry.observe(cards);
-  cards.forEach(card => cardObserver.observe(card.element));
+  embeds.forEach(embed => embedObserver.observe(embed.element));
 }
 
 function updateFilterPool() {

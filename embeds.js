@@ -1,6 +1,6 @@
 // Post metadata and the native embed container are managed here.
 // Native post bodies, media, links, and counts stay inside the networks' own views.
-// Optional editorial caption translations are displayed outside native embeds.
+// A feed card can group a primary embed, a translated caption and a related embed.
 import { normalizeContent } from './filters.js?v=content-link-20261217';
 
 const NETWORKS = {
@@ -37,11 +37,13 @@ export function parsePosts(data) {
     else {
       const undated = entry.Date == null || (typeof entry.Date === 'string' && !entry.Date.trim());
       const publishedAt = typeof entry.Date === 'string' ? Date.parse(entry.Date) : NaN;
+      const related = typeof entry.RelatedPost === 'string' ? parsePost(entry.RelatedPost.trim()) : null;
       posts.set(post.key, {
         ...post, category: entry.category.trim(),
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes: normalizeContent(entry.Content),
+        relatedPost: related && related.key !== post.key ? related : null,
         translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
           && typeof entry.Translation.from === 'string' && entry.Translation.from.trim()
           ? { text: entry.Translation.text.trim(), from: entry.Translation.from.trim() } : null,
@@ -84,26 +86,40 @@ function parsePost(value) {
   return null;
 }
 
-export function createCard(post) {
+function createEmbed(post) {
   const network = NETWORKS[post.network];
-  const element = document.createElement('li');
-  element.className = 'post-card';
+  const element = document.createElement('div');
+  element.className = 'embed-slot';
   element.dataset.network = post.network;
   element.dataset.state = 'waiting';
-  element.dataset.post = post.key;
+  element.setAttribute('role', 'group');
   element.setAttribute('aria-label', `${network.name} post`);
   // Everything interpolated here is a local constant, never post content.
   element.innerHTML = `
-    <div class="card-shell"><div class="card-surface" inert>
-      <div class="embed-mount" aria-hidden="true" inert><div class="embed-viewport"></div></div>
-      <div class="embed-placeholder">
-        <span class="placeholder-network">${network.name}</span>
-        <span class="placeholder-lines" aria-hidden="true"></span>
-        <p class="placeholder-message">Waiting to load…</p>
-        <a class="original-link" target="_blank" rel="noopener noreferrer">Open on ${network.name} ↗</a>
-      </div>
-    </div></div>`;
+    <div class="embed-mount" aria-hidden="true" inert><div class="embed-viewport"></div></div>
+    <div class="embed-placeholder">
+      <span class="placeholder-network">${network.name}</span>
+      <span class="placeholder-lines" aria-hidden="true"></span>
+      <p class="placeholder-message">Waiting to load…</p>
+      <a class="original-link" target="_blank" rel="noopener noreferrer">Open on ${network.name} ↗</a>
+    </div>`;
   element.querySelector('.original-link').href = post.url;
+  return {
+    post, element, mount: element.querySelector('.embed-mount'),
+    viewport: element.querySelector('.embed-viewport'), id: ++nextId, started: false,
+  };
+}
+
+export function createCard(post) {
+  const element = document.createElement('li');
+  element.className = 'post-card';
+  element.dataset.network = post.network;
+  element.dataset.post = post.key;
+  element.innerHTML = '<div class="card-shell"><div class="card-surface" inert></div></div>';
+  const surface = element.querySelector('.card-surface');
+  const primary = createEmbed(post);
+  const embeds = [primary];
+  surface.append(primary.element);
   if (post.translation) {
     const caption = document.createElement('div');
     caption.className = 'caption-translation';
@@ -114,19 +130,29 @@ export function createCard(post) {
     const text = document.createElement('p');
     text.textContent = post.translation.text;
     caption.append(label, text);
-    element.querySelector('.card-surface').append(caption);
+    surface.append(caption);
   }
-  return {
-    post, element, mount: element.querySelector('.embed-mount'),
-    viewport: element.querySelector('.embed-viewport'), id: ++nextId, started: false,
-  };
+  if (post.relatedPost) {
+    const related = createEmbed(post.relatedPost);
+    const section = document.createElement('div');
+    section.className = 'related-post';
+    const label = document.createElement('span');
+    label.className = 'caption-translation-label';
+    label.textContent = 'Related post';
+    section.append(label, related.element);
+    surface.append(section);
+    embeds.push(related);
+  }
+  return { element, embeds };
 }
 
 export function disposeCard(card) {
-  card.disposed = true;
-  clearEmbed(card);
+  for (const embed of card.embeds) {
+    embed.disposed = true;
+    clearEmbed(embed);
+    finishLoad(embed);
+  }
   card.element.remove();
-  finishLoad(card);
 }
 
 function clearEmbed(card) {
@@ -171,7 +197,7 @@ function markUnavailable(card) {
 }
 
 // The queue waits for readiness, failure, or cancellation—not iframe insertion.
-export function loadCard(card) {
+export function loadEmbed(card) {
   if (card.loadPromise) return card.loadPromise;
   card.loadPromise = new Promise(resolve => { card.resolveLoad = resolve; });
   if (stopped(card)) {
@@ -179,11 +205,11 @@ export function loadCard(card) {
     return card.loadPromise;
   }
   card.started = true;
-  startCard(card);
+  startEmbed(card);
   return card.loadPromise;
 }
 
-async function startCard(card) {
+async function startEmbed(card) {
   try {
     card.element.dataset.state = 'loading';
     card.element.querySelector('.placeholder-message').textContent = 'Loading the original post…';
