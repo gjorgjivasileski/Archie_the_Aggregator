@@ -52,12 +52,14 @@ export function saveFilters(filters) {
 
 export function filterPosts(posts, filters, now = Date.now()) {
   const categories = new Set(filters.categories);
+  const matchesCategory = value => Array.isArray(value)
+    ? value.some(category => categories.has(category)) : categories.has(value);
   const networks = new Set(filters.networks);
   const contentTypes = new Set(filters.contentTypes ?? CONTENT_TYPES);
   const includeUnclassified = CONTENT_TYPES.every(type => contentTypes.has(type));
   const duration = DATE_WINDOWS.get(filters.dateRange);
   // Undated posts count as new until a publication date is supplied.
-  return posts.filter(post => categories.has(post.category) && networks.has(post.network)
+  return posts.filter(post => matchesCategory(post.category) && networks.has(post.network)
     && (post.contentTypes?.length ? post.contentTypes.some(type => contentTypes.has(type)) : includeUnclassified)
     && (duration === undefined || post.undated === true || (Number.isFinite(post.publishedAt)
       && post.publishedAt >= now - duration && post.publishedAt <= now)));

@@ -1,7 +1,7 @@
 // Post metadata and the native embed container are managed here.
 // Native post bodies, media, links, and counts stay inside the networks' own views.
 // A feed card can group a primary embed, a translated caption and a related embed.
-import { normalizeContent } from './filters.js?v=content-link-20261217';
+import { normalizeContent } from './filters.js?v=multi-category-20261218';
 
 const NETWORKS = {
   x: { name: 'X' },
@@ -19,14 +19,21 @@ const compactFeed = matchMedia('(max-width: 700px)');
 let twitterRequest;
 let nextId = 0;
 
+// Existing posts use a single string, including '' for Uncategorized.
+function normalizeCategory(value) {
+  if (typeof value === 'string') return value.trim();
+  if (!Array.isArray(value) || !value.length || !value.every(item => typeof item === 'string')) return null;
+  return value.map(item => item.trim());
+}
+
 export function parsePosts(data) {
   if (!data || !Array.isArray(data.posts)) throw new TypeError('Expected a posts collection');
   const posts = new Map();
   let skipped = 0;
   let duplicates = 0;
   for (const entry of data.posts) {
-    if (!entry || typeof entry.SN !== 'string' || typeof entry.postURL !== 'string'
-      || typeof entry.category !== 'string') {
+    const category = normalizeCategory(entry?.category);
+    if (!entry || typeof entry.SN !== 'string' || typeof entry.postURL !== 'string' || category === null) {
       skipped++;
       continue;
     }
@@ -39,7 +46,7 @@ export function parsePosts(data) {
       const publishedAt = typeof entry.Date === 'string' ? Date.parse(entry.Date) : NaN;
       const related = typeof entry.RelatedPost === 'string' ? parsePost(entry.RelatedPost.trim()) : null;
       posts.set(post.key, {
-        ...post, category: entry.category.trim(),
+        ...post, category,
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes: normalizeContent(entry.Content),
