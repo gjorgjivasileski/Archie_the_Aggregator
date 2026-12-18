@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/elonmusk/status/2133743338071212488",
+      "category": "IT",
+      "Date": "2026-12-18T01:57:09.487Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/ens0.me/post/3n4vpvezk7225",
       "category": "Satire",
