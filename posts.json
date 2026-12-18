@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/elonmusk/status/2133975583457747018",
+      "category": "Satire",
+      "Date": "2026-12-18T17:20:01.102Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@dicktracyroguesgallery/post/DhGPOYroLB7",
+      "category": "Art",
+      "Date": "2026-12-18T16:59:11.280Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@karltrew_art/post/DhGIL13jaQa",
       "category": "Art",
@@ -30,6 +48,15 @@
     },
     {
       "SN": "Threads",
+      "postURL": "https://www.threads.com/@wongmjane/post/DhGDJUGnImR",
+      "category": "IT",
+      "Date": "2026-12-18T15:13:38.278Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
       "postURL": "https://www.threads.com/@carolinewarnes.sydney/post/DhGB0VSkTGJ",
       "category": "Satire",
       "Date": "2026-12-18T15:02:02.110Z",
@@ -51,6 +78,15 @@
       "postURL": "https://mastodon.social/@alekairos/117807786589898439",
       "category": "Art",
       "Date": "2026-12-18T14:29:25.501Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@promptadventures/post/DhF9bg6G_tB",
+      "category": "Art",
+      "Date": "2026-12-18T14:23:41.645Z",
       "Content": [
         "Image"
       ]
