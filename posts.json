@@ -2,6 +2,30 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/IntCyberDigest/status/2134064919079178667",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-18T23:15:00.374Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/cdnhistoryehx.bsky.social/post/3n4xxtesewa2b",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-18T21:47:01.347Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/neil404/status/2134028990713069912",
       "category": "Art",
       "Date": "2026-12-18T20:52:14.384Z",
@@ -158,6 +182,18 @@
       "postURL": "https://x.com/demishassabis/status/2133966950648643796",
       "category": "IT",
       "Date": "2026-12-18T16:45:42.880Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/16bitnostalgia/status/2133965423372873991",
+      "category": [
+        "Art",
+        "IT"
+      ],
+      "Date": "2026-12-18T16:39:38.749Z",
       "Content": [
         "Image"
       ]
@@ -364,6 +400,15 @@
       "postURL": "https://www.threads.com/@carnage4life/post/DhFn4pQmPWf",
       "category": "IT",
       "Date": "2026-12-18T11:15:25.946Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/RetroMemoriesHQ/status/2133873909959422197",
+      "category": "Art",
+      "Date": "2026-12-18T10:36:00.251Z",
       "Content": [
         "Image"
       ]
