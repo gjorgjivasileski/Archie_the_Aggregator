@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n4wew3b5f22v",
+      "category": "Art",
+      "Date": "2026-12-18T06:35:50.677Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@jake_osterkamp/post/DhE4hz-Ft_O",
       "category": "Satire",
@@ -25,6 +34,15 @@
       "Date": "2026-12-18T03:29:26.962Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://zeroes.ca/@datum/117805113181167288",
+      "category": "Satire",
+      "Date": "2026-12-18T03:09:32.516Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -326,6 +344,15 @@
         "from": "Macedonian",
         "text": "A 2,500-year-old gold funerary mask from the necropolis near Koroshishta, in the Struga region, on public display for the first time! Archaeologists believe it may be even older than the masks from Trebenishte. On display today at the Archaeological Museum in Skopje (13:30–18:00 only). 🏛️ If you're near the square… #Culture #Archaeology #Macedonia"
       }
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/untitledanim8/status/2133563298889314531",
+      "category": "Art",
+      "Date": "2026-12-17T14:01:44.801Z",
+      "Content": [
+        "Image"
+      ]
     },
     {
       "SN": "Threads",
