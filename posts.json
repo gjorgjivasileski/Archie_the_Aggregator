@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@nixCraft/117804962269875411",
+      "category": "IT",
+      "Date": "2026-12-18T02:31:09.828Z",
+      "Content": [
+        "Text",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/elonmusk/status/2133743338071212488",
       "category": "IT",
