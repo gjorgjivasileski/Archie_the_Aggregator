@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/IntCyberDigest/status/2134064919079178667",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-18T23:15:00.374Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/cdnhistoryehx.bsky.social/post/3n4xxtesewa2b",
       "category": [
