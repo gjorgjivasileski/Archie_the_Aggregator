@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@AbandonedAmerica/117809053205213833",
+      "category": "Art",
+      "Date": "2026-12-18T19:51:32.511Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/ryanrhughes/status/2134000811164213271",
       "category": "IT",
