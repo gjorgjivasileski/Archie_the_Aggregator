@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/ens0.me/post/3n4vpvezk7225",
+      "category": "Satire",
+      "Date": "2026-12-18T00:19:38.788Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/espn/status/2133712523383775467",
       "category": "Sport",
@@ -20,6 +29,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/hancore_linux/status/2133710571631743292",
+      "category": "Art",
+      "Date": "2026-12-17T23:46:57.359Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nba/post/DhEUrLEmdha",
       "category": "Sport",
@@ -28,6 +46,15 @@
         "Image",
         "Video",
         "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@wongmjane/post/DhEUWq9n0Mr",
+      "category": "IT",
+      "Date": "2026-12-17T23:05:31.732Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -49,6 +76,15 @@
       "Date": "2026-12-17T22:55:30.123Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/eva.computer/post/3n4vl6jfnt223",
+      "category": "Satire",
+      "Date": "2026-12-17T22:55:16.661Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -158,6 +194,15 @@
       "Date": "2026-12-17T16:14:04.600Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/realxemo/status/2133588336505692174",
+      "category": "Satire",
+      "Date": "2026-12-17T15:41:14.234Z",
+      "Content": [
+        "Text"
       ]
     },
     {
