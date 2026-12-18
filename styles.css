@@ -126,7 +126,7 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .placeholder-network { color: #b4c9d9; font-size: .75rem; }
 .placeholder-lines { width: 100%; height: 4rem; background: linear-gradient(#94b2c41a 0 0) 0 0 / 65% 7px no-repeat, linear-gradient(#94b2c412 0 0) 0 24px / 100% 7px no-repeat, linear-gradient(#94b2c412 0 0) 0 48px / 84% 7px no-repeat; }
 .placeholder-message { margin: 0; color: #8da4b7; font-size: .8rem; line-height: 1.5; }
-.caption-translation, .related-post {
+.post-note, .caption-translation, .related-post {
   margin-top: .5rem;
   padding: .75rem 1rem;
   border: 1px solid #9abed329;
@@ -135,6 +135,13 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   font-size: .85rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+.post-note {
+  margin: 0 0 .4rem;
+  padding: .375rem .75rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-align: center;
 }
 .caption-translation-label { display: block; color: #b4c9d9; font-size: .75rem; }
 .caption-translation p { margin: .25rem 0 0; white-space: pre-line; }

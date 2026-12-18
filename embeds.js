@@ -1,6 +1,6 @@
 // Post metadata and the native embed container are managed here.
 // Native post bodies, media, links, and counts stay inside the networks' own views.
-// A feed card can group a primary embed, a translated caption and a related embed.
+// A feed card can group a note, a primary embed, a translated caption and a related embed.
 import { normalizeContent } from './filters.js?v=multi-category-20261218';
 
 const NETWORKS = {
@@ -50,6 +50,7 @@ export function parsePosts(data) {
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes: normalizeContent(entry.Content),
+        note: typeof entry.Note === 'string' ? entry.Note.trim() : '',
         darkTheme: post.network === 'x' && entry.Theme === 'dark',
         relatedPost: related && related.key !== post.key ? related : null,
         translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
@@ -127,6 +128,13 @@ export function createCard(post) {
   const surface = element.querySelector('.card-surface');
   const primary = createEmbed(post);
   const embeds = [primary];
+  if (post.note) {
+    const note = document.createElement('div');
+    note.className = 'post-note';
+    note.setAttribute('role', 'note');
+    note.textContent = post.note;
+    surface.append(note);
+  }
   surface.append(primary.element);
   if (post.translation) {
     const caption = document.createElement('div');
