@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/SnoopDogg/status/2133758350882214200",
+      "category": "Satire",
+      "Date": "2026-12-18T02:56:48.820Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@nixCraft/117804962269875411",
       "category": "IT",
