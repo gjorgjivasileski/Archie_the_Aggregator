@@ -29,6 +29,16 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mstdn.ca/@atomicker/117809068363180488",
+      "category": "Art",
+      "Date": "2026-12-18T19:55:23.805Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@AbandonedAmerica/117809053205213833",
       "category": "Art",
       "Date": "2026-12-18T19:51:32.511Z",
@@ -226,6 +236,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/usamailbox.bsky.social/post/3n4xa3zudx22m",
+      "category": "Art",
+      "Date": "2026-12-18T14:42:23.650Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@alekairos/117807786589898439",
       "category": "Art",
@@ -272,6 +291,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/_logicalzen/status/2133918286718845332",
+      "category": "Art",
+      "Date": "2026-12-18T13:32:20.495Z",
+      "Content": [
+        "Image"
       ]
     },
     {
