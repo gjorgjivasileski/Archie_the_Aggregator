@@ -20,6 +20,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@alekairos/117807786589898439",
+      "category": "Art",
+      "Date": "2026-12-18T14:29:25.501Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/rosemarymosco.com/post/3n4x6axdy5s2s",
       "category": "Art",
@@ -36,6 +45,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/coreybrickley.bsky.social/post/3n4wyvswmls2a",
+      "category": "Satire",
+      "Date": "2026-12-18T12:33:36.788Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -93,10 +111,28 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/brockpierson/status/2133777021394096502",
+      "category": "Satire",
+      "Date": "2026-12-18T04:11:00.217Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@cosmicprintpress/post/DhE0vWckZqR",
       "category": "Space",
       "Date": "2026-12-18T03:48:31.122Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/epiclotrmemes/status/2133769005009662058",
+      "category": "Satire",
+      "Date": "2026-12-18T03:39:08.962Z",
       "Content": [
         "Image"
       ]
@@ -268,6 +304,15 @@
       "Date": "2026-12-17T22:53:00.000Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/antoniosarosi/status/2133687758745198835",
+      "category": "Satire",
+      "Date": "2026-12-17T22:16:18.343Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -643,6 +688,15 @@
       "Date": "2026-12-17T07:57:14.016Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/pardy.at/post/3n4tyo2nmhk2z",
+      "category": "IT",
+      "Date": "2026-12-17T07:51:17.231Z",
+      "Content": [
+        "Video"
       ]
     },
     {
