@@ -1,6 +1,27 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/titsay.bsky.social/post/3n4ze4esc5s22",
+      "category": [
+        "Satire",
+        "Art"
+      ],
+      "Date": "2026-12-19T10:59:41.745Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://icelandphotos.co.uk/@mo/117812212400107936",
+      "category": "Satire",
+      "Date": "2026-12-19T09:14:58.005Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/SorcererShane/status/2134167085303693684",
       "category": "Art",
@@ -761,6 +782,15 @@
       "Date": "2026-12-18T02:13:18.516Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/catwscarf/status/2133745510104363506",
+      "category": "Satire",
+      "Date": "2026-12-18T02:05:47.340Z",
+      "Content": [
+        "Image"
       ]
     },
     {
