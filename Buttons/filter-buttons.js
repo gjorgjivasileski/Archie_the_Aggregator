@@ -1,5 +1,5 @@
 import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../filters.js?v=multi-category-20261218';
-import { parsePosts } from '../embeds.js?v=multi-category-20261218';
+import { parsePosts } from '../embeds.js?v=reentry-20261219';
 
 const buttons = [...document.querySelectorAll('[data-filter-group]')];
 const dateButtons = [...document.querySelectorAll('[data-date-range]')];
