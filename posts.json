@@ -19,6 +19,18 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/thesupermannx/status/2134117870791717314",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-19T02:45:25.046Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/puppy.dizzywolf.house/post/3n4yiibohpk2m",
       "category": [
@@ -187,6 +199,15 @@
       "Date": "2026-12-18T19:32:59.833Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@i.c.e.s.y/post/DhGgoCdRAsj",
+      "category": "Satire",
+      "Date": "2026-12-18T19:31:14.000Z",
+      "Content": [
+        "Text"
       ]
     },
     {
