@@ -10,6 +10,25 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@arstechnica/117815169253201265",
+      "category": "Satire",
+      "Date": "2026-12-19T21:46:55.997Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/BreakTheCurse7/status/2134396641323159611",
+      "category": "Art",
+      "Date": "2026-12-19T21:13:09.120Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/yettofindaname.bsky.social/post/3n52foc3lrk2l",
       "category": [
@@ -209,6 +228,15 @@
       "postURL": "https://mstdn.social/@grickle/117814067897119947",
       "category": "Art",
       "Date": "2026-12-19T17:06:50.637Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@comicsforchristmas/post/DhIzaYkJCtA",
+      "category": "Art",
+      "Date": "2026-12-19T16:53:52.801Z",
       "Content": [
         "Image"
       ]
@@ -739,6 +767,15 @@
         "Satire"
       ],
       "Date": "2026-12-18T21:47:01.347Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@jorge_jimenez_art/post/DhGqaMPDWDR",
+      "category": "Art",
+      "Date": "2026-12-18T20:56:43.767Z",
       "Content": [
         "Image"
       ]
