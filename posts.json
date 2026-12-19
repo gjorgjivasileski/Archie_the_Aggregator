@@ -104,6 +104,16 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MA6S51R1HXNTTAPMQ8ZZ84HR",
+      "category": "Space",
+      "Date": "2026-12-19T09:12:00.020Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://fosstodon.org/@Gina/117812185929099257",
       "category": [
         "IT",

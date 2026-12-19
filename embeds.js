@@ -1,5 +1,5 @@
 // Post metadata and the native embed container are managed here.
-// Native post bodies, media, links, and counts stay inside the networks' own views.
+// Use the network's native view where available. Reentry provides public HTML instead.
 // A feed card can group a note, a primary embed, a translated caption and a related embed.
 import { normalizeContent } from './filters.js?v=multi-category-20261218';
 
@@ -38,7 +38,7 @@ export function parsePosts(data) {
       continue;
     }
     const post = parsePost(entry.postURL.trim());
-    // The declared network must match the URL used for the native embed.
+    // The declared network must match the URL used for the card.
     if (!post || entry.SN.trim().toLowerCase() !== post.network) skipped++;
     else if (posts.has(post.key)) duplicates++;
     else {
@@ -81,6 +81,16 @@ function parsePost(value) {
     if (['threads.com', 'threads.net'].includes(host)
       && (match = url.pathname.match(/^\/(@[^/]+)\/post\/([\w-]+)$/))) {
       return { network: 'threads', id: match[2], key: `threads:${match[2]}`, url: `https://www.threads.com/${match[1]}/post/${match[2]}` };
+    }
+    // Reentry uses GoToSocial status URLs and belongs in the Mastodon filter.
+    if (url.origin === 'https://reentry.codl.fr'
+      && (match = url.pathname.match(/^\/(?:@|users\/)([a-z0-9_]+)\/statuses\/([0-7][0-9a-hjkmnp-tv-z]{25})$/i))) {
+      const handle = match[1];
+      const id = match[2].toUpperCase();
+      return {
+        network: 'mastodon', embedType: 'reentry', handle, id,
+        key: `mastodon:${host}/${id}`, url: `${url.origin}/@${handle}/statuses/${id}`,
+      };
     }
     // Sharkey/Misskey notes use a different native iframe protocol, but
     // remain in the existing Mastodon (Fediverse) network filter.
@@ -172,6 +182,7 @@ export function disposeCard(card) {
 }
 
 function clearEmbed(card) {
+  card.request?.abort();
   clearTimeout(card.timeout);
   clearInterval(card.handshake);
   cancelAnimationFrame(card.resizeFrame);
@@ -246,6 +257,16 @@ async function startEmbed(card) {
       original.textContent = `Open on ${network.name} ↗`;
     }
     observeEmbedSize(card);
+    if (post.embedType === 'reentry') {
+      card.request = new AbortController();
+      const { loadReentryCard } = await import('./reentry.js?v=reentry-20261219');
+      const article = await loadReentryCard(post, card.request.signal);
+      if (stopped(card)) return;
+      card.viewport.append(article);
+      sizeEmbed(card);
+      markReady(card);
+      return;
+    }
     if (post.network === 'x') {
       const twitter = await loadTwitter();
       if (stopped(card)) return;
