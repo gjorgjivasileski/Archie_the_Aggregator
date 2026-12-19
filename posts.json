@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/IntCyberDigest/status/2134321610358436102",
+      "category": "IT",
+      "Date": "2026-12-19T16:15:00.344Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/twonks.bsky.social/post/3n4zusy37oc2h",
       "category": [
