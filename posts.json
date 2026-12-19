@@ -46,6 +46,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://hachyderm.io/@thomasfuchs/117814757543588802",
+      "category": "Satire",
+      "Date": "2026-12-19T20:02:13.807Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@joanwestenberg/post/DhJH_ImEp8Z",
       "category": "Satire",
@@ -108,6 +117,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/pianavyshnya/status/2134335986574168207",
+      "category": "Satire",
+      "Date": "2026-12-19T17:12:07.901Z",
+      "Content": [
+        "Text"
       ]
     },
     {
