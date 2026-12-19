@@ -14,6 +14,19 @@
     },
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/jeremymorrell.dev/post/3n4xyfnils22q",
+      "category": [
+        "IT",
+        "Satire",
+        "Art"
+      ],
+      "Date": "2026-12-18T21:57:15.445Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/cdnhistoryehx.bsky.social/post/3n4xxtesewa2b",
       "category": [
         "Art",
@@ -78,6 +91,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/wildcomputers/status/2134009048680862019",
+      "category": "Satire",
+      "Date": "2026-12-18T19:32:59.833Z",
+      "Content": [
+        "Image"
       ]
     },
     {
