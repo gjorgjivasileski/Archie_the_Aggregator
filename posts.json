@@ -110,6 +110,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/splitbycomma/status/2134356199441330561",
+      "category": "Satire",
+      "Date": "2026-12-19T18:32:27.024Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@nixCraft/117814374757787582",
       "category": "IT",
