@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/yettofindaname.bsky.social/post/3n52foc3lrk2l",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-19T21:00:05.752Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@yannlecun/post/DhJPHohDQl8",
       "category": "IT",
