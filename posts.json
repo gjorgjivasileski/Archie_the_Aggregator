@@ -1,6 +1,28 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/twonks.bsky.social/post/3n4zusy37oc2h",
+      "category": [
+        "Art",
+        "Satire",
+        "Politics"
+      ],
+      "Date": "2026-12-19T15:58:28.255Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/brittanyellich.com/post/3n4zu2k65ts2y",
+      "category": "Satire",
+      "Date": "2026-12-19T15:44:44.551Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/michaelmicasso2/status/2134274147463139732",
       "category": [
@@ -135,11 +157,38 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/mozarrinsadaf/status/2134171740146106628",
+      "category": "Satire",
+      "Date": "2026-12-19T06:19:28.501Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/SorcererShane/status/2134167085303693684",
       "category": "Art",
       "Date": "2026-12-19T06:00:58.700Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/mlnj00n/status/2134166488273629453",
+      "category": "Satire",
+      "Date": "2026-12-19T05:58:36.357Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/archaeologyart/status/2134147965917053115",
+      "category": "Art",
+      "Date": "2026-12-19T04:45:00.283Z",
+      "Content": [
+        "Image"
       ]
     },
     {
