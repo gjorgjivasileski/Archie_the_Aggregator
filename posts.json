@@ -37,6 +37,18 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@elifederman2/post/DhGy-FKmvBN",
+      "category": [
+        "Satire",
+        "Politics"
+      ],
+      "Date": "2026-12-18T22:11:32.078Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/jeremymorrell.dev/post/3n4xyfnils22q",
       "category": [
@@ -376,15 +388,6 @@
       "postURL": "https://mastodon.social/@alekairos/117807786589898439",
       "category": "Art",
       "Date": "2026-12-18T14:29:25.501Z",
-      "Content": [
-        "Image"
-      ]
-    },
-    {
-      "SN": "Threads",
-      "postURL": "https://www.threads.com/@promptadventures/post/DhF9bg6G_tB",
-      "category": "Art",
-      "Date": "2026-12-18T14:23:41.645Z",
       "Content": [
         "Image"
       ]
