@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/michaelmicasso2/status/2134274147463139732",
+      "category": [
+        "IT",
+        "Art"
+      ],
+      "Date": "2026-12-19T13:06:24.308Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@all0fus/post/DhIY3YmAO69",
       "category": "Art",
@@ -19,12 +31,33 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@gal.barkan/post/DhIYSoBgJaY",
+      "category": "Art",
+      "Date": "2026-12-19T12:56:53.468Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@sylvia_ritter/117813065965779839",
       "category": "Art",
       "Date": "2026-12-19T12:52:02.378Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/birdabo/status/2134265684133814482",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-19T12:32:46.493Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -100,6 +133,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/alexutopia/status/2134138675101319482",
+      "category": "Satire",
+      "Date": "2026-12-19T04:08:05.180Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://beige.party/@RickiTarr/117810980768109281",
       "category": "Satire",
@@ -163,6 +205,19 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/FromUltraViolet/status/2134067484756164855",
+      "category": "Art",
+      "Date": "2026-12-18T23:25:12.079Z",
+      "Content": [
+        "Video"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "Just another Saturday. #AIart #AIvideo\n\nVideo description — It only takes a moment to make up."
+      }
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://cyberplace.social/@GossiTheDog/117809885246060040",
       "category": [
@@ -216,6 +271,15 @@
         "Art"
       ],
       "Date": "2026-12-18T21:57:15.445Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/dreamerbook/status/2134043442862866878",
+      "category": "Art",
+      "Date": "2026-12-18T21:49:40.045Z",
       "Content": [
         "Image"
       ]
@@ -670,6 +734,15 @@
       "Date": "2026-12-18T10:36:00.251Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@cern/post/DhFfZd5AiiC",
+      "category": "Space",
+      "Date": "2026-12-18T10:02:07.000Z",
+      "Content": [
+        "Video"
       ]
     },
     {
