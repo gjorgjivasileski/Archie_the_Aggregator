@@ -2,6 +2,15 @@
   "posts": [
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/torqpenderloin.bsky.social/post/3n52ie372yc26",
+      "category": "Satire",
+      "Date": "2026-12-19T21:48:03.446Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/yettofindaname.bsky.social/post/3n52foc3lrk2l",
       "category": [
         "IT",
@@ -113,6 +122,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/dzhulgakov/status/2134360160592351520",
+      "category": "Satire",
+      "Date": "2026-12-19T18:48:11.436Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://infosec.exchange/@catsalad/117814459346649101",
       "category": "Art",
@@ -126,6 +144,15 @@
       "postURL": "https://www.threads.com/@_francis.co/post/DhI_0mspfXy",
       "category": "Art",
       "Date": "2026-12-19T18:42:19.058Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/splitbycomma/status/2134356199441330561",
+      "category": "Satire",
+      "Date": "2026-12-19T18:32:27.024Z",
       "Content": [
         "Image"
       ]
@@ -147,6 +174,15 @@
       "Date": "2026-12-19T18:07:14.231Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@mr.arthur000/post/DhI3bs7jG3a",
+      "category": "Art",
+      "Date": "2026-12-19T17:29:00.752Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -236,6 +272,24 @@
       "Date": "2026-12-19T15:44:44.551Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/RetroMemoriesHQ/status/2134312298508624293",
+      "category": "Satire",
+      "Date": "2026-12-19T15:38:00.226Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@gamatoca/post/DhIn-T8mNiF",
+      "category": "Satire",
+      "Date": "2026-12-19T15:13:55.666Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -381,6 +435,15 @@
       "Date": "2026-12-19T10:59:41.745Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/Cell_CSP/status/2134240054113624085",
+      "category": "Satire",
+      "Date": "2026-12-19T10:50:55.820Z",
+      "Content": [
+        "Video"
       ]
     },
     {
