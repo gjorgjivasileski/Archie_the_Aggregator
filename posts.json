@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@all0fus/post/DhIY3YmAO69",
+      "category": "Art",
+      "Date": "2026-12-19T13:01:54.597Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/titsay.bsky.social/post/3n4ze4esc5s22",
       "category": [
@@ -31,6 +40,18 @@
       "Date": "2026-12-19T09:14:58.005Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://fosstodon.org/@Gina/117812185929099257",
+      "category": [
+        "IT",
+        "Politics"
+      ],
+      "Date": "2026-12-19T09:08:14.084Z",
+      "Content": [
+        "Link"
       ]
     },
     {
@@ -80,6 +101,15 @@
         "Satire"
       ],
       "Date": "2026-12-19T02:45:03.146Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@sharransrivatsaa/post/DhHNZCiG15m",
+      "category": "Satire",
+      "Date": "2026-12-19T02:02:24.413Z",
       "Content": [
         "Text"
       ]
