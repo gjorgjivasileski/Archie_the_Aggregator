@@ -14,12 +14,34 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/gmkurtzer/status/2134314395568345167",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-19T15:46:20.204Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/brittanyellich.com/post/3n4zu2k65ts2y",
       "category": "Satire",
       "Date": "2026-12-19T15:44:44.551Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@nixCraft/117813315767013456",
+      "category": "IT",
+      "Date": "2026-12-19T13:55:34.042Z",
+      "Content": [
+        "Text",
+        "Link"
       ]
     },
     {
