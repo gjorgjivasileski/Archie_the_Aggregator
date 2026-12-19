@@ -19,6 +19,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@404mediaco/117814869654224493",
+      "category": "IT",
+      "Date": "2026-12-19T20:30:44.479Z",
+      "Content": [
+        "Link"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n52db4l4l22p",
       "category": "Satire",
@@ -32,6 +41,15 @@
       "postURL": "https://x.com/Cristina_AC_X/status/2134380749461622786",
       "category": "Satire",
       "Date": "2026-12-19T20:10:00.205Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://hachyderm.io/@thomasfuchs/117814757543588802",
+      "category": "Satire",
+      "Date": "2026-12-19T20:02:13.807Z",
       "Content": [
         "Text"
       ]
@@ -56,9 +74,37 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@lucasarts_places/117814663397982797",
+      "category": "Art",
+      "Date": "2026-12-19T19:38:17.259Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.art/@helenmclaughlinart/117814480998784545",
+      "category": "Art",
+      "Date": "2026-12-19T18:51:54.068Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://infosec.exchange/@catsalad/117814459346649101",
       "category": "Art",
       "Date": "2026-12-19T18:46:23.683Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@_francis.co/post/DhI_0mspfXy",
+      "category": "Art",
+      "Date": "2026-12-19T18:42:19.058Z",
       "Content": [
         "Image"
       ]
@@ -75,12 +121,30 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@levelbot/117814305373017188",
+      "category": "Satire",
+      "Date": "2026-12-19T18:07:14.231Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@AbandonedAmerica/117814153512688619",
       "category": "Art",
       "Date": "2026-12-19T17:28:37.027Z",
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/pianavyshnya/status/2134335986574168207",
+      "category": "Satire",
+      "Date": "2026-12-19T17:12:07.901Z",
+      "Content": [
+        "Text"
       ]
     },
     {
