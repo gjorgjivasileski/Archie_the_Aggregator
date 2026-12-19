@@ -2,12 +2,67 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/elonmusk/status/2134094308823159053",
+      "category": "Satire",
+      "Date": "2026-12-19T01:11:47.435Z",
+      "Content": [
+        "Text",
+        "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/davepl1968/status/2134087060218863880",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-19T00:42:59.233Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://cyberplace.social/@GossiTheDog/117809885246060040",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-18T23:23:08.446Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/IntCyberDigest/status/2134064919079178667",
       "category": [
         "Satire",
         "IT"
       ],
       "Date": "2026-12-18T23:15:00.374Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@kris.kashtanova/post/DhG3fupJeeb",
+      "category": "Art",
+      "Date": "2026-12-18T22:51:04.875Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@elifederman2/post/DhGy-FKmvBN",
+      "category": [
+        "Satire",
+        "Politics"
+      ],
+      "Date": "2026-12-18T22:11:32.078Z",
       "Content": [
         "Image"
       ]
@@ -95,6 +150,18 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/neelnanda5/status/2134011578966216936",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-18T19:43:03.100Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/wildcomputers/status/2134009048680862019",
       "category": "Satire",
       "Date": "2026-12-18T19:32:59.833Z",
@@ -176,6 +243,18 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@mttaggart/117808401668476927",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-18T17:05:50.849Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -333,21 +412,21 @@
       ]
     },
     {
-      "SN": "Threads",
-      "postURL": "https://www.threads.com/@promptadventures/post/DhF9bg6G_tB",
-      "category": "Art",
-      "Date": "2026-12-18T14:23:41.645Z",
-      "Content": [
-        "Image"
-      ]
-    },
-    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/rosemarymosco.com/post/3n4x6axdy5s2s",
       "category": "Art",
       "Date": "2026-12-18T14:09:19.223Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/simonsarris/status/2133926913970459123",
+      "category": "Satire",
+      "Date": "2026-12-18T14:06:37.392Z",
+      "Content": [
+        "Video"
       ]
     },
     {
@@ -566,6 +645,18 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/Corporate_CJP/status/2133758650238001327",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-18T02:58:00.192Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/SnoopDogg/status/2133758350882214200",
       "category": "Satire",
       "Date": "2026-12-18T02:56:48.820Z",
@@ -599,6 +690,27 @@
       "Content": [
         "Text",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/maddimogs/status/2133748819221520430",
+      "category": "Satire",
+      "Date": "2026-12-18T02:18:56.295Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/yourfavherzern/status/2133747402473357330",
+      "category": [
+        "Sport",
+        "Satire"
+      ],
+      "Date": "2026-12-18T02:13:18.516Z",
+      "Content": [
+        "Video"
       ]
     },
     {
