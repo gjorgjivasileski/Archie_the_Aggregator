@@ -14,11 +14,32 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://kolektiva.social/@danmcquillan/117812404969656625",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-19T10:03:56.377Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://icelandphotos.co.uk/@mo/117812212400107936",
       "category": "Satire",
       "Date": "2026-12-19T09:14:58.005Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/tuhinone/status/2134192829513761158",
+      "category": "Satire",
+      "Date": "2026-12-19T07:43:16.598Z",
+      "Content": [
+        "Text"
       ]
     },
     {
