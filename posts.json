@@ -205,6 +205,19 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/FromUltraViolet/status/2134067484756164855",
+      "category": "Art",
+      "Date": "2026-12-18T23:25:12.079Z",
+      "Content": [
+        "Video"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "Just another Saturday. #AIart #AIvideo\n\nVideo description — It only takes a moment to make up."
+      }
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://cyberplace.social/@GossiTheDog/117809885246060040",
       "category": [
