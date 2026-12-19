@@ -83,6 +83,16 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.art/@helenmclaughlinart/117814480998784545",
+      "category": "Art",
+      "Date": "2026-12-19T18:51:54.068Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://infosec.exchange/@catsalad/117814459346649101",
       "category": "Art",
       "Date": "2026-12-19T18:46:23.683Z",
@@ -107,6 +117,15 @@
       "Content": [
         "Text",
         "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@levelbot/117814305373017188",
+      "category": "Satire",
+      "Date": "2026-12-19T18:07:14.231Z",
+      "Content": [
+        "Text"
       ]
     },
     {
