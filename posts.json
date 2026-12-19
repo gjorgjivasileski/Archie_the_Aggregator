@@ -2,6 +2,36 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/SorcererShane/status/2134167085303693684",
+      "category": "Art",
+      "Date": "2026-12-19T06:00:58.700Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://beige.party/@RickiTarr/117810980768109281",
+      "category": "Satire",
+      "Date": "2026-12-19T04:01:44.825Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/puppy.dizzywolf.house/post/3n4yiibohpk2m",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-19T02:45:03.146Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/davepl1968/status/2134087060218863880",
       "category": [
         "IT",
@@ -205,6 +235,15 @@
       "Date": "2026-12-18T17:49:41.967Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@ando_519/post/DhGRvLckW0t",
+      "category": "Art",
+      "Date": "2026-12-18T17:21:09.000Z",
+      "Content": [
+        "Video"
       ]
     },
     {
