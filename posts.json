@@ -19,6 +19,24 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sylvia_ritter/117813065965779839",
+      "category": "Art",
+      "Date": "2026-12-19T12:52:02.378Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/qtnx_/status/2134242631341469883",
+      "category": "Satire",
+      "Date": "2026-12-19T11:01:10.279Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/titsay.bsky.social/post/3n4ze4esc5s22",
       "category": [
@@ -1189,6 +1207,15 @@
       "postURL": "https://bsky.app/profile/ultraluther.bsky.social/post/3n4uqw244o22n",
       "category": "Art",
       "Date": "2026-12-17T15:05:14.891Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/PromptLLM/status/2133578059332592075",
+      "category": "Satire",
+      "Date": "2026-12-17T15:00:23.965Z",
       "Content": [
         "Image"
       ]
