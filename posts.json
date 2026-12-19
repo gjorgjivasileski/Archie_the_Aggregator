@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@yannlecun/post/DhJPHohDQl8",
+      "category": "IT",
+      "Date": "2026-12-19T20:55:59.259Z",
+      "Content": [
+        "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@waneella/post/DhJOhtOD8Z8",
+      "category": "Art",
+      "Date": "2026-12-19T20:50:48.565Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n52db4l4l22p",
       "category": "Satire",
@@ -38,6 +56,15 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@catsalad/117814459346649101",
+      "category": "Art",
+      "Date": "2026-12-19T18:46:23.683Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@nixCraft/117814374757787582",
       "category": "IT",
       "Date": "2026-12-19T18:24:52.959Z",
@@ -63,6 +90,15 @@
       "Date": "2026-12-19T17:06:50.637Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/transputertouched.computertouchers.fyi/post/3n4zxgcnuq22m",
+      "category": "Satire",
+      "Date": "2026-12-19T16:45:02.846Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -124,6 +160,15 @@
       "Date": "2026-12-19T14:48:41.792Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/Kettyelf/status/2134295190701580465",
+      "category": "Satire",
+      "Date": "2026-12-19T14:30:01.407Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -402,10 +447,28 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/namibitez/status/2134112146854146438",
+      "category": "Satire",
+      "Date": "2026-12-19T02:22:40.353Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@sharransrivatsaa/post/DhHNZCiG15m",
       "category": "Satire",
       "Date": "2026-12-19T02:02:24.413Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@brandonsmithwrick/post/DhHGR_fDHJd",
+      "category": "Satire",
+      "Date": "2026-12-19T01:00:16.663Z",
       "Content": [
         "Text"
       ]
