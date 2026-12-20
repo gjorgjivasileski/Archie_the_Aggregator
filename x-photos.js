@@ -28,6 +28,52 @@ async function photoLink(src, status, index, signal) {
   return link;
 }
 
+function setPhotos(gallery, photos) {
+  gallery.append(...photos);
+  if (photos.length === 1) return;
+
+  gallery.classList.add('x-photo-strip');
+  gallery.tabIndex = 0;
+  gallery.setAttribute('role', 'group');
+  gallery.setAttribute('aria-label', `${photos.length} photos`);
+  // The images have already decoded. Limit the shared height so even the
+  // widest photo fits inside a narrow card with room to see the next one.
+  const ratios = photos.map(link => {
+    const image = link.querySelector('img');
+    return image.naturalWidth / image.naturalHeight;
+  });
+  gallery.style.setProperty('--widest-photo', Math.max(...ratios));
+
+  // Touch, trackpad and keyboard scrolling are native. Add mouse dragging
+  // without opening a photo when the user releases the mouse button.
+  let drag;
+  let moved = false;
+  gallery.addEventListener('pointerenter', () => {
+    gallery.classList.toggle('can-scroll', gallery.scrollWidth > gallery.clientWidth);
+  });
+  gallery.addEventListener('dragstart', event => event.preventDefault());
+  gallery.addEventListener('pointerdown', event => {
+    moved = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || gallery.scrollWidth <= gallery.clientWidth) return;
+    const scale = gallery.clientWidth / gallery.getBoundingClientRect().width;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: gallery.scrollLeft, scale };
+    event.target.setPointerCapture(event.pointerId);
+  });
+  gallery.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    const distance = drag.x - event.clientX;
+    if (!moved && Math.hypot(distance, drag.y - event.clientY) < 4) return;
+    moved = true;
+    gallery.scrollLeft = drag.left + distance * drag.scale;
+  });
+  gallery.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === drag?.id) drag = null;
+  });
+  gallery.addEventListener('click', event => {
+    if (moved && event.detail) event.preventDefault();
+  });
+}
+
 // FxTwitter indexes the original text by Unicode code point. The display
 // range excludes the short media link that X adds to regular photo posts.
 function appendCaption(element, status) {
@@ -111,11 +157,11 @@ function createCard(status, photos, darkTheme) {
   appendCaption(caption, status);
   if (!caption.textContent.trim()) caption.remove();
   if (status.lang) caption.lang = status.lang;
-  find('.x-photos').append(...photos);
+  setPhotos(find('.x-photos'), photos);
 
   setActions(article, status, permalink);
   article.addEventListener('click', event => {
-    if (event.pointerType === 'touch' && !event.target.closest('a, button') && !window.getSelection()?.toString()) {
+    if (event.pointerType === 'touch' && !event.target.closest('a, button, .x-photo-strip') && !window.getSelection()?.toString()) {
       find('.x-mark').click();
     }
   });

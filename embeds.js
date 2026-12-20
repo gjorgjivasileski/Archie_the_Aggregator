@@ -463,7 +463,7 @@ async function loadXPhotoCard(card) {
   });
   const timeout = setTimeout(() => request.abort(), 10000);
   try {
-    const article = import('./x-photos.js?v=x-photo-card-20261220')
+    const article = import('./x-photos.js?v=x-photo-strip-20261220')
       .then(({ loadPhotoCard }) => loadPhotoCard(card.post, request.signal));
     return await Promise.race([article, cancelled]);
   } catch {
