@@ -1,5 +1,5 @@
 // Post metadata and the native embed container are managed here.
-// Use the network's native view where available. Reentry provides public HTML instead.
+// Use native embeds where possible and render standalone cards for Reentry and snug.moe.
 // A feed card can group a note, a primary embed, a translated caption and a related embed.
 import { normalizeContent } from './filters.js?v=multi-category-20261218';
 
@@ -91,6 +91,10 @@ function parsePost(value) {
         network: 'mastodon', embedType: 'reentry', handle, id,
         key: `mastodon:${host}/${id}`, url: `${url.origin}/@${handle}/statuses/${id}`,
       };
+    }
+    // snug.moe runs Iceshrimp and doesn't provide a Misskey iframe.
+    if (url.origin === 'https://snug.moe' && (match = url.pathname.match(/^\/notes\/([a-z0-9]+)$/))) {
+      return { network: 'mastodon', embedType: 'iceshrimp', id: match[1], key: `mastodon:${host}/notes/${match[1]}`, url: url.href };
     }
     // Sharkey/Misskey notes use a different native iframe protocol, but
     // remain in the existing Mastodon (Fediverse) network filter.
@@ -257,10 +261,12 @@ async function startEmbed(card) {
       original.textContent = `Open on ${network.name} ↗`;
     }
     observeEmbedSize(card);
-    if (post.embedType === 'reentry') {
+    if (post.embedType === 'reentry' || post.embedType === 'iceshrimp') {
       card.request = new AbortController();
-      const { loadReentryCard } = await import('./reentry.js?v=reentry-20261219');
-      const article = await loadReentryCard(post, card.request.signal);
+      const loadCard = post.embedType === 'reentry'
+        ? (await import('./reentry.js?v=reentry-20261219')).loadReentryCard
+        : (await import('./iceshrimp.js?v=snug-20261220')).loadIceshrimpCard;
+      const article = await loadCard(post, card.request.signal);
       if (stopped(card)) return;
       card.viewport.append(article);
       sizeEmbed(card);
