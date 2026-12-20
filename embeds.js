@@ -1,5 +1,5 @@
 // Post metadata and the native embed container are managed here.
-// Use native embeds where possible and render standalone cards for Reentry, Friend Camp and snug.moe.
+// Use native embeds where possible and render standalone cards for X photos, Reentry, Friend Camp and snug.moe.
 // A feed card can group a note, a primary embed, a translated caption and a related embed.
 import { normalizeContent } from './filters.js?v=multi-category-20261218';
 
@@ -286,11 +286,20 @@ async function startEmbed(card) {
       return;
     }
     if (post.network === 'x') {
-      const [twitter, photos] = await Promise.all([loadTwitter(), loadXPhotos(card)]);
+      if (post.fullImage) {
+        const article = await loadXPhotoCard(card);
+        if (stopped(card)) return;
+        if (article) {
+          card.viewport.append(article);
+          sizeEmbed(card);
+          markReady(card);
+          return;
+        }
+      }
+      const twitter = await loadTwitter();
       if (stopped(card)) return;
       const iframe = await twitter.widgets.createTweet(post.id, card.viewport, {
         theme: post.darkTheme ? 'dark' : 'light', conversation: 'none', dnt: true, align: 'center',
-        ...(photos && { cards: 'hidden' }),
         width: Math.min(550, Math.round(card.embedWidth)),
       });
       if (stopped(card)) {
@@ -300,7 +309,6 @@ async function startEmbed(card) {
       }
       if (!iframe) throw new Error('No X embed returned');
       iframe.title = 'X post';
-      if (photos) card.viewport.append(photos);
       sizeEmbed(card);
       markReady(card);
       return;
@@ -445,9 +453,8 @@ async function resolveFederatedPost(post) {
   return { ...original, category: post.category };
 }
 
-// Only hide X's preview when the complete set of full photos is ready.
-async function loadXPhotos(card) {
-  if (!card.post.fullImage) return null;
+// Render either one complete photo card or the standard widget with its own media.
+async function loadXPhotoCard(card) {
   const request = new AbortController();
   card.request = request;
   // Bound the optional module download as well as the API and image requests.
@@ -456,9 +463,9 @@ async function loadXPhotos(card) {
   });
   const timeout = setTimeout(() => request.abort(), 10000);
   try {
-    const photos = import('./x-photos.js?v=x-photos-20261220')
-      .then(({ loadPhotos }) => loadPhotos(card.post, request.signal));
-    return await Promise.race([photos, cancelled]);
+    const article = import('./x-photos.js?v=x-photo-card-20261220')
+      .then(({ loadPhotoCard }) => loadPhotoCard(card.post, request.signal));
+    return await Promise.race([article, cancelled]);
   } catch {
     // Keep the standard widget if the lookup or any photo fails.
     return null;
