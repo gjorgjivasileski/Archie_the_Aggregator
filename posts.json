@@ -1,6 +1,26 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@premierleague/post/DhLb45YiBfI",
+      "category": "Sport",
+      "Date": "2026-12-20T17:26:03.146Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nba/post/DhLaEQ7DCOa",
+      "category": "Sport",
+      "Date": "2026-12-20T17:10:07.695Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n54idb3tpc2f",
       "category": "Satire",
@@ -104,6 +124,15 @@
       "Date": "2026-12-20T12:05:52.612Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/DataChaz/status/2134614398220255408",
+      "category": "Satire",
+      "Date": "2026-12-20T11:38:26.410Z",
+      "Content": [
+        "Image"
       ]
     },
     {
