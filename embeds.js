@@ -51,11 +51,13 @@ export function parsePosts(data) {
       const undated = entry.Date == null || (typeof entry.Date === 'string' && !entry.Date.trim());
       const publishedAt = typeof entry.Date === 'string' ? Date.parse(entry.Date) : NaN;
       const related = typeof entry.RelatedPost === 'string' ? parsePost(entry.RelatedPost.trim()) : null;
+      const contentTypes = normalizeContent(entry.Content);
       posts.set(post.key, {
         ...post, category,
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
-        contentTypes: normalizeContent(entry.Content),
+        contentTypes,
+        fullImage: post.network === 'x' && contentTypes.includes('image'),
         note: typeof entry.Note === 'string' ? entry.Note.trim() : '',
         darkTheme: post.network === 'x' && entry.Theme === 'dark',
         relatedPost: related && related.key !== post.key ? related : null,
@@ -284,10 +286,11 @@ async function startEmbed(card) {
       return;
     }
     if (post.network === 'x') {
-      const twitter = await loadTwitter();
+      const [twitter, photos] = await Promise.all([loadTwitter(), loadXPhotos(card)]);
       if (stopped(card)) return;
       const iframe = await twitter.widgets.createTweet(post.id, card.viewport, {
         theme: post.darkTheme ? 'dark' : 'light', conversation: 'none', dnt: true, align: 'center',
+        ...(photos && { cards: 'hidden' }),
         width: Math.min(550, Math.round(card.embedWidth)),
       });
       if (stopped(card)) {
@@ -297,6 +300,7 @@ async function startEmbed(card) {
       }
       if (!iframe) throw new Error('No X embed returned');
       iframe.title = 'X post';
+      if (photos) card.viewport.append(photos);
       sizeEmbed(card);
       markReady(card);
       return;
@@ -439,6 +443,29 @@ async function resolveFederatedPost(post) {
   const original = parsePost(source.href);
   if (!original) throw new Error('No supported native embed for this source');
   return { ...original, category: post.category };
+}
+
+// Only hide X's preview when the complete set of full photos is ready.
+async function loadXPhotos(card) {
+  if (!card.post.fullImage) return null;
+  const request = new AbortController();
+  card.request = request;
+  // Bound the optional module download as well as the API and image requests.
+  const cancelled = new Promise(resolve => {
+    request.signal.addEventListener('abort', () => resolve(null), { once: true });
+  });
+  const timeout = setTimeout(() => request.abort(), 10000);
+  try {
+    const photos = import('./x-photos.js?v=x-photos-20261220')
+      .then(({ loadPhotos }) => loadPhotos(card.post, request.signal));
+    return await Promise.race([photos, cancelled]);
+  } catch {
+    // Keep the standard widget if the lookup or any photo fails.
+    return null;
+  } finally {
+    clearTimeout(timeout);
+    request.abort();
+  }
 }
 
 function loadTwitter() {

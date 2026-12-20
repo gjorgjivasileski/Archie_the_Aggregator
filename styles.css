@@ -206,6 +206,10 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   font-size: .82rem;
 }
 .embed-mount .twitter-tweet { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+.x-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-top: .5rem; }
+.x-photos a { border-radius: var(--card-radius); }
+.x-photos a:focus-visible { outline-offset: -3px; }
+.x-photos img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .embed-slot:not([data-state="ready"]) .embed-mount { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .embed-slot[data-state="ready"] .embed-placeholder { display: none; }
 .embed-placeholder {
