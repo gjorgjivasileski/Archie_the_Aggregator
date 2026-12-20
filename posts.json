@@ -14,6 +14,19 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/schiffer_pg14/status/2134625909265011134",
+      "category": "Satire",
+      "Date": "2026-12-20T12:24:10.857Z",
+      "Content": [
+        "Image"
+      ],
+      "Translation": {
+        "from": "Macedonian",
+        "text": "I can’t believe what I’m reading."
+      }
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/ohshreeya/status/2134621302891876622",
       "category": "Satire",
       "Date": "2026-12-20T12:05:52.612Z",
@@ -22,10 +35,28 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/512x512/status/2134613016570474813",
+      "category": "Satire",
+      "Date": "2026-12-20T11:32:56.999Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/eikopf.com/post/3n53uj4cxyk2p",
       "category": "Satire",
       "Date": "2026-12-20T10:58:14.646Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/1337isnot1337/status/2134602628654944577",
+      "category": "Satire",
+      "Date": "2026-12-20T10:51:40.327Z",
       "Content": [
         "Text"
       ]
