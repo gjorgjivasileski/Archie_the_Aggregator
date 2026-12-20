@@ -10,6 +10,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/twentyone21___/status/2134715527444807793",
+      "category": "Art",
+      "Date": "2026-12-20T18:20:17.496Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/chicagovtfloor.bsky.social/post/3n54l3hfnp22u",
       "category": [
@@ -29,6 +38,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/proptermalone.bsky.social/post/3n54jzjncec2j",
+      "category": "Satire",
+      "Date": "2026-12-20T17:23:13.565Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -123,6 +141,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@littlealex/117819114563835943",
+      "category": "Satire",
+      "Date": "2026-12-20T14:30:16.660Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@techtiff.ai/post/DhLGVn_FLuX",
       "category": [
@@ -132,6 +159,15 @@
       "Date": "2026-12-20T14:17:44.151Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@tsybulska.anna/post/DhK6-DkI3s6",
+      "category": "Satire",
+      "Date": "2026-12-20T12:38:23.905Z",
+      "Content": [
+        "Video"
       ]
     },
     {
