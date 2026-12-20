@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.archive.org/@internetarchive/117819242916270426",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-20T15:02:55.162Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/ohshreeya/status/2134621302891876622",
       "category": "Satire",
@@ -43,6 +55,16 @@
       "Date": "2026-12-20T07:26:23.642Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@vincentledvina/post/DhKRueGitnN",
+      "category": "Space",
+      "Date": "2026-12-20T06:38:05.000Z",
+      "Content": [
+        "Video",
+        "Text"
       ]
     },
     {
