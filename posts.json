@@ -1,12 +1,39 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/eikopf.com/post/3n53uj4cxyk2p",
+      "category": "Satire",
+      "Date": "2026-12-20T10:58:14.646Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/fermatslibrary/status/2134565729768714694",
       "category": "IT",
       "Date": "2026-12-20T08:25:02.947Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/culturee/status/2134468834018930695",
+      "category": "Space",
+      "Date": "2026-12-20T02:00:01.200Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://snug.moe/notes/auyr1pw4fx1b21xh",
+      "category": "Satire",
+      "Date": "2026-12-20T01:46:30.868Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -89,6 +116,15 @@
         "Satire"
       ],
       "Date": "2026-12-19T22:11:48.130Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/computerlove_/status/2134410708548989017",
+      "category": "Satire",
+      "Date": "2026-12-19T22:09:03.008Z",
       "Content": [
         "Image"
       ]
