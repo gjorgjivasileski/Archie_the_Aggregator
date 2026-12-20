@@ -1,4 +1,4 @@
-import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=x-photo-strip-20261220';
+import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=x-gallery-20261220';
 import { createMasonry } from './layout.js?v=mobile-layout-20261210';
 import { enableGrabScroll } from './navigation.js';
 import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=multi-category-20261218';

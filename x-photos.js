@@ -1,5 +1,8 @@
 // X's widget crops tall images. Build one card from public post metadata
 // and load the photos at their original aspect ratios directly from X.
+// Only the first few downloads need to finish before the card can appear.
+const EAGER_PHOTOS = 4;
+
 function photoSource(photo) {
   const match = /^https:\/\/pbs\.twimg\.com\/media\/([\w-]+)\.(jpg|png|webp)(?:\?.*)?$/.exec(photo.url);
   if (!match) throw new Error('Unsupported X photo URL');
@@ -7,12 +10,33 @@ function photoSource(photo) {
   return `https://pbs.twimg.com/media/${key}?format=${format}&name=medium`;
 }
 
-async function photoLink(src, status, index, signal) {
+async function buildPhoto(src, status, index, signal) {
   const number = index + 1;
+  const photo = status.media.all[index];
+  const link = document.createElement('a');
+  link.href = `https://x.com/${status.author.screen_name}/status/${status.id}/photo/${number}`;
   const image = new Image();
-  image.alt = status.media.all[index].alt_text || `View photo ${number} on X`;
+  image.alt = photo.alt_text || `View photo ${number} on X`;
   image.referrerPolicy = 'no-referrer';
   image.crossOrigin = 'anonymous';
+  link.append(image);
+
+  // Reserve space for later photos so the strip is scrollable immediately.
+  // If dimensions are missing, decode the image to learn its actual size.
+  if (index >= EAGER_PHOTOS && Number.isSafeInteger(photo.width) && photo.width > 0 &&
+      Number.isSafeInteger(photo.height) && photo.height > 0) {
+    image.width = photo.width;
+    image.height = photo.height;
+    image.loading = 'lazy';
+    image.onerror = () => {
+      link.classList.add('x-photo-fallback');
+      link.style.aspectRatio = `${photo.width} / ${photo.height}`;
+      link.textContent = `View photo ${number} on X`;
+    };
+    image.src = src;
+    return { link, ratio: photo.width / photo.height };
+  }
+
   image.src = src;
   const cancel = () => image.removeAttribute('src');
   signal.addEventListener('abort', cancel, { once: true });
@@ -22,27 +46,22 @@ async function photoLink(src, status, index, signal) {
     signal.removeEventListener('abort', cancel);
   }
 
-  const link = document.createElement('a');
-  link.href = `https://x.com/${status.author.screen_name}/status/${status.id}/photo/${number}`;
-  link.append(image);
-  return link;
+  return { link, ratio: image.naturalWidth / image.naturalHeight };
 }
 
 function setPhotos(gallery, photos) {
-  gallery.append(...photos);
+  let widest = 0;
+  for (const { link, ratio } of photos) {
+    gallery.append(link);
+    widest = Math.max(widest, ratio);
+  }
   if (photos.length === 1) return;
 
   gallery.classList.add('x-photo-strip');
   gallery.tabIndex = 0;
   gallery.setAttribute('role', 'group');
   gallery.setAttribute('aria-label', `${photos.length} photos`);
-  // The images have already decoded. Limit the shared height so even the
-  // widest photo fits inside a narrow card with room to see the next one.
-  const ratios = photos.map(link => {
-    const image = link.querySelector('img');
-    return image.naturalWidth / image.naturalHeight;
-  });
-  gallery.style.setProperty('--widest-photo', Math.max(...ratios));
+  gallery.style.setProperty('--widest-photo', widest);
 
   // Touch, trackpad and keyboard scrolling are native. Add mouse dragging
   // without opening a photo when the user releases the mouse button.
@@ -78,7 +97,7 @@ function setPhotos(gallery, photos) {
 // range excludes the short media link that X adds to regular photo posts.
 function appendCaption(element, status) {
   const raw = status.raw_text;
-  if (!raw) {
+  if (!raw || raw.facets?.every(facet => facet.type === 'media')) {
     element.textContent = status.text;
     return;
   }
@@ -223,11 +242,11 @@ export async function loadPhotoCard(post, signal) {
   if (code !== 200 || status?.id !== post.id || status.possibly_sensitive !== false ||
       typeof status.text !== 'string' || status.quote || status.reposted_by || status.community_note ||
       status.replying_to || status.author?.protected !== false || !/^\w+$/.test(status.author.screen_name || '') ||
-      !Array.isArray(media) || !media.length || media.length > 4 ||
+      !Array.isArray(media) || !media.length ||
       !media.every(item => item.type === 'photo')) return null;
 
   signal.throwIfAborted();
   const sources = media.map(photoSource);
-  const links = await Promise.all(sources.map((src, index) => photoLink(src, status, index, signal)));
-  return createCard(status, links, post.darkTheme);
+  const photos = await Promise.all(sources.map((src, index) => buildPhoto(src, status, index, signal)));
+  return createCard(status, photos, post.darkTheme);
 }
