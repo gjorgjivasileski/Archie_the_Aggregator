@@ -2,6 +2,54 @@
   "posts": [
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n54idb3tpc2f",
+      "category": "Satire",
+      "Date": "2026-12-20T16:52:53.341Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/qtnx_/status/2134689742142734360",
+      "category": "Satire",
+      "Date": "2026-12-20T16:37:49.801Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@r_alb/117819387221900049",
+      "category": "Satire",
+      "Date": "2026-12-20T15:39:37.091Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://hachyderm.io/@thomasfuchs/117819377076027251",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-20T15:37:02.278Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@iamgreglam/post/DhLPE36Ef3A",
+      "category": "Satire",
+      "Date": "2026-12-20T15:34:05.517Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/jimbenton.bsky.social/post/3n54cl53los2w",
       "category": [
         "Art",
@@ -22,6 +70,18 @@
       "Date": "2026-12-20T15:02:55.162Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@techtiff.ai/post/DhLGVn_FLuX",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-20T14:17:44.151Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -62,6 +122,15 @@
       "Date": "2026-12-20T10:58:14.646Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@tansuyegen/post/DhKuzofBHV3",
+      "category": "Satire",
+      "Date": "2026-12-20T10:52:07.063Z",
+      "Content": [
+        "Video"
       ]
     },
     {
@@ -115,6 +184,15 @@
       "postURL": "https://x.com/yuchenj_uw/status/2134532276998582407",
       "category": "Satire",
       "Date": "2026-12-20T06:12:07.185Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/cindehaa/status/2134520595689718115",
+      "category": "Satire",
+      "Date": "2026-12-20T05:25:42.144Z",
       "Content": [
         "Text"
       ]
