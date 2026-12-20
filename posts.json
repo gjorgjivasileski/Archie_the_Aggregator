@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nam5l/post/DhJsSnmk954",
+      "category": "Art",
+      "Date": "2026-12-20T01:10:53.606Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mas.to/@zzt/117815803108314028",
       "category": "Satire",
