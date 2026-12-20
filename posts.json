@@ -19,6 +19,36 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@aesthrax/post/DhJeGAyEzJI",
+      "category": "Art",
+      "Date": "2026-12-19T23:06:50.301Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@colchrishadfield/post/DhJajE7FOOF",
+      "category": "Space",
+      "Date": "2026-12-19T22:35:51.247Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@robertdowneyjr/post/DhJXy6kmuh3",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-19T22:11:48.130Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/torqpenderloin.bsky.social/post/3n52ie372yc26",
       "category": "Satire",
@@ -372,6 +402,15 @@
       "Date": "2026-12-19T15:38:00.226Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/FalconyFalcon/status/2134308290808914403",
+      "category": "Satire",
+      "Date": "2026-12-19T15:22:04.716Z",
+      "Content": [
+        "Text"
       ]
     },
     {
