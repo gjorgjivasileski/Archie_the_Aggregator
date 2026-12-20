@@ -844,6 +844,16 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MA6J9AG0BBJP7J2TQ8FWEJQT",
+      "category": "Space",
+      "Date": "2026-12-19T07:12:00.010Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/Cornjerker78/status/2134179489353765300",
       "category": "Satire",
@@ -2609,6 +2619,16 @@
       "Date": "2026-12-16T16:05:44.505Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01M9ZK46W9DCSN8SGYZAZADB82",
+      "category": "Space",
+      "Date": "2026-12-16T14:12:00.032Z",
+      "Content": [
+        "Image",
+        "Link"
       ]
     },
     {
