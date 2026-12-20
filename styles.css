@@ -251,6 +251,20 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .x-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 .x-photos a { border-radius: var(--card-radius); }
 .x-photos img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.x-photo-strip {
+  display: flex;
+  justify-content: safe center;
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  user-select: none;
+}
+.x-photo-strip a { flex: none; }
+.x-photo-strip img { width: auto; height: min(300px, calc(86cqi / var(--widest-photo))); }
+.x-photo-strip a:focus-visible { outline-offset: -3px; }
+.x-photo-strip.can-scroll, .x-photo-strip.can-scroll a { cursor: grab; }
+.x-photo-strip.can-scroll:active, .x-photo-strip.can-scroll:active a { cursor: grabbing; }
 .x-photo-card :is(.x-date, .x-actions a, button) { color: var(--x-muted); }
 .x-actions { align-items: center; flex-wrap: wrap; margin: .55rem 0; border-top: 1px solid var(--x-divider); padding-top: .5rem; }
 .x-actions button { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
