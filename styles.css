@@ -6,6 +6,7 @@
   --fade-duration: 425ms;
   --fade-easing: cubic-bezier(.4, 0, .2, 1);
   --card-radius: 12px;
+  --translation-background: #182a3a;
   --card-gap: clamp(1rem, 1.7vw, 1.75rem);
   --page-gutter: clamp(1rem, 3.5vw, 4rem);
   --content-top-padding: clamp(.625rem, 1.25vw, 1.125rem);
@@ -108,7 +109,7 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .embed-mount iframe { display: block; width: 100%; border: 0; }
 /* Some Mastodon servers use dark text on a transparent embed canvas. */
 .embed-slot[data-network="mastodon"] .embed-mount { background-color: #fff; }
-/* Friend Camp and snug.moe share the light Mastodon embed layout. */
+/* Friend Camp and snug.moe share the Mastodon embed layout. */
 .mastodon-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -157,6 +158,17 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .mastodon-card footer { flex-wrap: wrap; border-top: 1px solid #ddd8f4; padding-top: .6rem; color: #4c4c56; }
 .mastodon-card footer a { text-decoration: none; }
 .mastodon-card footer a:hover { text-decoration: underline; }
+/* Keep Friend Camp dark, including loading and fallback states. */
+.embed-slot[data-embed-type="friendCamp"] :is(.embed-mount, .embed-placeholder, .mastodon-card) {
+  color-scheme: dark;
+  background: var(--translation-background);
+  color: #edf1f5;
+}
+[data-embed-type="friendCamp"] .mastodon-card a { color: #a6d9ff; }
+[data-embed-type="friendCamp"] .mastodon-card a:focus-visible { outline-color: #91d4ff; }
+[data-embed-type="friendCamp"] .mastodon-card :is(.mastodon-author, .mastodon-mark, .mastodon-counts, footer) { color: #b4c9d9; }
+[data-embed-type="friendCamp"] .mastodon-author strong { color: #edf1f5; }
+[data-embed-type="friendCamp"] .mastodon-card footer { border-color: #9abed344; }
 .reentry-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -216,7 +228,7 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   padding: .75rem 1rem;
   border: 1px solid #9abed329;
   border-radius: var(--card-radius);
-  background: #182a3a;
+  background: var(--translation-background);
   font-size: .85rem;
   line-height: 1.5;
   overflow-wrap: anywhere;

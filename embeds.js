@@ -122,6 +122,7 @@ function createEmbed(post) {
   const element = document.createElement('div');
   element.className = 'embed-slot';
   element.dataset.network = post.network;
+  element.dataset.embedType = post.embedType ?? '';
   element.dataset.state = 'waiting';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', `${network.name} post`);
@@ -262,6 +263,7 @@ async function startEmbed(card) {
       card.post = post;
       const network = NETWORKS[post.network];
       card.element.dataset.network = post.network;
+      card.element.dataset.embedType = post.embedType ?? '';
       card.element.setAttribute('aria-label', `${network.name} post`);
       card.element.querySelector('.placeholder-network').textContent = network.name;
       const original = card.element.querySelector('.original-link');
