@@ -1,10 +1,28 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@dt.perry/post/DhLzcApkYDT",
+      "category": "Satire",
+      "Date": "2026-12-20T20:51:49.420Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/ComputerLove_/status/2134733336249876507",
       "category": "IT",
       "Date": "2026-12-20T19:31:03.446Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastoart.social/@elaterite/117820280301032625",
+      "category": "Art",
+      "Date": "2026-12-20T19:26:44.398Z",
       "Content": [
         "Image"
       ]
@@ -16,6 +34,15 @@
       "Date": "2026-12-20T18:20:17.496Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/frankconniff.bsky.social/post/3n54lvpmud22x",
+      "category": "Satire",
+      "Date": "2026-12-20T17:56:53.108Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -387,6 +414,15 @@
       "Date": "2026-12-20T00:28:07.858Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/RetroTechChris/status/2134444109913829746",
+      "category": "IT",
+      "Date": "2026-12-20T00:21:46.514Z",
+      "Content": [
+        "Image"
       ]
     },
     {
