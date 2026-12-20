@@ -261,7 +261,8 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   user-select: none;
 }
 .x-photo-strip a { flex: none; }
-.x-photo-strip img { width: auto; height: min(300px, calc(86cqi / var(--widest-photo))); }
+.x-photo-strip img, .x-photo-fallback { width: auto; height: min(300px, calc(86cqi / var(--widest-photo))); }
+.x-photo-fallback { display: grid; place-items: center; text-align: center; border: 1px solid var(--x-divider); }
 .x-photo-strip a:focus-visible { outline-offset: -3px; }
 .x-photo-strip.can-scroll, .x-photo-strip.can-scroll a { cursor: grab; }
 .x-photo-strip.can-scroll:active, .x-photo-strip.can-scroll:active a { cursor: grabbing; }
