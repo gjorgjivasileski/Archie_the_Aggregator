@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/ohshreeya/status/2134621302891876622",
+      "category": "Satire",
+      "Date": "2026-12-20T12:05:52.612Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/eikopf.com/post/3n53uj4cxyk2p",
       "category": "Satire",
@@ -61,6 +70,15 @@
       "Date": "2026-12-20T01:46:30.868Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/lifelikeone/status/2134456879321616753",
+      "category": "Art",
+      "Date": "2026-12-20T01:12:30.978Z",
+      "Content": [
+        "Video"
       ]
     },
     {
@@ -133,6 +151,15 @@
       "Date": "2026-12-19T22:35:51.247Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@edwardryandev/post/DhJZNKimUqO",
+      "category": "Satire",
+      "Date": "2026-12-19T22:24:07.454Z",
+      "Content": [
+        "Text"
       ]
     },
     {
