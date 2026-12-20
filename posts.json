@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/ohshreeya/status/2134621302891876622",
+      "category": "Satire",
+      "Date": "2026-12-20T12:05:52.612Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/eikopf.com/post/3n53uj4cxyk2p",
       "category": "Satire",
@@ -64,6 +73,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/lifelikeone/status/2134456879321616753",
+      "category": "Art",
+      "Date": "2026-12-20T01:12:30.978Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nam5l/post/DhJsSnmk954",
       "category": "Art",
@@ -71,6 +89,19 @@
       "Content": [
         "Image"
       ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@ashuntw/post/DhJrz30kj6H",
+      "category": "Satire",
+      "Date": "2026-12-20T01:07:01.000Z",
+      "Content": [
+        "Video"
+      ],
+      "Translation": {
+        "from": "Traditional Chinese",
+        "text": "SpaceX, led by Elon Musk, the world’s richest man, could conduct its 16th test flight as early as 5 a.m. tomorrow.\n\nThe challenge? Catching both rocket stages from a single launch.\n\nIf SpaceX pulls it off, it’ll be the first time anyone has recovered an entire orbital launch system.\n\nWe’re witnessing history. 🚀"
+      }
     },
     {
       "SN": "Mastodon",
@@ -133,6 +164,15 @@
       "Date": "2026-12-19T22:35:51.247Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@edwardryandev/post/DhJZNKimUqO",
+      "category": "Satire",
+      "Date": "2026-12-19T22:24:07.454Z",
+      "Content": [
+        "Text"
       ]
     },
     {
