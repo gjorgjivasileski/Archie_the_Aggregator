@@ -1,5 +1,5 @@
 // Post metadata and the native embed container are managed here.
-// Use native embeds where possible and render standalone cards for Reentry and snug.moe.
+// Use native embeds where possible and render standalone cards for Reentry, Friend Camp and snug.moe.
 // A feed card can group a note, a primary embed, a translated caption and a related embed.
 import { normalizeContent } from './filters.js?v=multi-category-20261218';
 
@@ -8,6 +8,12 @@ const NETWORKS = {
   bluesky: { name: 'Bluesky' },
   mastodon: { name: 'Mastodon' },
   threads: { name: 'Threads' },
+};
+
+const CARD_LOADERS = {
+  reentry: async () => (await import('./reentry.js?v=reentry-20261219')).loadReentryCard,
+  friendCamp: async () => (await import('./friend-camp.js?v=mastodon-cards-20261220')).loadFriendCampCard,
+  iceshrimp: async () => (await import('./iceshrimp.js?v=mastodon-cards-20261220')).loadIceshrimpCard,
 };
 
 const frameRecords = new Set();
@@ -103,7 +109,9 @@ function parsePost(value) {
     }
     if ((match = url.pathname.match(/^\/@[^/]+\/(\d+)$/))
       || (match = url.pathname.match(/^\/users\/[^/]+\/statuses\/(\d+)$/))) {
-      return { network: 'mastodon', id: match[1], key: `mastodon:${host}/${match[1]}`, url: url.href };
+      const post = { network: 'mastodon', id: match[1], key: `mastodon:${host}/${match[1]}`, url: url.href };
+      if (url.origin === 'https://friend.camp') post.embedType = 'friendCamp';
+      return post;
     }
   } catch { /* An invalid URL should not stop the rest of the feed. */ }
   return null;
@@ -261,11 +269,11 @@ async function startEmbed(card) {
       original.textContent = `Open on ${network.name} ↗`;
     }
     observeEmbedSize(card);
-    if (post.embedType === 'reentry' || post.embedType === 'iceshrimp') {
+    const getLoader = CARD_LOADERS[post.embedType];
+    if (getLoader) {
       card.request = new AbortController();
-      const loadCard = post.embedType === 'reentry'
-        ? (await import('./reentry.js?v=reentry-20261219')).loadReentryCard
-        : (await import('./iceshrimp.js?v=snug-20261220')).loadIceshrimpCard;
+      const loadCard = await getLoader();
+      if (stopped(card)) return;
       const article = await loadCard(post, card.request.signal);
       if (stopped(card)) return;
       card.viewport.append(article);

@@ -1,4 +1,6 @@
-// Render local public text notes using the same card layout as Reentry.
+import { createMastodonCard } from './mastodon-card.js?v=mastodon-cards-20261220';
+
+// snug.moe exposes boosts as renotes in its Iceshrimp API.
 // Fetch on demand so edits, removals and visibility changes are respected.
 export async function loadIceshrimpCard(post, signal) {
   const response = await fetch(new URL('/api/notes/show', post.url), {
@@ -16,29 +18,12 @@ export async function loadIceshrimpCard(post, signal) {
     throw new Error('Cannot preview this Iceshrimp note');
   }
 
-  // Only static markup goes here. Treat the note and display name as plain text.
-  const article = document.createElement('article');
-  article.className = 'reentry-card';
-  article.innerHTML = `
-    <a class="reentry-author" target="_blank" rel="noopener noreferrer nofollow">
-      <span><strong></strong></span>
-    </a>
-    <p dir="auto"></p>
-    <footer>
-      <time></time>
-      <a target="_blank" rel="noopener noreferrer nofollow">View original ↗</a>
-    </footer>`;
-  const author = article.querySelector('.reentry-author');
-  author.href = new URL('/@' + user.username, post.url).href;
-  author.querySelector('strong').textContent = user.name || user.username;
-  author.querySelector('span').append(`@${user.username}@${new URL(post.url).hostname}`);
-  const body = article.querySelector('p');
-  body.style.whiteSpace = 'pre-wrap';
-  body.textContent = note.text;
-  const time = article.querySelector('time');
-  const date = new Date(note.createdAt);
-  time.dateTime = date.toISOString();
-  time.textContent = date.toLocaleDateString('en', { dateStyle: 'medium' });
-  article.querySelector('footer a').href = post.url;
+  const { article, body } = createMastodonCard(post, {
+    username: user.username, name: user.name, avatar: user.avatarUrl,
+    createdAt: note.createdAt, replies: note.repliesCount, boosts: note.renoteCount,
+  });
+  const text = document.createElement('p');
+  text.textContent = note.text;
+  body.append(text);
   return article;
 }

@@ -108,6 +108,55 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .embed-mount iframe { display: block; width: 100%; border: 0; }
 /* Some Mastodon servers use dark text on a transparent embed canvas. */
 .embed-slot[data-network="mastodon"] .embed-mount { background-color: #fff; }
+/* Friend Camp and snug.moe share the light Mastodon embed layout. */
+.mastodon-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+  gap: .75rem;
+  padding: 1rem;
+  background: #f9f7fc;
+  color: #21212c;
+  font-size: .8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.mastodon-card header, .mastodon-card footer, .mastodon-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.mastodon-card a { color: #5145b8; text-underline-offset: .15em; }
+.mastodon-card a:focus-visible { outline-color: #5145b8; outline-offset: 2px; }
+.mastodon-card .mastodon-author { min-width: 0; color: #4c4c56; text-decoration: none; }
+.mastodon-author img { flex: none; width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
+.mastodon-author strong { display: block; color: #21212c; font-size: .95rem; }
+.mastodon-author:hover strong { text-decoration: underline; }
+.mastodon-card .mastodon-mark { align-self: flex-start; flex: 0 0 40px; color: #61616a; }
+.mastodon-mark svg { display: block; width: 40px; height: 40px; }
+.mastodon-content { font-size: 1.125rem; line-height: 1.46; }
+.mastodon-content p { margin: 0; white-space: pre-wrap; text-wrap: pretty; }
+.mastodon-content > * + * { margin-top: .75rem; }
+.mastodon-content :is(img, video, audio) { display: block; width: 100%; border-radius: .6rem; }
+.mastodon-counts { display: flex; flex-wrap: wrap; gap: .45rem .875rem; color: #575763; font-variant-numeric: tabular-nums; }
+.mastodon-counts span { display: inline-flex; align-items: center; gap: .25rem; }
+.mastodon-counts svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@container (max-width: 320px) {
+  .mastodon-counts { column-gap: .5rem; font-size: .75rem; }
+  .mastodon-counts svg { width: 1rem; height: 1rem; }
+}
+.mastodon-card footer { flex-wrap: wrap; border-top: 1px solid #ddd8f4; padding-top: .6rem; color: #4c4c56; }
+.mastodon-card footer a { text-decoration: none; }
+.mastodon-card footer a:hover { text-decoration: underline; }
 .reentry-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
