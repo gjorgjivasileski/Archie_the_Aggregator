@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mas.to/@zzt/117815803108314028",
+      "category": "Satire",
+      "Date": "2026-12-20T00:28:07.858Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/lispegistus.bsky.social/post/3n52oyjv6ec2q",
+      "category": "Satire",
+      "Date": "2026-12-19T23:46:51.245Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/torqpenderloin.bsky.social/post/3n52ie372yc26",
       "category": "Satire",
@@ -26,6 +44,15 @@
       "Date": "2026-12-19T21:13:09.120Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.gamedev.place/@crussel/117815032354007077",
+      "category": "Satire",
+      "Date": "2026-12-19T21:12:07.081Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -186,6 +213,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/kenthecowboy_/status/2134355774163825148",
+      "category": "Satire",
+      "Date": "2026-12-19T18:30:45.630Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@nixCraft/117814374757787582",
       "category": "IT",
@@ -193,6 +229,15 @@
       "Content": [
         "Text",
         "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@webdesignmuseum/post/DhI9FCkCPeE",
+      "category": "IT",
+      "Date": "2026-12-19T18:18:20.833Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -352,6 +397,15 @@
       "postURL": "https://www.threads.com/@humpderek/post/DhIkZK1Fgmi",
       "category": "Satire",
       "Date": "2026-12-19T14:42:38.531Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/annaghughes.bsky.social/post/3n4zqgxwpmc2p",
+      "category": "Satire",
+      "Date": "2026-12-19T14:40:07.948Z",
       "Content": [
         "Text"
       ]
@@ -603,6 +657,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@philfung/post/DhHl68hDUBD",
+      "category": "Satire",
+      "Date": "2026-12-19T05:36:45.083Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/archaeologyart/status/2134147965917053115",
       "category": "Art",
@@ -664,6 +727,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/Artbestof/status/2134113993169965152",
+      "category": "Art",
+      "Date": "2026-12-19T02:30:00.549Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/namibitez/status/2134112146854146438",
       "category": "Satire",
       "Date": "2026-12-19T02:22:40.353Z",
@@ -687,6 +759,15 @@
       "Date": "2026-12-19T01:00:16.663Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/OrthoJayFrog/status/2134087969011372397",
+      "category": "Satire",
+      "Date": "2026-12-19T00:46:35.906Z",
+      "Content": [
+        "Image"
       ]
     },
     {
