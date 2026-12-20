@@ -19,6 +19,33 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/vibe-coded.com/post/3n53iobipgs2u",
+      "category": "Art",
+      "Date": "2026-12-20T07:26:23.642Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/yuchenj_uw/status/2134532276998582407",
+      "category": "Satire",
+      "Date": "2026-12-20T06:12:07.185Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/seekafterbeauty/status/2134478789606322538",
+      "category": "Art",
+      "Date": "2026-12-20T02:39:34.797Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/culturee/status/2134468834018930695",
       "category": "Space",
@@ -553,6 +580,18 @@
       "postURL": "https://x.com/OmegaNekoSimp/status/2134294563682697500",
       "category": "Satire",
       "Date": "2026-12-19T14:27:31.914Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/e_opore/status/2134291025648660489",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-19T14:13:28.381Z",
       "Content": [
         "Text"
       ]
