@@ -83,6 +83,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/fchollet/status/2135076988218146893",
+      "category": "Satire",
+      "Date": "2026-12-21T18:16:36.460Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@scalzi/117825093379026872",
       "category": "Satire",
@@ -110,6 +119,15 @@
       "Date": "2026-12-21T15:36:26.343Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/cristinculver/status/2135032988479946953",
+      "category": "Satire",
+      "Date": "2026-12-21T15:21:46.105Z",
+      "Content": [
+        "Text"
       ]
     },
     {
