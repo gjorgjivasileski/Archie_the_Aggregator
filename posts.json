@@ -1,10 +1,46 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/jtp.bsky.social/post/3n55aamoogc2z",
+      "category": "Satire",
+      "Date": "2026-12-21T00:00:53.957Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://dair-community.social/@trochee/117821179395723607",
+      "category": "Satire",
+      "Date": "2026-12-20T23:15:23.494Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@dt.perry/post/DhLzcApkYDT",
+      "category": "Satire",
+      "Date": "2026-12-20T20:51:49.420Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/ComputerLove_/status/2134733336249876507",
       "category": "IT",
       "Date": "2026-12-20T19:31:03.446Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastoart.social/@elaterite/117820280301032625",
+      "category": "Art",
+      "Date": "2026-12-20T19:26:44.398Z",
       "Content": [
         "Image"
       ]
@@ -16,6 +52,15 @@
       "Date": "2026-12-20T18:20:17.496Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/frankconniff.bsky.social/post/3n54lvpmud22x",
+      "category": "Satire",
+      "Date": "2026-12-20T17:56:53.108Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -66,6 +111,15 @@
       "Date": "2026-12-20T17:00:24.363Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/cindehaa/status/2134693994399453380",
+      "category": "Satire",
+      "Date": "2026-12-20T16:54:43.618Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -387,6 +441,15 @@
       "Date": "2026-12-20T00:28:07.858Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/RetroTechChris/status/2134444109913829746",
+      "category": "IT",
+      "Date": "2026-12-20T00:21:46.514Z",
+      "Content": [
+        "Image"
       ]
     },
     {
