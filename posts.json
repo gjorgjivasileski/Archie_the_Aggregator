@@ -372,6 +372,22 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/takeokunn/status/2134859249364983822",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-21T03:51:23.472Z",
+      "Content": [
+        "Text"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "I wonder what that guy is up to now. Ten years ago he said, “I don’t want to follow the path laid out for me, so I’m going to drop out of college, freelance, and work with Ruby on Rails.”"
+      }
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/ari.express/post/3n55n234rvk22",
       "category": "Satire",
