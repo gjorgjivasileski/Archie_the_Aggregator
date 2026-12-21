@@ -10,6 +10,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/wrin.fyi/post/3n55zsx5pqc2h",
+      "category": "Satire",
+      "Date": "2026-12-21T07:38:32.461Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@bagder/117823089413156542",
       "category": [
@@ -37,6 +46,36 @@
       "Date": "2026-12-21T03:49:52.862Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/heyyyyyieeee/status/2134854416574673294",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-21T03:32:11.245Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/AntiDisOptimism/status/2134853656512217093",
+      "category": "Satire",
+      "Date": "2026-12-21T03:29:10.032Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/piotrbinkowski/status/2134837168598102457",
+      "category": "Art",
+      "Date": "2026-12-21T02:23:39.007Z",
+      "Content": [
+        "Image"
       ]
     },
     {
