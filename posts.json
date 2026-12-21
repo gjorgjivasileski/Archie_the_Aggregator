@@ -23,6 +23,18 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://zpravobot.news/@eastblocvisuals/117824217017670278",
+      "category": [
+        "Satire",
+        "Art"
+      ],
+      "Date": "2026-12-21T12:07:53.926Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@lindenshieldarts/117824113616153648",
       "category": "Art",
       "Date": "2026-12-21T11:41:36.144Z",
