@@ -2,6 +2,37 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/twinonpump/status/2134993345588142354",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-21T12:44:14.503Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@lindenshieldarts/117824113616153648",
+      "category": "Art",
+      "Date": "2026-12-21T11:41:36.144Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@catsalad/117823981796870873",
+      "category": "Satire",
+      "Date": "2026-12-21T11:08:04.742Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/LukasHozda/status/2134936934237782375",
       "category": "Art",
       "Date": "2026-12-21T09:00:04.989Z",
@@ -77,6 +108,15 @@
       "Date": "2026-12-21T06:19:57.453Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/NwakozorE/status/2134891977808269705",
+      "category": "Satire",
+      "Date": "2026-12-21T06:01:26.541Z",
+      "Content": [
+        "Text"
       ]
     },
     {
