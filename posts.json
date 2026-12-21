@@ -28,6 +28,25 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@lucasarts_places/117825987819691649",
+      "category": "Art",
+      "Date": "2026-12-21T19:38:14.221Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAD09409685MBWRSBYGFTXRY",
+      "category": "Space",
+      "Date": "2026-12-21T19:12:00.009Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n577xzq6wc2l",
       "category": "Art",
@@ -138,6 +157,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/naval/status/2135018330360844609",
+      "category": "Satire",
+      "Date": "2026-12-21T14:23:31.337Z",
+      "Content": [
+        "Text"
       ]
     },
     {
