@@ -135,7 +135,11 @@
       "Date": "2026-12-21T01:22:03.979Z",
       "Content": [
         "Video"
-      ]
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "[00:00] Dance, Tesla.\n[00:09] Interesting.\n[00:16] You’re slow, aren’t you?\n[00:17] Don’t mess with me!\n[00:25] Vanish, Tesla!\n[00:31] Is that all, Mr. Musk?"
+      }
     },
     {
       "SN": "X",
