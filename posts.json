@@ -1,6 +1,27 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@bagder/117823089413156542",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-21T07:21:08.047Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@voidcinema.12/post/DhMSXU5CH7Y",
+      "category": "Art",
+      "Date": "2026-12-21T01:22:03.979Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/neet_sol/status/2134813037873725765",
       "category": "Satire",
@@ -210,6 +231,15 @@
       "Date": "2026-12-20T15:02:55.162Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/timgill924/status/2134658379922772118",
+      "category": "Satire",
+      "Date": "2026-12-20T14:33:12.465Z",
+      "Content": [
+        "Text"
       ]
     },
     {
