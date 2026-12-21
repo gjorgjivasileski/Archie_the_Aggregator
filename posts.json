@@ -11,11 +11,30 @@
     },
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n577xzq6wc2l",
+      "category": "Art",
+      "Date": "2026-12-21T19:01:25.125Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n577wheqjc2l",
       "category": "Art",
       "Date": "2026-12-21T19:00:32.321Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/thebabylonbee/status/2135088039114223701",
+      "category": "Satire",
+      "Date": "2026-12-21T19:00:31.199Z",
+      "Content": [
+        "Image",
+        "Link"
       ]
     },
     {
