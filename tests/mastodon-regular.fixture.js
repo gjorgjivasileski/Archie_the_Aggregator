@@ -1,5 +1,5 @@
 // Browser regression fixture. Open mastodon-regular.html from a local static server.
-import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js';
+import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-timestamp-20261222';
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -28,6 +28,10 @@ export async function testRegularCards() {
     const short = await load();
     assert(short.querySelector('.mastodon-content').textContent === 'Short text.', 'Short text lost');
     assert(short.querySelector('footer time'), 'Missing footer');
+    const timestamp = short.querySelector('footer a');
+    assert(timestamp?.querySelector('time')?.dateTime === new Date(base.created_at).toISOString(), 'Timestamp must be the link');
+    assert(timestamp.href === post.url && timestamp.target === '_blank' && timestamp.rel.includes('noopener'), 'Incorrect original-post link');
+    assert(short.querySelector('footer').children.length === 1, 'Separate original link still present');
 
     status = { ...base, content: '<p>First paragraph</p>' +
       '<p>' + 'A long sentence. '.repeat(90) + '</p><p>Last line.</p>' };
@@ -49,7 +53,7 @@ export async function testRegularCards() {
       ],
       card: { url: 'https://example.invalid/article', title: 'Article', description: 'Preview' },
       poll: { options: [{ title: 'First', votes_count: 2 }, { title: 'Second' }], expired: false },
-      quote: { state: 'accepted', quoted_status: { ...base, content: '<p>Quoted text.</p>' } },
+      quote: { state: 'accepted', quoted_status: { ...base, id: '42', url: 'https://example.invalid/@tester/42', quotes_count: 7, content: '<p>Quoted text.</p>' } },
     };
     const mixed = await load();
     const body = mixed.querySelector('.mastodon-content');
@@ -63,6 +67,10 @@ export async function testRegularCards() {
     assert(body.querySelector('.mastodon-link-preview')?.textContent.includes('Preview'), 'Link preview missing');
     assert(body.querySelector('.mastodon-poll')?.textContent.includes('Second'), 'Poll missing');
     assert(body.querySelector('.mastodon-quote')?.textContent.includes('Quoted text.'), 'Accepted quote missing');
+    const nested = body.querySelector('.mastodon-quote .mastodon-regular-card');
+    assert(nested.querySelector('footer a').href === 'https://example.invalid/@tester/42', 'Quote timestamp uses parent link');
+    assert(nested.querySelector('.mastodon-counts').textContent.includes('7 quotes') && !nested.querySelector('.mastodon-counts').textContent.includes('4 quotes'), 'Quote count applied to the wrong card');
+    assert(Array.from(mixed.children).find(el => el.classList.contains('mastodon-counts')).textContent.includes('4 quotes'), 'Parent quote count missing');
 
     status = { ...base, quote: { state: 'revoked', quoted_status: { ...base, content: '<p>Revoked secret</p>' } } };
     assert(!(await load()).textContent.includes('Revoked secret'), 'Revoked quote leaked');
