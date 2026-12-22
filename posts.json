@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/abigaillarson.com/post/3n5atf5c7pk24",
+      "category": "Art",
+      "Date": "2026-12-22T10:21:28.346Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/acairns.co.uk/post/3n5ast6ig5k2z",
+      "category": "Satire",
+      "Date": "2026-12-22T10:11:23.550Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.online/@elizabethtasker/117828650242221641",
       "category": [
@@ -17,6 +35,15 @@
       "postURL": "https://bsky.app/profile/emollick.bsky.social/post/3n5aer3vwvc2t",
       "category": "Satire",
       "Date": "2026-12-22T05:59:40.840Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/growing_daniel/status/2135248311867371652",
+      "category": "Satire",
+      "Date": "2026-12-22T05:37:23.201Z",
       "Content": [
         "Text"
       ]
@@ -55,6 +82,15 @@
       "Date": "2026-12-22T01:13:51.061Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/neet_sol/status/2135172563575730504",
+      "category": "Satire",
+      "Date": "2026-12-22T00:36:23.401Z",
+      "Content": [
+        "Text"
       ]
     },
     {
