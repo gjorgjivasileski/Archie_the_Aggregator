@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Archie regular Mastodon regression fixture</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 380px)); gap: 1rem; align-items: start; }
+  #mounted { display: grid; gap: 1rem; max-width: 380px; }
+  #mounted li { list-style: none; position: relative; width: 100%; }
+</style>
+<p id="result">Running…</p>
+<div id="cards"></div>
+<div id="mounted"></div>
+<script type="module">
+  import { testRegularCards } from './mastodon-regular.fixture.js';
+  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js';
+  const { short, long, mixed } = await testRegularCards();
+  document.querySelector('#cards').append(short, long, mixed);
+  if (long.getBoundingClientRect().height <= short.getBoundingClientRect().height) {
+    throw new Error('Long post did not grow');
+  }
+  const savedFetch = globalThis.fetch;
+  const url = 'https://example.invalid/@tester/123456';
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({
+    id: '123456', url, visibility: 'public', sensitive: false, spoiler_text: '',
+    created_at: '2026-12-21T12:00:00Z', account: { username: 'tester' },
+    content: '<p>First paragraph.</p><p>' + 'Long paragraph. '.repeat(90) + '</p><p>Last line.</p>',
+    media_attachments: [],
+  }) });
+  try {
+    const { posts } = parsePosts({ posts: [{ SN: 'Mastodon', postURL: url, category: 'Satire', Content: ['Text'] }] });
+    const card = createCard(posts[0]);
+    document.querySelector('#mounted').append(card.element);
+    const [embed] = card.embeds;
+    await loadEmbed(embed);
+    if (embed.element.dataset.state !== 'ready' || embed.viewport.querySelector('iframe')) {
+      throw new Error('Regular Mastodon did not take local card path');
+    }
+    for (const width of [380, 190, 360]) {
+      document.querySelector('#mounted').style.width = width + 'px';
+      await new Promise(resolve => setTimeout(resolve, 100));
+      const mount = embed.mount.getBoundingClientRect();
+      const view = embed.viewport.getBoundingClientRect();
+      if (mount.bottom < view.bottom - .1 || mount.bottom > view.bottom + 1.1) {
+        throw new Error('Card height mismatch at width ' + width);
+      }
+    }
+    disposeCard(card);
+    // Instance-specific routing must remain unchanged.
+    const { posts: custom } = parsePosts({ posts: [
+      { SN: 'Mastodon', postURL: 'https://friend.camp/@tester/123', category: '', Content: ['Text'] },
+      { SN: 'Mastodon', postURL: 'https://snug.moe/notes/abc', category: '', Content: ['Text'] },
+      { SN: 'Mastodon', postURL: 'https://reentry.codl.fr/@apod/statuses/01MAD09409685MBWRSBYGFTXRY', category: '', Content: ['Image'] },
+      { SN: 'Mastodon', postURL: 'https://mk.absturztau.be/notes/abc', category: '', Content: ['Text'] },
+    ] });
+    if (custom.map(p => p.embedType).join() !== 'friendCamp,iceshrimp,reentry,misskey') {
+      throw new Error('Custom server dispatch changed');
+    }
+    document.querySelector('#result').textContent = 'PASS: content, safe markup, media, natural sizing, custom routing';
+  } finally { globalThis.fetch = savedFetch; }
+</script>
