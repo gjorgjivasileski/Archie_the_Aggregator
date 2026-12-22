@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mas.to/@skeletor/117832093072624889",
+      "category": "Satire",
+      "Date": "2026-12-22T21:30:52.000Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@jplebreton/117831960398593343",
+      "category": "Satire",
+      "Date": "2026-12-22T20:57:08.542Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/neet_sol/status/2135478054625411332",
       "category": "Satire",
