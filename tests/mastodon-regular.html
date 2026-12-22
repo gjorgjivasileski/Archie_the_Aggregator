@@ -11,8 +11,8 @@
 <div id="cards"></div>
 <div id="mounted"></div>
 <script type="module">
-  import { testRegularCards } from './mastodon-regular.fixture.js';
-  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js';
+  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-timestamp-20261222';
+  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-timestamp-20261222';
   const { short, long, mixed } = await testRegularCards();
   document.querySelector('#cards').append(short, long, mixed);
   if (long.getBoundingClientRect().height <= short.getBoundingClientRect().height) {
