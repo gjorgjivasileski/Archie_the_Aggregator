@@ -1,4 +1,4 @@
-import { readFeedMode } from '../feed-state.js?v=time-memory-20261210';
+import { readFeedMode } from '../CoreJS/feed-state.js?v=time-memory-20261210';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const feedModeLink = document.querySelector('#help-feed-mode');

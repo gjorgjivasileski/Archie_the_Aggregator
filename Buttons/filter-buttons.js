@@ -1,5 +1,5 @@
-import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../filters.js?v=multi-category-20261218';
-import { parsePosts } from '../embeds.js?v=mastodon-cards-20261220';
+import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../CoreJS/filters.js?v=multi-category-20261218';
+import { parsePosts } from '../CoreJS/embeds.js?v=bluesky-gallery-20261222';
 
 const buttons = [...document.querySelectorAll('[data-filter-group]')];
 const dateButtons = [...document.querySelectorAll('[data-date-range]')];

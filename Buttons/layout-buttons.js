@@ -1,4 +1,4 @@
-import { MOBILE_COLUMNS_STORAGE_KEY, readMobileColumns, saveMobileColumns } from '../layout-preferences.js?v=mobile-layout-20261210';
+import { MOBILE_COLUMNS_STORAGE_KEY, readMobileColumns, saveMobileColumns } from '../CoreJS/layout-preferences.js?v=mobile-layout-20261210';
 
 const buttons = [...document.querySelectorAll('[data-mobile-columns]')];
 const status = document.querySelector('#mobile-layout-status');

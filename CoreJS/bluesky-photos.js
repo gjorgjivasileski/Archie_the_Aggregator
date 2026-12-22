@@ -1,0 +1,152 @@
+// Full-aspect Bluesky photo cards; unsupported posts retain the official embed.
+import { setPhotos } from './x-photos.js?v=bluesky-gallery-20261222';
+
+function cdnURL(value, kind) {
+  if (typeof value !== 'string') throw new Error('Invalid Bluesky media URL');
+  const url = new URL(value);
+  if (url.origin !== 'https://cdn.bsky.app' || url.username || url.password ||
+      !url.pathname.startsWith('/img/' + kind + '/') || url.search || url.hash) {
+    throw new Error('Unsupported Bluesky media URL');
+  }
+  return url.href;
+}
+
+function safeLink(value) {
+  const url = new URL(value);
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+    throw new Error('Invalid Bluesky caption link');
+  }
+  return url.href;
+}
+
+function appendCaption(element, record) {
+  // AT Protocol rich-text ranges are UTF-8 byte offsets, not JS string indices.
+  const bytes = new TextEncoder().encode(record.text);
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const slice = (start, end) => decoder.decode(bytes.slice(start, end));
+  const facets = record.facets ?? [];
+  if (!Array.isArray(facets)) throw new Error('Invalid Bluesky facets');
+  let cursor = 0;
+  for (const facet of [...facets].sort((a, b) => a.index.byteStart - b.index.byteStart)) {
+    const { byteStart: start, byteEnd: end } = facet.index;
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < cursor ||
+        end <= start || end > bytes.length || facet.features?.length !== 1) {
+      throw new Error('Unsupported Bluesky facet');
+    }
+    const feature = facet.features[0];
+    const link = document.createElement('a');
+    if (feature.$type === 'app.bsky.richtext.facet#link') {
+      link.href = safeLink(feature.uri);
+    } else if (feature.$type === 'app.bsky.richtext.facet#mention' && /^did:[a-z0-9]+:[a-zA-Z0-9._:%-]+$/.test(feature.did || '')) {
+      link.href = 'https://bsky.app/profile/' + encodeURIComponent(feature.did);
+    } else if (feature.$type === 'app.bsky.richtext.facet#tag' && typeof feature.tag === 'string') {
+      link.href = 'https://bsky.app/search?q=' + encodeURIComponent('#' + feature.tag);
+    } else {
+      throw new Error('Unsupported Bluesky facet');
+    }
+    link.textContent = slice(start, end);
+    element.append(slice(cursor, start), link);
+    cursor = end;
+  }
+  element.append(slice(cursor));
+}
+
+async function buildPhoto(photo, index, postURL, signal) {
+  const link = document.createElement('a');
+  link.href = postURL;
+  const image = new Image();
+  image.alt = typeof photo.alt === 'string' && photo.alt.trim() ? photo.alt : `View photo ${index + 1} on Bluesky`;
+  image.referrerPolicy = 'no-referrer';
+  image.crossOrigin = 'anonymous';
+  link.append(image);
+  // Decode original-aspect fullsize media, rather than a potentially cropped thumbnail.
+  const cancel = () => image.removeAttribute('src');
+  signal.throwIfAborted();
+  signal.addEventListener('abort', cancel, { once: true });
+  try {
+    image.src = cdnURL(photo.fullsize, 'feed_fullsize');
+    await image.decode();
+    signal.throwIfAborted();
+    if (!image.naturalWidth || !image.naturalHeight) throw new Error('Invalid Bluesky image dimensions');
+    return { link, ratio: image.naturalWidth / image.naturalHeight };
+  } finally {
+    signal.removeEventListener('abort', cancel);
+  }
+}
+
+function createCard(view, photos, postURL) {
+  const article = document.createElement('article');
+  article.className = 'x-photo-card bluesky-photo-card';
+  article.innerHTML = `
+    <header>
+      <div class="x-author">
+        <a class="x-profile"><strong dir="auto"></strong><span></span></a>
+      </div>
+      <a class="x-mark" aria-label="Open original post on Bluesky">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><use href="Buttons/icons.svg#bluesky"/></svg>
+      </a>
+    </header>
+    <p dir="auto"></p>
+    <div class="x-photos"></div>
+    <footer>
+      <a class="x-date"><time></time></a>
+      <a class="x-discussion">View on Bluesky ↗</a>
+    </footer>`;
+  const { author, record } = view;
+  const profile = article.querySelector('.x-profile');
+  profile.href = 'https://bsky.app/profile/' + encodeURIComponent(author.did);
+  profile.querySelector('strong').textContent = author.displayName || author.handle;
+  profile.querySelector('span').textContent = '@' + author.handle;
+  if (author.avatar) {
+    try {
+      const avatar = new Image();
+      avatar.alt = '';
+      avatar.referrerPolicy = 'no-referrer';
+      avatar.crossOrigin = 'anonymous';
+      avatar.onerror = () => avatar.remove();
+      avatar.src = cdnURL(author.avatar, 'avatar');
+      profile.prepend(avatar);
+    } catch { /* The avatar is optional. */ }
+  }
+  const caption = article.querySelector('p');
+  appendCaption(caption, record);
+  if (!caption.textContent.trim()) caption.remove();
+  else if (Array.isArray(record.langs) && typeof record.langs[0] === 'string') caption.lang = record.langs[0];
+  setPhotos(article.querySelector('.x-photos'), photos);
+  const date = new Date(record.createdAt);
+  const time = article.querySelector('time');
+  time.dateTime = date.toISOString();
+  time.textContent = date.toLocaleTimeString('en-US', { timeStyle: 'short' }) +
+    ' · ' + date.toLocaleDateString('en-US', { dateStyle: 'medium' });
+  for (const link of article.querySelectorAll('.x-mark, .x-date, .x-discussion')) link.href = postURL;
+  for (const link of article.querySelectorAll('a')) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer nofollow';
+  }
+  return article;
+}
+
+export async function loadBlueskyPhotoCard(post, did, signal) {
+  signal.throwIfAborted();
+  const uri = `at://${did}/app.bsky.feed.post/${post.id}`;
+  const response = await fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=' + encodeURIComponent(uri), {
+    credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', signal,
+  });
+  if (!response.ok) throw new Error('Bluesky photo lookup failed');
+  const { posts } = await response.json();
+  const view = posts?.[0];
+  const record = view?.record;
+  const media = view?.embed?.images;
+  // Don't bypass labels, quotes, replies, video or external embeds; use native UI.
+  if (view?.uri !== uri || view.author?.did !== did ||
+      typeof view.author?.handle !== 'string' || typeof record?.text !== 'string' ||
+      record.$type !== 'app.bsky.feed.post' || record.reply || view.labels?.length ||
+      view.author.labels?.length || record.labels?.values?.length ||
+      record.embed?.$type !== 'app.bsky.embed.images' ||
+      view.embed?.$type !== 'app.bsky.embed.images#view' ||
+      !Array.isArray(media) || !media.length || media.length > 4 ||
+      !media.every(item => item && typeof item.fullsize === 'string')) return null;
+  const photos = await Promise.all(media.map((photo, index) => buildPhoto(photo, index, post.url, signal)));
+  signal.throwIfAborted();
+  return createCard(view, photos, post.url);
+}
