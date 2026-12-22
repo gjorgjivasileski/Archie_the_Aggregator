@@ -175,6 +175,15 @@ function createRegularCard(post, status, depth = 0) {
     replies: status.replies_count, boosts: status.reblogs_count, favourites: status.favourites_count,
   });
   article.classList.add('mastodon-regular-card');
+  // Keep the timestamp's machine-readable time and reuse the existing safe
+  // original-post anchor. Leave the shared instance card presentation alone.
+  const footer = article.querySelector('footer');
+  const dateLink = footer.querySelector('a');
+  const time = footer.querySelector('time');
+  dateLink.replaceChildren(time);
+  dateLink.setAttribute('aria-label', 'Open original post: ' + time.textContent);
+  // Capture the outer count row before an accepted quote adds a nested card.
+  let counts = article.querySelector('.mastodon-counts');
   const author = article.querySelector('.mastodon-author');
   const profile = httpsURL(user.url);
   if (profile) author.href = profile;
@@ -217,8 +226,12 @@ function createRegularCard(post, status, depth = 0) {
   }
   if (!body.textContent.trim() && !body.querySelector('img, video, audio')) throw new Error('Empty post');
 
-  const counts = article.querySelector('.mastodon-counts');
-  if (counts && Number.isSafeInteger(status.quotes_count) && status.quotes_count >= 0) {
+  if (Number.isSafeInteger(status.quotes_count) && status.quotes_count >= 0) {
+    if (!counts) {
+      counts = element('div');
+      counts.className = 'mastodon-counts';
+      footer.before(counts);
+    }
     counts.append(element('span', status.quotes_count.toLocaleString() + (status.quotes_count === 1 ? ' quote' : ' quotes')));
   }
   return article;
