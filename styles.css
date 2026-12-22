@@ -400,3 +400,14 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .mastodon-regular-card .mastodon-quote .mastodon-content { font-size: 1rem; }
 .mastodon-regular-card .mastodon-poll ul { margin: 0; padding-inline-start: 1.3rem; }
 .mastodon-regular-card .mastodon-media-fallback { display: block; font-size: .9rem; }
+
+/* Match X/Bluesky carousel sizing without applying the regular full-width
+   attachment rule to images inside the horizontal Mastodon strip. */
+.mastodon-regular-card .mastodon-content .mastodon-photo-gallery.x-photo-strip img {
+  width: auto; max-width: none;
+  height: min(300px, calc(86cqi / var(--widest-photo)));
+  object-fit: contain;
+}
+.mastodon-regular-card .mastodon-photo-gallery .x-photo-fallback {
+  min-width: 0; padding: .35rem; color: #5145b8; border-color: #ddd8f4;
+}
