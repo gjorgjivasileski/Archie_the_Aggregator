@@ -1,5 +1,5 @@
 // Browser regression fixture. Open mastodon-regular.html from a local static server.
-import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-timestamp-20261222';
+import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-gallery-20261222';
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -72,6 +72,26 @@ export async function testRegularCards() {
     assert(nested.querySelector('.mastodon-counts').textContent.includes('7 quotes') && !nested.querySelector('.mastodon-counts').textContent.includes('4 quotes'), 'Quote count applied to the wrong card');
     assert(Array.from(mixed.children).find(el => el.classList.contains('mastodon-counts')).textContent.includes('4 quotes'), 'Parent quote count missing');
 
+    // A single attachment remains full width. Four (including a missing-size
+    // photo and an invalid source) share one strip and keep their order.
+    assert(!body.querySelector('.mastodon-photo-gallery'), 'Single image must not use a strip');
+    const files = Array.from({ length: 4 }, (_, i) => ({
+      type: 'image', url: 'https://media.example.invalid/photo-' + i + '.jpg',
+      description: 'Photo ' + (i + 1),
+      meta: i === 2 ? {} : { original: { width: 800 + i * 200, height: 600 } },
+    }));
+    files[3].url = 'javascript:alert(1)';
+    status = { ...base, media_attachments: files };
+    const galleryCard = await load();
+    const strip = galleryCard.querySelector('.mastodon-photo-gallery.x-photo-strip');
+    assert(strip && strip.children.length === 4, 'Expected one four-photo strip');
+    assert(strip.getAttribute('aria-label') === '4 photos', 'Missing gallery label');
+    assert(strip.children[0].querySelector('img').alt === 'Photo 1', 'Photo order lost');
+    assert(strip.children[1].querySelector('img').width === 1000, 'Natural dimensions lost');
+    assert(strip.children[2].querySelector('img').referrerPolicy === 'no-referrer', 'Unsafe image policy');
+    assert(strip.children[3].href === post.url && !strip.children[3].querySelector('img'), 'Unsafe source did not fall back');
+    assert(!galleryCard.querySelector('[src^="javascript:"]'), 'Unsafe image URL exposed');
+
     status = { ...base, quote: { state: 'revoked', quoted_status: { ...base, content: '<p>Revoked secret</p>' } } };
     assert(!(await load()).textContent.includes('Revoked secret'), 'Revoked quote leaked');
     for (const patch of [{ sensitive: true }, { visibility: 'private' }, { local_only: true },
@@ -84,6 +104,6 @@ export async function testRegularCards() {
 
     status = { ...base, id: '999999' };
     assert(await load() === null, 'Wrong status accepted');
-    return { short, long, mixed };
+    return { short, long, mixed, galleryCard };
   } finally { globalThis.fetch = savedFetch; }
 }
