@@ -374,3 +374,29 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   :root { --fade-duration: 0ms; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Regular Mastodon REST cards use natural content height, not an iframe estimate.
+   These selectors deliberately do not change existing custom instance cards. */
+.mastodon-regular-card .mastodon-content { min-width: 0; }
+.mastodon-regular-card .mastodon-content > a:has(> img) { display: block; }
+.mastodon-regular-card .mastodon-content :is(img:not(.mastodon-emoji), video) {
+  max-width: 100%; height: auto; object-fit: contain;
+}
+.mastodon-regular-card .mastodon-content video { background: #161622; }
+.mastodon-regular-card .mastodon-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mastodon-regular-card .mastodon-content blockquote {
+  margin-inline: 0; padding-inline-start: .75rem; border-inline-start: 3px solid #ddd8f4;
+}
+.mastodon-regular-card .mastodon-emoji {
+  display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.2em;
+  border-radius: 0; object-fit: contain;
+}
+.mastodon-regular-card .mastodon-author strong .mastodon-emoji { width: 1.2em; height: 1.2em; border-radius: 0; }
+.mastodon-regular-card :is(.mastodon-link-preview, .mastodon-quote, .mastodon-poll) {
+  display: grid; gap: .4rem; border: 1px solid #ddd8f4; border-radius: .6rem;
+  padding: .65rem; font-size: .9rem; text-decoration: none; min-width: 0;
+}
+.mastodon-regular-card .mastodon-quote > .mastodon-regular-card { padding: .4rem 0 0; gap: .5rem; }
+.mastodon-regular-card .mastodon-quote .mastodon-content { font-size: 1rem; }
+.mastodon-regular-card .mastodon-poll ul { margin: 0; padding-inline-start: 1.3rem; }
+.mastodon-regular-card .mastodon-media-fallback { display: block; font-size: .9rem; }
