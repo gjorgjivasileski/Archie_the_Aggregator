@@ -57,7 +57,7 @@ async function buildPhoto(photo, index, postURL, signal) {
   const image = new Image();
   image.alt = typeof photo.alt === 'string' && photo.alt.trim() ? photo.alt : `View photo ${index + 1} on Bluesky`;
   image.referrerPolicy = 'no-referrer';
-  image.crossOrigin = 'anonymous';
+  // The public CDN serves display-only images without a CORS header. No pixel reads.
   link.append(image);
   // Decode original-aspect fullsize media, rather than a potentially cropped thumbnail.
   const cancel = () => image.removeAttribute('src');
@@ -102,7 +102,7 @@ function createCard(view, photos, postURL) {
       const avatar = new Image();
       avatar.alt = '';
       avatar.referrerPolicy = 'no-referrer';
-      avatar.crossOrigin = 'anonymous';
+
       avatar.onerror = () => avatar.remove();
       avatar.src = cdnURL(author.avatar, 'avatar');
       profile.prepend(avatar);
