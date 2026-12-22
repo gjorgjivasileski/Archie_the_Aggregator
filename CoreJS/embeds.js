@@ -314,6 +314,30 @@ async function startEmbed(card) {
       return;
     }
 
+    // Only regular Mastodon posts use the naturally sized REST card.
+    // Keep instance-specific cards and Misskey iframes on their existing paths.
+    if (post.network === 'mastodon' && !post.embedType) {
+      card.request = new AbortController();
+      try {
+        const { loadRegularMastodonCard } = await import('./mastodon-regular.js?v=mastodon-natural-20261222');
+        if (stopped(card)) return;
+        const signal = AbortSignal.any([card.request.signal, AbortSignal.timeout(6500)]);
+        const article = await loadRegularMastodonCard(post, signal);
+        if (stopped(card)) return;
+        if (article) {
+          card.naturalMastodon = true;
+          card.viewport.append(article);
+          sizeEmbed(card);
+          markReady(card);
+          return;
+        }
+      } catch {
+        // CORS, unavailable/unsupported API responses or restricted posts:
+        // let the existing native iframe handle the post instead.
+        if (stopped(card)) return;
+      }
+    }
+
     let src = `${post.url}/embed`;
     if (post.network === 'bluesky') {
       const did = post.handle.startsWith('did:') ? post.handle : await resolveHandle(post.handle);
@@ -400,7 +424,8 @@ function sizeEmbed(card) {
     card.mount.style.setProperty('--embed-scale', String(scale));
   }
   // offsetHeight is untransformed; getBoundingClientRect would apply scale twice.
-  const height = Math.ceil(card.viewport.offsetHeight * scale);
+  const height = Math.ceil(card.naturalMastodon
+    ? card.viewport.getBoundingClientRect().height : card.viewport.offsetHeight * scale);
   if (height !== card.embedHeight) {
     card.embedHeight = height;
     card.mount.style.setProperty('--embed-height', `${height}px`);
