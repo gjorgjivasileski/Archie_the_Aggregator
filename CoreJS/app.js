@@ -1,8 +1,8 @@
-import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=x-gallery-20261220';
+import { parsePosts, createCard, loadEmbed, disposeCard } from './embeds.js?v=bluesky-gallery-20261222';
 import { createMasonry } from './layout.js?v=mobile-layout-20261210';
 import { enableGrabScroll } from './navigation.js';
 import { FILTER_STORAGE_KEY, readFilters, filterPosts } from './filters.js?v=multi-category-20261218';
-import { createFeedButtons } from './Buttons/feed-buttons.js?v=time-feed-20261210';
+import { createFeedButtons } from '../Buttons/feed-buttons.js?v=time-feed-20261210';
 import { readFeedMode, saveFeedMode, readTimePosition, saveTimePosition } from './feed-state.js?v=time-memory-20261210';
 
 const feed = document.querySelector('#feed');

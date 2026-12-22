@@ -49,7 +49,7 @@ async function buildPhoto(src, status, index, signal) {
   return { link, ratio: image.naturalWidth / image.naturalHeight };
 }
 
-function setPhotos(gallery, photos) {
+export function setPhotos(gallery, photos) {
   let widest = 0;
   for (const { link, ratio } of photos) {
     gallery.append(link);

@@ -11,7 +11,7 @@ export function enableGrabScroll(surface, canGrab) {
 
   surface.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0 || !canGrab(event.target)) return;
-    if (event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return;
+    if (event.target.closest('a, button, input, textarea, select, .x-photo-strip, [contenteditable="true"]')) return;
     grab = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, scrollX: window.scrollX, scrollY: window.scrollY };
     surface.setPointerCapture(event.pointerId);
     document.body.classList.add('is-grabbing');

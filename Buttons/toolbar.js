@@ -1,4 +1,4 @@
-import '../feed-state.js?v=time-memory-20261210';
+import '../CoreJS/feed-state.js?v=time-memory-20261210';
 
 // Clicking the current page keeps the panel in place; its icon is styled by CSS.
 for (const link of document.querySelectorAll('.control-panel-button[aria-current="page"]')) {

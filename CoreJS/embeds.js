@@ -57,7 +57,7 @@ export function parsePosts(data) {
         publishedAt: Number.isFinite(publishedAt) ? publishedAt : null,
         undated,
         contentTypes,
-        fullImage: post.network === 'x' && contentTypes.includes('image'),
+        fullImage: ['x', 'bluesky'].includes(post.network) && contentTypes.includes('image'),
         note: typeof entry.Note === 'string' ? entry.Note.trim() : '',
         darkTheme: post.network === 'x' && entry.Theme === 'dark',
         relatedPost: related && related.key !== post.key ? related : null,
@@ -318,6 +318,16 @@ async function startEmbed(card) {
     if (post.network === 'bluesky') {
       const did = post.handle.startsWith('did:') ? post.handle : await resolveHandle(post.handle);
       if (stopped(card)) return;
+      if (post.fullImage) {
+        const article = await loadBlueskyPhotos(card, did);
+        if (stopped(card)) return;
+        if (article) {
+          card.viewport.append(article);
+          sizeEmbed(card);
+          markReady(card);
+          return;
+        }
+      }
       const identity = encodeURIComponent(did).replaceAll('%3A', ':');
       src = `https://embed.bsky.app/embed/${identity}/app.bsky.feed.post/${post.id}?id=${card.id}&colorMode=light`;
     } else if (post.embedType === 'misskey') {
@@ -463,11 +473,30 @@ async function loadXPhotoCard(card) {
   });
   const timeout = setTimeout(() => request.abort(), 10000);
   try {
-    const article = import('./x-photos.js?v=x-gallery-20261220')
+    const article = import('./x-photos.js?v=bluesky-gallery-20261222')
       .then(({ loadPhotoCard }) => loadPhotoCard(card.post, request.signal));
     return await Promise.race([article, cancelled]);
   } catch {
     // Keep the standard widget if the lookup or any photo fails.
+    return null;
+  } finally {
+    clearTimeout(timeout);
+    request.abort();
+  }
+}
+
+async function loadBlueskyPhotos(card, did) {
+  const request = new AbortController();
+  card.request = request;
+  const cancelled = new Promise(resolve => {
+    request.signal.addEventListener('abort', () => resolve(null), { once: true });
+  });
+  const timeout = setTimeout(() => request.abort(), 10000);
+  try {
+    const article = import('./bluesky-photos.js?v=bluesky-gallery-20261222')
+      .then(({ loadBlueskyPhotoCard }) => loadBlueskyPhotoCard(card.post, did, request.signal));
+    return await Promise.race([article, cancelled]);
+  } catch {
     return null;
   } finally {
     clearTimeout(timeout);
