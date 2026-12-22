@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Archie regular Mastodon regression fixture</title>
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=mastodon-gallery-20261222">
 <style>
   #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 380px)); gap: 1rem; align-items: start; }
   #mounted { display: grid; gap: 1rem; max-width: 380px; }
@@ -11,12 +11,16 @@
 <div id="cards"></div>
 <div id="mounted"></div>
 <script type="module">
-  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-timestamp-20261222';
-  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-timestamp-20261222';
-  const { short, long, mixed } = await testRegularCards();
-  document.querySelector('#cards').append(short, long, mixed);
+  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-gallery-20261222';
+  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-gallery-20261222';
+  const { short, long, mixed, galleryCard } = await testRegularCards();
+  document.querySelector('#cards').append(short, long, mixed, galleryCard);
   if (long.getBoundingClientRect().height <= short.getBoundingClientRect().height) {
     throw new Error('Long post did not grow');
+  }
+  const gallery = galleryCard.querySelector('.mastodon-photo-gallery');
+  if (gallery.scrollWidth <= gallery.clientWidth || getComputedStyle(gallery).flexDirection !== 'row') {
+    throw new Error('Multi-photo strip does not scroll horizontally');
   }
   const savedFetch = globalThis.fetch;
   const url = 'https://example.invalid/@tester/123456';
