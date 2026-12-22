@@ -1,0 +1,248 @@
+// Regular Mastodon REST API posts. Instance-specific loaders stay independent.
+// Only build DOM from known fields: remote HTML is parsed in an inert template
+// and never inserted in the live document.
+import { createMastodonCard } from './mastodon-card.js?v=mastodon-cards-20261220';
+
+function httpsURL(value) {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+
+function link(href, text = '') {
+  const a = document.createElement('a');
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer nofollow';
+  a.textContent = text;
+  return a;
+}
+
+function element(tag, text = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function image(src, alt, className) {
+  const img = document.createElement('img');
+  img.alt = alt;
+  img.referrerPolicy = 'no-referrer';
+  img.decoding = 'async';
+  if (className) img.className = className;
+  img.src = src;
+  return img;
+}
+
+function appendEmojiText(target, text, emojis = []) {
+  const mapping = new Map((Array.isArray(emojis) ? emojis : []).map(emoji =>
+    [':' + emoji?.shortcode + ':', httpsURL(emoji?.static_url || emoji?.url)]));
+  for (const part of text.split(/(:[a-zA-Z0-9_+-]+:)/g)) {
+    const src = mapping.get(part);
+    if (!src) { target.append(part); continue; }
+    const img = image(src, part, 'mastodon-emoji');
+    img.onerror = () => img.replaceWith(document.createTextNode(part));
+    target.append(img);
+  }
+}
+
+// Rebuild common Mastodon formatting, including links, hashtags and paragraphs.
+// No remote style, class, event handler, inline media or executable markup.
+const BLOCKED = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE',
+  'SVG', 'MATH', 'FORM', 'INPUT', 'BUTTON', 'SELECT', 'TEXTAREA', 'VIDEO', 'AUDIO']);
+const ALLOWED = new Set(['P', 'BR', 'BLOCKQUOTE', 'PRE', 'CODE', 'STRONG', 'B',
+  'EM', 'I', 'S', 'DEL', 'U', 'UL', 'OL', 'LI', 'HR', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6']);
+
+function appendContent(target, source, emojis) {
+  for (const node of source.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) appendEmojiText(target, node.data, emojis);
+    else if (node.nodeType === Node.ELEMENT_NODE && node.namespaceURI === 'http://www.w3.org/1999/xhtml' &&
+      !BLOCKED.has(node.nodeName)) {
+      const href = node.nodeName === 'A' && httpsURL(node.getAttribute('href'));
+      if (href) {
+        const a = link(href);
+        appendContent(a, node, emojis);
+        target.append(a);
+      } else if (ALLOWED.has(node.nodeName)) {
+        const item = element(node.nodeName.toLowerCase());
+        appendContent(item, node, emojis);
+        target.append(item);
+      } else if (node.nodeName === 'IMG') {
+        // Preserve alt text, but never load an image supplied in arbitrary HTML.
+        target.append(node.getAttribute('alt') || '');
+      } else {
+        appendContent(target, node, emojis);
+      }
+    }
+  }
+}
+
+function appendMedia(body, files, postURL) {
+  if (!Array.isArray(files)) throw new Error('Invalid media list');
+  for (const [index, file] of files.entries()) {
+    const src = httpsURL(file?.url);
+    const fallback = link(postURL, 'View attachment ' + (index + 1) + ' on Mastodon ↗');
+    fallback.className = 'mastodon-media-fallback';
+    if (!src || !['image', 'video', 'gifv', 'audio'].includes(file?.type)) {
+      body.append(fallback);
+      continue;
+    }
+    const description = typeof file.description === 'string' ? file.description : '';
+    if (file.type === 'image') {
+      const a = link(src);
+      const img = image(src, description || 'Photo ' + (index + 1));
+      const { width, height } = file.meta?.original || {};
+      if (Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) {
+        img.width = width;
+        img.height = height;
+      }
+      img.onerror = () => a.replaceWith(fallback);
+      a.append(img);
+      body.append(a);
+    } else {
+      const media = element(file.type === 'audio' ? 'audio' : 'video');
+      media.controls = true;
+      media.preload = 'none';
+      if (file.type !== 'audio') {
+        media.playsInline = true;
+        const poster = httpsURL(file.preview_url);
+        if (poster) media.poster = poster;
+        const { width, height } = file.meta?.original || {};
+        if (Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) {
+          media.width = width;
+          media.height = height;
+        }
+      }
+      if (description) media.setAttribute('aria-label', description);
+      media.onerror = () => media.replaceWith(fallback);
+      media.src = src;
+      body.append(media);
+    }
+  }
+}
+
+function appendPreview(body, preview) {
+  const href = httpsURL(preview?.url);
+  if (!href) return;
+  const a = link(href);
+  a.className = 'mastodon-link-preview';
+  const src = httpsURL(preview.image);
+  if (src) {
+    const img = image(src, '');
+    img.onerror = () => img.remove();
+    a.append(img);
+  }
+  a.append(element('strong', typeof preview.title === 'string' && preview.title ? preview.title : new URL(href).hostname));
+  if (typeof preview.description === 'string' && preview.description) a.append(element('span', preview.description));
+  a.append(element('small', new URL(href).hostname));
+  body.append(a);
+}
+
+function appendPoll(body, poll, postURL) {
+  if (!Array.isArray(poll.options)) throw new Error('Invalid poll');
+  const box = element('div');
+  box.className = 'mastodon-poll';
+  const options = element('ul');
+  for (const option of poll.options) {
+    if (typeof option.title !== 'string') throw new Error('Invalid poll option');
+    const item = element('li');
+    appendEmojiText(item, option.title, poll.emojis);
+    if (Number.isSafeInteger(option.votes_count) && option.votes_count >= 0) {
+      item.append(' · ' + option.votes_count.toLocaleString() + ' votes');
+    }
+    options.append(item);
+  }
+  box.append(options, link(postURL, poll.expired ? 'View poll results ↗' : 'Vote on Mastodon ↗'));
+  body.append(box);
+}
+
+function isPublic(status) {
+  return status?.visibility === 'public' && !status.local_only && status.sensitive === false &&
+    status.spoiler_text === '' && !status.reblog && !status.filtered?.length &&
+    typeof status.content === 'string' && Array.isArray(status.media_attachments) &&
+    typeof status.account?.username === 'string' && /^[a-z0-9_]+$/i.test(status.account.username) &&
+    !status.account.suspended && !status.account.limited &&
+    Number.isFinite(Date.parse(status.created_at));
+}
+
+function createRegularCard(post, status, depth = 0) {
+  if (!isPublic(status)) throw new Error('Use native presentation for this post');
+  const user = status.account;
+  const { article, body } = createMastodonCard(post, {
+    username: user.username, name: user.display_name, createdAt: status.created_at,
+    replies: status.replies_count, boosts: status.reblogs_count, favourites: status.favourites_count,
+  });
+  article.classList.add('mastodon-regular-card');
+  const author = article.querySelector('.mastodon-author');
+  const profile = httpsURL(user.url);
+  if (profile) author.href = profile;
+  const identity = author.querySelector('span');
+  const name = element('strong');
+  name.dir = 'auto';
+  appendEmojiText(name, typeof user.display_name === 'string' && user.display_name || user.username, user.emojis);
+  const handle = typeof user.acct === 'string' && user.acct.includes('@') ? user.acct : user.username + '@' + new URL(post.url).hostname;
+  identity.replaceChildren(name, '@' + handle);
+  const avatar = httpsURL(user.avatar_static || user.avatar);
+  if (avatar) {
+    const img = image(avatar, '');
+    img.onerror = () => img.remove();
+    author.prepend(img);
+  }
+
+  if (status.language) body.lang = status.language;
+  const template = document.createElement('template');
+  template.innerHTML = status.content;
+  appendContent(body, template.content, status.emojis);
+  appendMedia(body, status.media_attachments, post.url);
+  if (status.poll) appendPoll(body, status.poll, post.url);
+  if (status.card) appendPreview(body, status.card);
+
+  if (status.quote) {
+    const quote = status.quote;
+    const quoted = quote.quoted_status;
+    const quotedURL = httpsURL(quoted?.url);
+    const box = element('section');
+    box.className = 'mastodon-quote';
+    box.append(element('small', 'Quoted post'));
+    // Only an accepted, public, non-sensitive quote is eligible. Never expose
+    // content from pending, revoked, muted or unauthorized quote states.
+    if (depth === 0 && quote.state === 'accepted' && quotedURL && isPublic(quoted)) {
+      box.append(createRegularCard({ url: quotedURL, id: quoted.id }, quoted, depth + 1));
+    } else {
+      box.append(link(post.url, 'View quoted post on Mastodon ↗'));
+    }
+    body.append(box);
+  }
+  if (!body.textContent.trim() && !body.querySelector('img, video, audio')) throw new Error('Empty post');
+
+  const counts = article.querySelector('.mastodon-counts');
+  if (counts && Number.isSafeInteger(status.quotes_count) && status.quotes_count >= 0) {
+    counts.append(element('span', status.quotes_count.toLocaleString() + (status.quotes_count === 1 ? ' quote' : ' quotes')));
+  }
+  return article;
+}
+
+export async function loadRegularMastodonCard(post, signal) {
+  signal.throwIfAborted();
+  const origin = new URL(post.url).origin;
+  const response = await fetch(origin + '/api/v1/statuses/' + encodeURIComponent(post.id), {
+    credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', signal,
+  });
+  if (!response.ok) throw new Error('Mastodon post unavailable');
+  const status = await response.json();
+  signal.throwIfAborted();
+  // IDs are scoped to their server. Verify both the returned ID and the
+  // canonical author path before displaying a public post.
+  const original = new URL(post.url);
+  const source = httpsURL(status?.url);
+  const expected = original.pathname.match(/^\/(?:@|users\/)([^/]+)\/(?:statuses\/)?(\d+)$/);
+  const actual = source && new URL(source);
+  const actualPath = actual?.pathname?.match(/^\/(?:@|users\/)([^/]+)\/(?:statuses\/)?(\d+)$/);
+  if (!expected || !actualPath || actual.origin !== origin || status.id !== post.id ||
+      actualPath[2] !== post.id || expected[2] !== post.id ||
+      expected[1].toLowerCase() !== actualPath[1].toLowerCase() ||
+      status.account?.username?.toLowerCase() !== expected[1].toLowerCase()) return null;
+  return createRegularCard(post, status);
+}
