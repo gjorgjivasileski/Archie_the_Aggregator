@@ -2,6 +2,7 @@
 // Only build DOM from known fields: remote HTML is parsed in an inert template
 // and never inserted in the live document.
 import { createMastodonCard } from './mastodon-card.js?v=mastodon-cards-20261220';
+import { setPhotos } from './x-photos.js?v=bluesky-gallery-20261222';
 
 function httpsURL(value) {
   if (typeof value !== 'string') return null;
@@ -79,9 +80,67 @@ function appendContent(target, source, emojis) {
   }
 }
 
+// Use the same natural-aspect horizontal strip as X and Bluesky. Dimensions
+// from Mastodon reserve space immediately; decoded sizes refine missing metadata.
+function appendPhotoGallery(body, files, startIndex, postURL) {
+  const gallery = element('div');
+  gallery.className = 'x-photos mastodon-photo-gallery';
+  const photos = [];
+  function updateWidest() {
+    gallery.style.setProperty('--widest-photo', Math.max(...photos.map(photo => photo.ratio)));
+  }
+
+  for (const [offset, file] of files.entries()) {
+    const number = startIndex + offset + 1;
+    const src = httpsURL(file.url);
+    const a = link(src || postURL);
+    const { width, height } = file.meta?.original || {};
+    const hasSize = Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0;
+    const photo = { link: a, ratio: hasSize ? width / height : 1 };
+    photos.push(photo);
+    const fallback = () => {
+      a.href = postURL;
+      a.classList.add('x-photo-fallback');
+      a.style.aspectRatio = String(photo.ratio);
+      a.textContent = 'View photo ' + number + ' on Mastodon ↗';
+    };
+    if (!src) {
+      fallback();
+      continue;
+    }
+    const description = typeof file.description === 'string' ? file.description : '';
+    const img = image(src, description || 'Photo ' + number);
+    if (hasSize) {
+      img.width = width;
+      img.height = height;
+    }
+    img.onload = () => {
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        photo.ratio = img.naturalWidth / img.naturalHeight;
+        updateWidest();
+      }
+    };
+    img.onerror = fallback;
+    a.append(img);
+  }
+  setPhotos(gallery, photos);
+  body.append(gallery);
+}
+
 function appendMedia(body, files, postURL) {
   if (!Array.isArray(files)) throw new Error('Invalid media list');
-  for (const [index, file] of files.entries()) {
+  for (let index = 0; index < files.length; index++) {
+    const file = files[index];
+    // Consecutive photos share one strip; keep the order of mixed attachments.
+    if (file?.type === 'image') {
+      let end = index + 1;
+      while (files[end]?.type === 'image') end++;
+      if (end - index > 1) {
+        appendPhotoGallery(body, files.slice(index, end), index, postURL);
+        index = end - 1;
+        continue;
+      }
+    }
     const src = httpsURL(file?.url);
     const fallback = link(postURL, 'View attachment ' + (index + 1) + ' on Mastodon ↗');
     fallback.className = 'mastodon-media-fallback';
