@@ -1,6 +1,60 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/emollick.bsky.social/post/3n5aer3vwvc2t",
+      "category": "Satire",
+      "Date": "2026-12-22T05:59:40.840Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@surrealfantasyx/post/DhPLnlqJWIM",
+      "category": "Art",
+      "Date": "2026-12-22T04:20:50.477Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.sdf.org/@Aphelion/117827953331610573",
+      "category": "Satire",
+      "Date": "2026-12-22T03:58:05.553Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@SteveThompson/117827307507660204",
+      "category": "Art",
+      "Date": "2026-12-22T01:13:51.061Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/willdepue/status/2135169282778493281",
+      "category": "Satire",
+      "Date": "2026-12-22T00:23:21.198Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/poppy_northcutt/status/2135167854563504630",
+      "category": "Satire",
+      "Date": "2026-12-22T00:17:40.685Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/unclebobmartin/status/2135128975970312494",
       "category": "Satire",
@@ -108,6 +162,24 @@
       "Date": "2026-12-21T18:16:36.460Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@webdesignmuseum/post/DhN_do_peKm",
+      "category": "Art",
+      "Date": "2026-12-21T17:15:23.096Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/gnarlyghost.bsky.social/post/3n56yct3nyc2t",
+      "category": "Art",
+      "Date": "2026-12-21T16:44:26.452Z",
+      "Content": [
+        "Image"
       ]
     },
     {
