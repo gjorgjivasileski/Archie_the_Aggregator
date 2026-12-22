@@ -2,6 +2,24 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/neet_sol/status/2135478054625411332",
+      "category": "Satire",
+      "Date": "2026-12-22T20:50:18.143Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@tomic.writes/post/DhQ04sLDZ06",
+      "category": "Satire",
+      "Date": "2026-12-22T19:40:40.815Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/kwilczynski/status/2135447076091940931",
       "category": "IT",
       "Date": "2026-12-22T18:47:12.285Z",
@@ -41,6 +59,15 @@
       "postURL": "https://mas.to/@zzt/117831147473777102",
       "category": "Satire",
       "Date": "2026-12-22T17:30:24.294Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/karpathy/status/2135423469009678683",
+      "category": "Satire",
+      "Date": "2026-12-22T17:13:23.918Z",
       "Content": [
         "Text"
       ]
@@ -368,6 +395,15 @@
       "Content": [
         "Video",
         "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@fp394y738ygdf56/post/DhPQ6RfEWpj",
+      "category": "Satire",
+      "Date": "2026-12-22T05:07:04.983Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -7326,6 +7362,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@surrealfantasyx/post/DgZBwpzJca1",
+      "category": "Art",
+      "Date": "2026-12-01T03:35:42.527Z",
+      "Content": [
+        "Image"
       ]
     },
     {
