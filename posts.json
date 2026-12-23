@@ -2,6 +2,36 @@
   "posts": [
     {
       "SN": "Mastodon",
+      "postURL": "https://circumstances.run/@davidgerard/117835261227976437",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-23T10:56:35.202Z",
+      "Content": [
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@csilverman/117834820284711487",
+      "category": "Art",
+      "Date": "2026-12-23T09:04:26.942Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://ec.social-network.europa.eu/@EUCommission/117834626108051750",
+      "category": "Politics",
+      "Date": "2026-12-23T08:15:04.041Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mstdn.social/@kibcol1049/117834449006204568",
       "category": "Satire",
       "Date": "2026-12-23T07:30:01.681Z",
@@ -43,6 +73,15 @@
       "Date": "2026-12-23T04:53:57.771Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/bchesky/status/2135577259306340597",
+      "category": "Satire",
+      "Date": "2026-12-23T03:24:30.382Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -226,6 +265,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mm-jj-nn.bsky.social/post/3n5bpuu2vjs2b",
+      "category": "Satire",
+      "Date": "2026-12-22T18:51:16.362Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/kwilczynski/status/2135447076091940931",
       "category": "IT",
@@ -355,6 +403,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@eicher.david/post/DhQY31vm6TS",
+      "category": "Space",
+      "Date": "2026-12-22T15:35:53.784Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://toot.cafe/@baldur/117830696908948031",
       "category": "Satire",
@@ -386,6 +443,28 @@
       "postURL": "https://bsky.app/profile/ash243x.net/post/3n5be5g4kdc22",
       "category": "Satire",
       "Date": "2026-12-22T15:21:20.455Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/seven27306169/status/2135386486925398422",
+      "category": "Art",
+      "Date": "2026-12-22T14:46:26.702Z",
+      "Content": [
+        "Image"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "The End Of The World\nI like the rough sketch too."
+      }
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@stillegit/post/DhQS36vEXrT",
+      "category": "Satire",
+      "Date": "2026-12-22T14:43:28.695Z",
       "Content": [
         "Text"
       ]
