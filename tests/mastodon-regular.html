@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Archie regular Mastodon regression fixture</title>
-<link rel="stylesheet" href="../styles.css?v=mastodon-tooltip-20261224">
+<link rel="stylesheet" href="../styles.css?v=mastodon-alt-size-20261224">
 <style>
   #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 380px)); gap: 1rem; align-items: start; }
   #mounted { display: grid; gap: 1rem; max-width: 380px; }
@@ -34,7 +34,8 @@
   const postStyle = getComputedStyle(galleryCard.querySelector('.mastodon-content'));
   const tooltipRect = tooltip.getBoundingClientRect();
   if (tooltip.matches(':modal') || tooltipStyle.backgroundColor !== 'rgba(0, 0, 0, 0.6)' ||
-      parseFloat(tooltipStyle.fontSize) > parseFloat(postStyle.fontSize) * .65 ||
+      getComputedStyle(button).backgroundColor !== 'rgba(25, 25, 35, 0.5)' ||
+      Math.abs(parseFloat(tooltipStyle.fontSize) - Math.max(13, parseFloat(postStyle.fontSize) * .715)) > .05 ||
       tooltipRect.left < 0 || tooltipRect.right > document.documentElement.clientWidth + 1 ||
       tooltipRect.top < 0 || tooltipRect.bottom > document.documentElement.clientHeight + 1) {
     throw new Error('ALT tooltip appearance or placement is incorrect');

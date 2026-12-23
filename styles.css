@@ -429,7 +429,7 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   padding: .25rem .45rem;
   border: 1px solid #fff;
   border-radius: .35rem;
-  background: #191923;
+  background: rgba(25, 25, 35, .5);
   color: #fff;
   font: 700 .8rem/1.2 system-ui, sans-serif;
   cursor: pointer;
@@ -452,7 +452,7 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   background: rgba(0, 0, 0, .6);
   color: #fff;
   box-shadow: 0 3px 12px #0005;
-  font: max(10px, .55em)/1.5 system-ui, sans-serif;
+  font: max(13px, .715em)/1.5 system-ui, sans-serif;
   overflow: auto;
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
