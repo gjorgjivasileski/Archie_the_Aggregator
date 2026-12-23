@@ -1,14 +1,5 @@
 {
-  "posts": [
-    {
-      "SN": "X",
-      "postURL": "https://x.com/neet_sol/status/2135542310071078953",
-      "category": "Satire",
-      "Date": "2026-12-23T01:05:37.835Z",
-      "Content": [
-        "Text"
-      ]
-    },
+  "posts": 
     {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/spahn711.bsky.social/post/3n5cdomzlok2w",
