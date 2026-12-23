@@ -14,6 +14,24 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@csilverman/117834820284711487",
+      "category": "Art",
+      "Date": "2026-12-23T09:04:26.942Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://ec.social-network.europa.eu/@EUCommission/117834626108051750",
+      "category": "Politics",
+      "Date": "2026-12-23T08:15:04.041Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mstdn.social/@kibcol1049/117834449006204568",
       "category": "Satire",
       "Date": "2026-12-23T07:30:01.681Z",
@@ -242,6 +260,15 @@
       "postURL": "https://x.com/basedsaraconnor/status/2135457777141346725",
       "category": "Satire",
       "Date": "2026-12-22T19:29:43.614Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mm-jj-nn.bsky.social/post/3n5bpuu2vjs2b",
+      "category": "Satire",
+      "Date": "2026-12-22T18:51:16.362Z",
       "Content": [
         "Text"
       ]
