@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Archie regular Mastodon regression fixture</title>
-<link rel="stylesheet" href="../styles.css?v=mastodon-alt-20261223">
+<link rel="stylesheet" href="../styles.css?v=mastodon-tooltip-20261224">
 <style>
   #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 380px)); gap: 1rem; align-items: start; }
   #mounted { display: grid; gap: 1rem; max-width: 380px; }
@@ -11,8 +11,8 @@
 <div id="cards"></div>
 <div id="mounted"></div>
 <script type="module">
-  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-alt-20261223';
-  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-alt-20261223';
+  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-tooltip-20261224';
+  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-tooltip-20261224';
   const { short, long, mixed, galleryCard } = await testRegularCards();
   document.querySelector('#cards').append(short, long, mixed, galleryCard);
   if (long.getBoundingClientRect().height <= short.getBoundingClientRect().height) {
@@ -23,13 +23,24 @@
     throw new Error('Multi-photo strip does not scroll horizontally');
   }
   const button = gallery.children[0].querySelector('.mastodon-alt-button');
-  const dialog = gallery.children[0].querySelector('.mastodon-alt-dialog');
+  const tooltip = gallery.children[0].querySelector('.mastodon-alt-tooltip');
+  button.scrollIntoView({ block: 'center', inline: 'nearest' });
   button.click();
-  if (!dialog.open || dialog.querySelector('p').textContent !== 'Photo 1') {
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  if (!tooltip.matches(':popover-open') || tooltip.querySelector('p').textContent !== 'Photo 1') {
     throw new Error('ALT did not open the correct photo description');
   }
-  dialog.querySelector('button').click();
-  if (dialog.open) throw new Error('ALT dialog did not close');
+  const tooltipStyle = getComputedStyle(tooltip);
+  const postStyle = getComputedStyle(galleryCard.querySelector('.mastodon-content'));
+  const tooltipRect = tooltip.getBoundingClientRect();
+  if (tooltip.matches(':modal') || tooltipStyle.backgroundColor !== 'rgba(0, 0, 0, 0.6)' ||
+      parseFloat(tooltipStyle.fontSize) > parseFloat(postStyle.fontSize) * .65 ||
+      tooltipRect.left < 0 || tooltipRect.right > document.documentElement.clientWidth + 1 ||
+      tooltipRect.top < 0 || tooltipRect.bottom > document.documentElement.clientHeight + 1) {
+    throw new Error('ALT tooltip appearance or placement is incorrect');
+  }
+  tooltip.querySelector('button').click();
+  if (tooltip.matches(':popover-open')) throw new Error('ALT tooltip did not close');
   const savedFetch = globalThis.fetch;
   const url = 'https://example.invalid/@tester/123456';
   globalThis.fetch = async () => ({ ok: true, json: async () => ({
