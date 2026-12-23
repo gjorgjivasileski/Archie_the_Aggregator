@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Archie regular Mastodon regression fixture</title>
-<link rel="stylesheet" href="../styles.css?v=mastodon-gallery-20261222">
+<link rel="stylesheet" href="../styles.css?v=mastodon-alt-20261223">
 <style>
   #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 380px)); gap: 1rem; align-items: start; }
   #mounted { display: grid; gap: 1rem; max-width: 380px; }
@@ -11,8 +11,8 @@
 <div id="cards"></div>
 <div id="mounted"></div>
 <script type="module">
-  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-gallery-20261222';
-  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-gallery-20261222';
+  import { testRegularCards } from './mastodon-regular.fixture.js?v=mastodon-alt-20261223';
+  import { parsePosts, createCard, loadEmbed, disposeCard } from '../CoreJS/embeds.js?v=mastodon-alt-20261223';
   const { short, long, mixed, galleryCard } = await testRegularCards();
   document.querySelector('#cards').append(short, long, mixed, galleryCard);
   if (long.getBoundingClientRect().height <= short.getBoundingClientRect().height) {
@@ -22,6 +22,14 @@
   if (gallery.scrollWidth <= gallery.clientWidth || getComputedStyle(gallery).flexDirection !== 'row') {
     throw new Error('Multi-photo strip does not scroll horizontally');
   }
+  const button = gallery.children[0].querySelector('.mastodon-alt-button');
+  const dialog = gallery.children[0].querySelector('.mastodon-alt-dialog');
+  button.click();
+  if (!dialog.open || dialog.querySelector('p').textContent !== 'Photo 1') {
+    throw new Error('ALT did not open the correct photo description');
+  }
+  dialog.querySelector('button').click();
+  if (dialog.open) throw new Error('ALT dialog did not close');
   const savedFetch = globalThis.fetch;
   const url = 'https://example.invalid/@tester/123456';
   globalThis.fetch = async () => ({ ok: true, json: async () => ({
@@ -59,6 +67,6 @@
     if (custom.map(p => p.embedType).join() !== 'friendCamp,iceshrimp,reentry,misskey') {
       throw new Error('Custom server dispatch changed');
     }
-    document.querySelector('#result').textContent = 'PASS: content, safe markup, media, natural sizing, custom routing';
+    document.querySelector('#result').textContent = 'PASS: content, safe markup, media, image ALT, natural sizing, custom routing';
   } finally { globalThis.fetch = savedFetch; }
 </script>
