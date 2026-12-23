@@ -64,6 +64,24 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/metr.org/post/3n5cdlpt57d27",
+      "category": "IT",
+      "Date": "2026-12-23T00:44:06.264Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/larue45.bsky.social/post/3n5ccdp54fk2u",
+      "category": "IT",
+      "Date": "2026-12-23T00:21:44.249Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/gitghxst/status/2135525967758041393",
       "category": "Satire",
@@ -158,6 +176,15 @@
       "postURL": "https://bsky.app/profile/brokentoys.social/post/3n5bw35gmsk22",
       "category": "Satire",
       "Date": "2026-12-22T20:42:12.642Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@eicher.david/post/DhQ7vEImMLz",
+      "category": "Space",
+      "Date": "2026-12-22T20:40:31.978Z",
       "Content": [
         "Image"
       ]
@@ -546,6 +573,15 @@
       "Date": "2026-12-22T10:00:21.723Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/BillyM2k/status/2135309525171548649",
+      "category": "Satire",
+      "Date": "2026-12-22T09:40:37.590Z",
+      "Content": [
+        "Text"
       ]
     },
     {
