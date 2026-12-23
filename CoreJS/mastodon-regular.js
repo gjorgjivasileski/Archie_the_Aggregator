@@ -80,11 +80,43 @@ function appendContent(target, source, emojis) {
   }
 }
 
-// ALT is a separate button, not part of the image link. A native dialog
-// stays above the scaled/clipped embed and horizontal gallery, including on
-// narrow screens. The remote description is always inserted as plain text.
+// A non-modal top-layer popover avoids clipping inside the scaled embed and
+// horizontal gallery. Keep it next to the triggering image, including on mobile.
+function positionAltTooltip(button, tooltip) {
+  const rect = button.getBoundingClientRect();
+  const gallery = button.closest('.mastodon-photo-gallery');
+  const bounds = gallery?.getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const height = document.documentElement.clientHeight;
+  const centerX = (rect.left + rect.right) / 2;
+  const centerY = (rect.top + rect.bottom) / 2;
+  if (!rect.width || !rect.height || centerX < 0 || centerX > width ||
+      centerY < 0 || centerY > height || button.closest('.card-surface')?.inert ||
+      (bounds && (centerX < bounds.left || centerX > bounds.right))) {
+    tooltip.hidePopover();
+    return;
+  }
+
+  const margin = 8, gap = 6;
+  const above = rect.top - gap - margin;
+  const below = height - rect.bottom - gap - margin;
+  const maxHeight = Math.min(height * .55, Math.max(above, below));
+  tooltip.style.maxHeight = Math.max(32, maxHeight) + 'px';
+  const { width: panelWidth, height: panelHeight } = tooltip.getBoundingClientRect();
+  const useAbove = panelHeight <= above || above >= below;
+  const top = useAbove ? rect.top - gap - panelHeight : rect.bottom + gap;
+  tooltip.style.left = Math.max(margin, Math.min(rect.right - panelWidth, width - margin - panelWidth)) + 'px';
+  tooltip.style.top = Math.max(margin, Math.min(top, height - margin - panelHeight)) + 'px';
+  tooltip.style.visibility = 'visible';
+}
+
 function withImageDescription(imageLink, description, number) {
   if (!description.trim()) return imageLink;
+  // Older browsers still have the original image alternative and a hover title.
+  if (!('showPopover' in HTMLElement.prototype)) {
+    imageLink.title = description;
+    return imageLink;
+  }
   const frame = element('div');
   frame.className = 'mastodon-image-description';
   const button = element('button', 'ALT');
@@ -92,24 +124,57 @@ function withImageDescription(imageLink, description, number) {
   button.className = 'mastodon-alt-button';
   button.setAttribute('aria-label', 'Read image ' + number + ' description');
   button.setAttribute('aria-haspopup', 'dialog');
-  const dialog = element('dialog');
-  dialog.className = 'mastodon-alt-dialog';
-  dialog.setAttribute('aria-label', 'Image description');
-  const heading = element('h2', 'Image description');
+  button.setAttribute('aria-expanded', 'false');
+  const tooltip = element('div');
+  tooltip.className = 'mastodon-alt-tooltip';
+  tooltip.setAttribute('popover', 'auto');
+  tooltip.setAttribute('role', 'dialog');
+  tooltip.setAttribute('aria-label', 'Alt text');
+  const heading = element('header');
+  const label = element('strong', 'Alt text');
   const text = element('p', description);
   text.dir = 'auto';
-  const close = element('button', 'Close');
+  const close = element('button', '×');
   close.type = 'button';
-  close.autofocus = true;
-  dialog.append(heading, text, close);
-  // Do not start a carousel drag or activate a photo when opening/closing ALT.
-  for (const control of [button, dialog]) {
+  close.setAttribute('aria-label', 'Close alt text');
+  heading.append(label, close);
+  tooltip.append(heading, text);
+  button.popoverTargetElement = tooltip;
+  // Keep the controls independent of carousel dragging and the image link.
+  for (const control of [button, tooltip]) {
     control.addEventListener('pointerdown', event => event.stopPropagation());
     control.addEventListener('click', event => event.stopPropagation());
   }
-  button.addEventListener('click', () => dialog.showModal());
-  close.addEventListener('click', () => dialog.close());
-  frame.append(imageLink, button, dialog);
+  let followFrame = 0;
+  tooltip.addEventListener('beforetoggle', event => {
+    button.setAttribute('aria-expanded', String(event.newState === 'open'));
+    if (event.newState === 'open') tooltip.style.visibility = 'hidden';
+    else cancelAnimationFrame(followFrame);
+  });
+  tooltip.addEventListener('toggle', () => {
+    cancelAnimationFrame(followFrame);
+    if (!tooltip.matches(':popover-open')) return;
+    // Only while one tooltip is open, reposition when the card or viewport
+    // moves. Stop as soon as it closes or the card is removed.
+    let previous = '';
+    function follow() {
+      if (!tooltip.isConnected || !tooltip.matches(':popover-open')) return;
+      const r = button.getBoundingClientRect();
+      const key = [r.left, r.top, r.width, r.height, document.documentElement.clientWidth,
+        document.documentElement.clientHeight, button.closest('.card-surface')?.inert].join();
+      if (key !== previous) {
+        previous = key;
+        positionAltTooltip(button, tooltip);
+      }
+      if (tooltip.matches(':popover-open')) followFrame = requestAnimationFrame(follow);
+    }
+    follow();
+  });
+  close.addEventListener('click', () => {
+    tooltip.hidePopover();
+    button.focus({ preventScroll: true });
+  });
+  frame.append(imageLink, button, tooltip);
   return frame;
 }
 

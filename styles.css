@@ -435,35 +435,46 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
   cursor: pointer;
 }
 .mastodon-regular-card .mastodon-alt-button:focus-visible,
-.mastodon-regular-card .mastodon-alt-dialog button:focus-visible {
+.mastodon-regular-card .mastodon-alt-tooltip button:focus-visible {
   outline: 3px solid #8675ef;
   outline-offset: 2px;
 }
-.mastodon-regular-card .mastodon-alt-dialog {
+.mastodon-regular-card .mastodon-alt-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
   box-sizing: border-box;
-  width: min(32rem, calc(100vw - 2rem));
-  max-height: 85dvh;
-  padding: 1.25rem;
-  border: 1px solid #ddd8f4;
-  border-radius: .75rem;
-  background: #f9f7fc;
-  color: #21212c;
-  font: 1rem/1.5 system-ui, sans-serif;
+  width: min(20rem, calc(100vw - 16px));
+  max-height: 55vh;
+  padding: .5rem .65rem;
+  border: 0;
+  border-radius: .35rem;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  box-shadow: 0 3px 12px #0005;
+  font: max(10px, .55em)/1.5 system-ui, sans-serif;
   overflow: auto;
   overflow-wrap: anywhere;
+  overscroll-behavior: contain;
   user-select: text;
+  text-align: start;
 }
-.mastodon-regular-card .mastodon-alt-dialog::backdrop { background: #0009; }
-.mastodon-regular-card .mastodon-alt-dialog h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
-.mastodon-regular-card .mastodon-alt-dialog p { white-space: pre-wrap; }
-.mastodon-regular-card .mastodon-alt-dialog button {
-  margin-top: 1rem;
-  padding: .5rem .9rem;
-  background: #5145b8;
-  color: #fff;
+.mastodon-regular-card .mastodon-alt-tooltip header {
+  gap: .5rem;
+  margin-bottom: .2rem;
+}
+.mastodon-regular-card .mastodon-alt-tooltip p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.mastodon-regular-card .mastodon-alt-tooltip button {
   border: 0;
-  border-radius: .4rem;
-  font: inherit;
+  background: transparent;
+  color: #fff;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  font: 1.6em/1 system-ui, sans-serif;
   cursor: pointer;
 }
 

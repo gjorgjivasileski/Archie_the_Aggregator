@@ -1,5 +1,5 @@
 // Browser regression fixture. Open mastodon-regular.html from a local static server.
-import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-alt-20261223';
+import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-tooltip-20261224';
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -65,7 +65,7 @@ export async function testRegularCards() {
     assert(!body.querySelector('[src*="tracker"]'), 'Untrusted HTML image loaded');
     assert(body.querySelector('img[alt="Photo"]'), 'Photo missing');
     assert(body.querySelectorAll('.mastodon-alt-button').length === 1, 'Only the image should get ALT');
-    assert(body.querySelector('.mastodon-alt-dialog p').textContent === 'Photo', 'Incorrect single-image ALT');
+    assert(body.querySelector('.mastodon-alt-tooltip p').textContent === 'Photo', 'Incorrect single-image ALT');
     assert(body.querySelector('video')?.controls && body.querySelector('audio')?.controls, 'Media controls missing');
     assert(body.querySelector('.mastodon-link-preview')?.textContent.includes('Preview'), 'Link preview missing');
     assert(body.querySelector('.mastodon-poll')?.textContent.includes('Second'), 'Poll missing');
@@ -95,7 +95,7 @@ export async function testRegularCards() {
     assert(strip.children[3].querySelector('a').href === post.url && !strip.children[3].querySelector('img'), 'Unsafe source did not fall back');
     assert(!strip.children[1].querySelector('.mastodon-alt-button'), 'Whitespace description has ALT');
     assert(strip.querySelectorAll('.mastodon-alt-button').length === 3, 'Per-image ALT count incorrect');
-    const description = strip.children[2].querySelector('.mastodon-alt-dialog p');
+    const description = strip.children[2].querySelector('.mastodon-alt-tooltip p');
     assert(description.textContent === files[2].description && !description.children.length, 'ALT not preserved as plain text');
     assert(!galleryCard.querySelector('[src^="javascript:"]'), 'Unsafe image URL exposed');
 
