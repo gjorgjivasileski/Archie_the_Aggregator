@@ -18,38 +18,62 @@ if (author && typeof HTMLDialogElement !== 'undefined') {
     </header>
     <form method="dialog">
       <label for="feedback-message">What could we improve in Archie?</label>
-      <textarea id="feedback-message" rows="5" required autofocus aria-describedby="feedback-help"></textarea>
-      <p id="feedback-help">Copy your message, then open the author’s Mastodon profile to paste and send it. Check who can see your post before sending.</p>
-      <div class="feedback-actions">
-        <button type="submit" class="control-button">Copy message</button>
-        <a target="_blank" rel="noopener noreferrer">Open Mastodon ↗</a>
-      </div>
+      <textarea id="feedback-message" rows="5" maxlength="3000" required autofocus aria-describedby="feedback-help"></textarea>
+      <input type="text" name="website" autocomplete="off" tabindex="-1" hidden>
+      <p id="feedback-help">Your message goes to Archie’s author by email via Resend. Please leave out sensitive details.</p>
+      <button type="submit" class="control-button">Send feedback</button>
       <p role="status"></p>
     </form>`;
-  dialog.querySelector('a').href = author.href;
+  const send = dialog.querySelector('[type="submit"]');
+  let requestId;
   const message = dialog.querySelector('textarea');
   const status = dialog.querySelector('[role="status"]');
 
   open.addEventListener('click', () => dialog.showModal());
   dialog.querySelector('.feedback-close').addEventListener('click', () => dialog.close());
   message.addEventListener('input', () => {
+    requestId = undefined;
     message.setCustomValidity('');
     status.textContent = '';
   });
   dialog.querySelector('form').addEventListener('submit', async event => {
     event.preventDefault();
+    if (send.disabled) return;
     const text = message.value.trim();
     if (!text) {
       message.setCustomValidity('Write a message first.');
       message.reportValidity();
       return;
     }
+    send.disabled = true;
+    message.readOnly = true;
+    status.textContent = 'Sending…';
     try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = 'Copied. Send your message on Mastodon.';
+      requestId ??= crypto.randomUUID();
+      const response = await fetch('/api/archie/feedback', {
+        method: 'POST',
+        mode: 'same-origin',
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, requestId, website: dialog.querySelector('[name="website"]').value }),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (response.status === 429) {
+        status.textContent = 'Too many attempts. Please wait a few minutes and try again.';
+      } else if (response.status === 202 && (await response.json()).accepted === true) {
+        status.textContent = 'Thanks! Your feedback was accepted for email delivery.';
+        message.value = '';
+        requestId = undefined;
+      } else {
+        status.textContent = 'We couldn’t confirm delivery. Please try again later.';
+      }
     } catch {
-      message.select();
-      status.textContent = 'Use your device’s Copy command, then paste the message on Mastodon.';
+      status.textContent = 'We couldn’t confirm delivery. Check your connection and try again.';
+    } finally {
+      message.readOnly = false;
+      send.disabled = false;
     }
   });
 

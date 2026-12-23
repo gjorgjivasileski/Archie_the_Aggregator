@@ -1,0 +1,12 @@
+packages:
+  - name: archie
+    functions:
+      - name: feedback
+        runtime: nodejs:22
+        web: raw
+        limits:
+          timeout: 10000
+        environment:
+          FEEDBACK_TO: "${FEEDBACK_TO}"
+          FEEDBACK_FROM: "${FEEDBACK_FROM}"
+          RESEND_API_KEY: "${RESEND_API_KEY}"

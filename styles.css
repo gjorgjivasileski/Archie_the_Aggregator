@@ -334,7 +334,7 @@ body:has(.feedback-dialog[open]) { overflow: hidden; }
   color: inherit;
 }
 .feedback-dialog::backdrop { background: #060d14cc; }
-.feedback-dialog header, .feedback-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.feedback-dialog header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
 .feedback-dialog h2 { margin: 0; font-size: 1.25rem; }
 .feedback-dialog .feedback-close { background: transparent; color: #a6d9ff; border: 0; font-size: 1.5rem; padding: 0; width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
 .feedback-dialog :is(textarea, .feedback-close):focus-visible { outline: 2px solid #91d4ff; outline-offset: 3px; }
@@ -351,9 +351,9 @@ body:has(.feedback-dialog[open]) { overflow: hidden; }
   font: inherit;
   font-size: 1rem;
 }
-.feedback-dialog p, .feedback-actions a { font-size: .875rem; line-height: 1.5; }
+.feedback-dialog p { font-size: .875rem; line-height: 1.5; }
 .feedback-dialog p { color: #bbd8ed; }
-.feedback-actions a { padding-block: .75rem; }
+
 .feedback-dialog [role="status"]:empty { margin: 0; }
 
 .footer-spark { color: #8fbbdb; font-size: 1.2rem; }
