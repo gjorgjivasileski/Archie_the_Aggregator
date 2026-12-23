@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/thekitze/status/2135722219397362155",
+      "category": "Satire",
+      "Date": "2026-12-23T13:00:31.561Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/OmegaNekoSimp/status/2135716033860444540",
+      "category": "Satire",
+      "Date": "2026-12-23T12:35:56.814Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@gritcultgram/post/DhSknn-G-d0",
+      "category": "Satire",
+      "Date": "2026-12-23T11:57:01.269Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@northlandscapes/post/DhSfLX1Are9",
       "category": "Art",
@@ -31,6 +58,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://lgbtqia.space/@thepurpleoctopus/117835163266595863",
+      "category": "Satire",
+      "Date": "2026-12-23T10:31:40.430Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@imari33_photo/post/DhSausSkxyX",
       "category": "Art",
@@ -57,6 +93,15 @@
       "postURL": "https://www.threads.com/@civort.art/post/DhSXzVlE5mK",
       "category": "Art",
       "Date": "2026-12-23T10:05:01.475Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/dystopiabreaker.xyz/post/3n5dbhcleo22d",
+      "category": "Art",
+      "Date": "2026-12-23T09:38:32.043Z",
       "Content": [
         "Image"
       ]
@@ -107,6 +152,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/_yuhanluo/status/2135624624692236642",
+      "category": "Satire",
+      "Date": "2026-12-23T06:32:43.170Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@shazcode/post/DhR-3dRlpQT",
       "category": "Satire",
@@ -143,6 +197,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mariewalsh18.bsky.social/post/3n5cpgh2src26",
+      "category": "Satire",
+      "Date": "2026-12-23T04:16:00.847Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/bchesky/status/2135577259306340597",
       "category": "Satire",
@@ -158,6 +221,15 @@
       "Date": "2026-12-23T02:59:34.412Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/hibakod/status/2135541875184746584",
+      "category": "Satire",
+      "Date": "2026-12-23T01:03:54.150Z",
+      "Content": [
+        "Text"
       ]
     },
     {
