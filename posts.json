@@ -2,6 +2,16 @@
   "posts": [
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@404mediaco/117836824497739108",
+      "category": "Satire",
+      "Date": "2026-12-23T17:34:08.805Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://framapiaf.org/@davidrevoy/117836688264390086",
       "category": "Art",
       "Date": "2026-12-23T16:59:30.049Z",
