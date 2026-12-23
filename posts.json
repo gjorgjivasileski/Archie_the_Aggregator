@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/gitghxst/status/2135525967758041393",
+      "category": "Satire",
+      "Date": "2026-12-23T00:00:41.524Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://types.pl/@edwinb/117832431849772037",
+      "category": "Satire",
+      "Date": "2026-12-22T22:57:02.317Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5c4whckks2h",
+      "category": "Art",
+      "Date": "2026-12-22T22:44:54.641Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@bagder/117832120807820975",
       "category": "IT",
@@ -37,10 +64,46 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/brokentoys.social/post/3n5bw35gmsk22",
+      "category": "Satire",
+      "Date": "2026-12-22T20:42:12.642Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/dhh/status/2135475486537261176",
+      "category": "IT",
+      "Date": "2026-12-22T20:40:05.863Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@tomic.writes/post/DhQ04sLDZ06",
       "category": "Satire",
       "Date": "2026-12-22T19:40:40.815Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://wandering.shop/@aesthr/117831626486041862",
+      "category": "Satire",
+      "Date": "2026-12-22T19:32:13.441Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/basedsaraconnor/status/2135457777141346725",
+      "category": "Satire",
+      "Date": "2026-12-22T19:29:43.614Z",
       "Content": [
         "Text"
       ]
@@ -68,6 +131,18 @@
       "postURL": "https://x.com/mikemaihack/status/2135434758754836700",
       "category": "Art",
       "Date": "2026-12-22T17:58:15.603Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/geckowo.bsky.social/post/3n5blojyh2s2t",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-22T17:36:13.146Z",
       "Content": [
         "Image"
       ]
@@ -154,6 +229,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/alexmichael/status/2135403125297054203",
+      "category": "Satire",
+      "Date": "2026-12-22T15:52:33.599Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://toot.cafe/@baldur/117830696908948031",
       "category": "Satire",
@@ -181,6 +265,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/ash243x.net/post/3n5be5g4kdc22",
+      "category": "Satire",
+      "Date": "2026-12-22T15:21:20.455Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/VitalikButerin/status/2135383223748407527",
       "category": "IT",
@@ -188,6 +281,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@superfly29tnt/post/DhQQ3DtpS7O",
+      "category": "Satire",
+      "Date": "2026-12-22T14:25:53.076Z",
+      "Content": [
+        "Video"
       ]
     },
     {
@@ -300,6 +402,15 @@
       "Date": "2026-12-22T11:24:26.216Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@_d.hadii/post/DhP2q0XklYd",
+      "category": "Satire",
+      "Date": "2026-12-22T10:37:01.320Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -690,6 +801,15 @@
       "Date": "2026-12-21T19:01:25.125Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/skumWgmi/status/2135088161265008754",
+      "category": "Satire",
+      "Date": "2026-12-21T19:01:00.322Z",
+      "Content": [
+        "Text"
       ]
     },
     {
