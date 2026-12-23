@@ -411,3 +411,64 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .mastodon-regular-card .mastodon-photo-gallery .x-photo-fallback {
   min-width: 0; padding: .35rem; color: #5145b8; border-color: #ddd8f4;
 }
+
+/* Only regular Mastodon image attachments with a nonempty description. */
+.mastodon-regular-card .mastodon-image-description {
+  position: relative;
+  min-width: 0;
+  flex: none;
+}
+.mastodon-regular-card .mastodon-image-description > a { display: block; }
+.mastodon-regular-card .mastodon-alt-button {
+  position: absolute;
+  right: .35rem;
+  bottom: .35rem;
+  z-index: 1;
+  min-width: 2.5rem;
+  min-height: 2rem;
+  padding: .25rem .45rem;
+  border: 1px solid #fff;
+  border-radius: .35rem;
+  background: #191923;
+  color: #fff;
+  font: 700 .8rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.mastodon-regular-card .mastodon-alt-button:focus-visible,
+.mastodon-regular-card .mastodon-alt-dialog button:focus-visible {
+  outline: 3px solid #8675ef;
+  outline-offset: 2px;
+}
+.mastodon-regular-card .mastodon-alt-dialog {
+  box-sizing: border-box;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: 85dvh;
+  padding: 1.25rem;
+  border: 1px solid #ddd8f4;
+  border-radius: .75rem;
+  background: #f9f7fc;
+  color: #21212c;
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.mastodon-regular-card .mastodon-alt-dialog::backdrop { background: #0009; }
+.mastodon-regular-card .mastodon-alt-dialog h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.mastodon-regular-card .mastodon-alt-dialog p { white-space: pre-wrap; }
+.mastodon-regular-card .mastodon-alt-dialog button {
+  margin-top: 1rem;
+  padding: .5rem .9rem;
+  background: #5145b8;
+  color: #fff;
+  border: 0;
+  border-radius: .4rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mastodon-regular-card .mastodon-image-description:has(> :is(.x-photo-fallback, .mastodon-media-fallback)) .mastodon-alt-button {
+  position: static;
+  display: block;
+  margin: .25rem 0 0 auto;
+}

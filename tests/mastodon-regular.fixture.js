@@ -1,5 +1,5 @@
 // Browser regression fixture. Open mastodon-regular.html from a local static server.
-import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-gallery-20261222';
+import { loadRegularMastodonCard } from '../CoreJS/mastodon-regular.js?v=mastodon-alt-20261223';
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -27,6 +27,7 @@ export async function testRegularCards() {
   try {
     const short = await load();
     assert(short.querySelector('.mastodon-content').textContent === 'Short text.', 'Short text lost');
+    assert(!short.querySelector('.mastodon-alt-button'), 'Text-only post has ALT button');
     assert(short.querySelector('footer time'), 'Missing footer');
     const timestamp = short.querySelector('footer a');
     assert(timestamp?.querySelector('time')?.dateTime === new Date(base.created_at).toISOString(), 'Timestamp must be the link');
@@ -63,6 +64,8 @@ export async function testRegularCards() {
     assert(!body.querySelector('p').querySelector('[href^="javascript:"], [onerror], [onload], script, iframe, svg'), 'Remote markup escaped sanitizer');
     assert(!body.querySelector('[src*="tracker"]'), 'Untrusted HTML image loaded');
     assert(body.querySelector('img[alt="Photo"]'), 'Photo missing');
+    assert(body.querySelectorAll('.mastodon-alt-button').length === 1, 'Only the image should get ALT');
+    assert(body.querySelector('.mastodon-alt-dialog p').textContent === 'Photo', 'Incorrect single-image ALT');
     assert(body.querySelector('video')?.controls && body.querySelector('audio')?.controls, 'Media controls missing');
     assert(body.querySelector('.mastodon-link-preview')?.textContent.includes('Preview'), 'Link preview missing');
     assert(body.querySelector('.mastodon-poll')?.textContent.includes('Second'), 'Poll missing');
@@ -77,7 +80,7 @@ export async function testRegularCards() {
     assert(!body.querySelector('.mastodon-photo-gallery'), 'Single image must not use a strip');
     const files = Array.from({ length: 4 }, (_, i) => ({
       type: 'image', url: 'https://media.example.invalid/photo-' + i + '.jpg',
-      description: 'Photo ' + (i + 1),
+      description: i === 1 ? '  ' : i === 2 ? 'Line 1\n<script>not markup</script>' : 'Photo ' + (i + 1),
       meta: i === 2 ? {} : { original: { width: 800 + i * 200, height: 600 } },
     }));
     files[3].url = 'javascript:alert(1)';
@@ -89,7 +92,11 @@ export async function testRegularCards() {
     assert(strip.children[0].querySelector('img').alt === 'Photo 1', 'Photo order lost');
     assert(strip.children[1].querySelector('img').width === 1000, 'Natural dimensions lost');
     assert(strip.children[2].querySelector('img').referrerPolicy === 'no-referrer', 'Unsafe image policy');
-    assert(strip.children[3].href === post.url && !strip.children[3].querySelector('img'), 'Unsafe source did not fall back');
+    assert(strip.children[3].querySelector('a').href === post.url && !strip.children[3].querySelector('img'), 'Unsafe source did not fall back');
+    assert(!strip.children[1].querySelector('.mastodon-alt-button'), 'Whitespace description has ALT');
+    assert(strip.querySelectorAll('.mastodon-alt-button').length === 3, 'Per-image ALT count incorrect');
+    const description = strip.children[2].querySelector('.mastodon-alt-dialog p');
+    assert(description.textContent === files[2].description && !description.children.length, 'ALT not preserved as plain text');
     assert(!galleryCard.querySelector('[src^="javascript:"]'), 'Unsafe image URL exposed');
 
     status = { ...base, quote: { state: 'revoked', quoted_status: { ...base, content: '<p>Revoked secret</p>' } } };

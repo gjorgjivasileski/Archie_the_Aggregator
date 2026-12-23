@@ -80,6 +80,39 @@ function appendContent(target, source, emojis) {
   }
 }
 
+// ALT is a separate button, not part of the image link. A native dialog
+// stays above the scaled/clipped embed and horizontal gallery, including on
+// narrow screens. The remote description is always inserted as plain text.
+function withImageDescription(imageLink, description, number) {
+  if (!description.trim()) return imageLink;
+  const frame = element('div');
+  frame.className = 'mastodon-image-description';
+  const button = element('button', 'ALT');
+  button.type = 'button';
+  button.className = 'mastodon-alt-button';
+  button.setAttribute('aria-label', 'Read image ' + number + ' description');
+  button.setAttribute('aria-haspopup', 'dialog');
+  const dialog = element('dialog');
+  dialog.className = 'mastodon-alt-dialog';
+  dialog.setAttribute('aria-label', 'Image description');
+  const heading = element('h2', 'Image description');
+  const text = element('p', description);
+  text.dir = 'auto';
+  const close = element('button', 'Close');
+  close.type = 'button';
+  close.autofocus = true;
+  dialog.append(heading, text, close);
+  // Do not start a carousel drag or activate a photo when opening/closing ALT.
+  for (const control of [button, dialog]) {
+    control.addEventListener('pointerdown', event => event.stopPropagation());
+    control.addEventListener('click', event => event.stopPropagation());
+  }
+  button.addEventListener('click', () => dialog.showModal());
+  close.addEventListener('click', () => dialog.close());
+  frame.append(imageLink, button, dialog);
+  return frame;
+}
+
 // Use the same natural-aspect horizontal strip as X and Bluesky. Dimensions
 // from Mastodon reserve space immediately; decoded sizes refine missing metadata.
 function appendPhotoGallery(body, files, startIndex, postURL) {
@@ -96,7 +129,8 @@ function appendPhotoGallery(body, files, startIndex, postURL) {
     const a = link(src || postURL);
     const { width, height } = file.meta?.original || {};
     const hasSize = Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0;
-    const photo = { link: a, ratio: hasSize ? width / height : 1 };
+    const description = typeof file.description === 'string' ? file.description : '';
+    const photo = { link: withImageDescription(a, description, number), ratio: hasSize ? width / height : 1 };
     photos.push(photo);
     const fallback = () => {
       a.href = postURL;
@@ -108,8 +142,7 @@ function appendPhotoGallery(body, files, startIndex, postURL) {
       fallback();
       continue;
     }
-    const description = typeof file.description === 'string' ? file.description : '';
-    const img = image(src, description || 'Photo ' + number);
+    const img = image(src, description.trim() ? description : 'Photo ' + number);
     if (hasSize) {
       img.width = width;
       img.height = height;
@@ -144,14 +177,14 @@ function appendMedia(body, files, postURL) {
     const src = httpsURL(file?.url);
     const fallback = link(postURL, 'View attachment ' + (index + 1) + ' on Mastodon ↗');
     fallback.className = 'mastodon-media-fallback';
+    const description = typeof file?.description === 'string' ? file.description : '';
     if (!src || !['image', 'video', 'gifv', 'audio'].includes(file?.type)) {
-      body.append(fallback);
+      body.append(file?.type === 'image' ? withImageDescription(fallback, description, index + 1) : fallback);
       continue;
     }
-    const description = typeof file.description === 'string' ? file.description : '';
     if (file.type === 'image') {
       const a = link(src);
-      const img = image(src, description || 'Photo ' + (index + 1));
+      const img = image(src, description.trim() ? description : 'Photo ' + (index + 1));
       const { width, height } = file.meta?.original || {};
       if (Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) {
         img.width = width;
@@ -159,7 +192,7 @@ function appendMedia(body, files, postURL) {
       }
       img.onerror = () => a.replaceWith(fallback);
       a.append(img);
-      body.append(a);
+      body.append(withImageDescription(a, description, index + 1));
     } else {
       const media = element(file.type === 'audio' ? 'audio' : 'video');
       media.controls = true;

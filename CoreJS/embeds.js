@@ -319,7 +319,7 @@ async function startEmbed(card) {
     if (post.network === 'mastodon' && !post.embedType) {
       card.request = new AbortController();
       try {
-        const { loadRegularMastodonCard } = await import('./mastodon-regular.js?v=mastodon-gallery-20261222');
+        const { loadRegularMastodonCard } = await import('./mastodon-regular.js?v=mastodon-alt-20261223');
         if (stopped(card)) return;
         const signal = AbortSignal.any([card.request.signal, AbortSignal.timeout(6500)]);
         const article = await loadRegularMastodonCard(post, signal);
