@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/thekitze/status/2135722219397362155",
+      "category": "Satire",
+      "Date": "2026-12-23T13:00:31.561Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/OmegaNekoSimp/status/2135716033860444540",
+      "category": "Satire",
+      "Date": "2026-12-23T12:35:56.814Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@gritcultgram/post/DhSknn-G-d0",
+      "category": "Satire",
+      "Date": "2026-12-23T11:57:01.269Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@northlandscapes/post/DhSfLX1Are9",
       "category": "Art",
@@ -176,6 +203,15 @@
       "Date": "2026-12-23T02:59:34.412Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/hibakod/status/2135541875184746584",
+      "category": "Satire",
+      "Date": "2026-12-23T01:03:54.150Z",
+      "Content": [
+        "Text"
       ]
     },
     {
