@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@boris_cherny/post/DhTZKwek_om",
+      "category": "IT",
+      "Date": "2026-12-23T19:36:12.054Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/sylvainsarrailh/status/2135793528735449360",
       "category": "Art",
