@@ -2,6 +2,18 @@
   "posts": [
     {
       "SN": "Mastodon",
+      "postURL": "https://circumstances.run/@davidgerard/117835261227976437",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-23T10:56:35.202Z",
+      "Content": [
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mstdn.social/@kibcol1049/117834449006204568",
       "category": "Satire",
       "Date": "2026-12-23T07:30:01.681Z",
