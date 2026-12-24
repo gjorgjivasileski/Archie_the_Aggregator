@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/legal.reuters.com/post/3n5fxutsi2i25",
+      "category": "IT",
+      "Date": "2026-12-24T11:25:07.242Z",
+      "Content": [
+        "Link"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://reentry.codl.fr/@apod/statuses/01MAKRJGC0509T8GBE0YTMNKCF",
       "category": "Space",
