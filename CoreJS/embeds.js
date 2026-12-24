@@ -518,7 +518,7 @@ async function loadBlueskyPhotos(card, did) {
   });
   const timeout = setTimeout(() => request.abort(), 10000);
   try {
-    const article = import('./bluesky-photos.js?v=bluesky-cdn-20261222')
+    const article = import('./bluesky-photos.js?v=bluesky-gallery-20261224')
       .then(({ loadBlueskyPhotoCard }) => loadBlueskyPhotoCard(card.post, did, request.signal));
     return await Promise.race([article, cancelled]);
   } catch {
