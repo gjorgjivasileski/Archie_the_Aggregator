@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5ewt2hbks2l",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-24T01:33:35.841Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/tracewoodgrains/status/2135842403231977481",
       "category": "Satire",
@@ -108,6 +120,27 @@
       "postURL": "https://bsky.app/profile/thatericalper.com/post/3n5dvwonp742f",
       "category": "Art",
       "Date": "2026-12-23T15:45:01.848Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@tsugitrades/post/DhS7-UsgGAS",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-23T15:21:05.842Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/poellll/status/2135750770515460345",
+      "category": "Art",
+      "Date": "2026-12-23T14:53:58.678Z",
       "Content": [
         "Image"
       ]
