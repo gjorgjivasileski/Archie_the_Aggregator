@@ -9,7 +9,9 @@ for (const link of document.querySelectorAll('.control-panel-button[aria-current
 }
 
 const toolbar = document.querySelector('#toolbar');
-const mobile = matchMedia('(max-width: 700px)');
+// Match the floating-toolbar media query in buttons.css and styles.css.
+const mobile = matchMedia('(max-width: 700px), (orientation: landscape) and (max-height: 600px) and (pointer: coarse)');
+const orientation = matchMedia('(orientation: landscape)');
 const SCROLL_THRESHOLD = 8;
 let previousY = scrollPosition();
 let distance = 0;
@@ -71,6 +73,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) pressedPointer = null;
 });
 mobile.addEventListener('change', revealToolbar);
+// Rotation can keep the same compact breakpoint, including when controls were hidden.
+orientation.addEventListener('change', revealToolbar);
 window.addEventListener('resize', () => {
   previousY = scrollPosition();
   distance = 0;
