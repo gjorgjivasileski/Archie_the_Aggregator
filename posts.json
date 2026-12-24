@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mariaclare987.bsky.social/post/3n5h4z6h53s2y",
+      "category": "Art",
+      "Date": "2026-12-24T22:29:49.154Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@AbandonedAmerica/117843519222275008",
       "category": "Art",
@@ -34,6 +43,24 @@
       "postURL": "https://bsky.app/profile/foremphasis.bsky.social/post/3n5gvwgemic2a",
       "category": "Satire",
       "Date": "2026-12-24T20:22:52.053Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/delicious_tacos/status/2136185080255259012",
+      "category": "Satire",
+      "Date": "2026-12-24T19:39:46.189Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@peterdiamandis/post/DhVzwR4CP0L",
+      "category": "Satire",
+      "Date": "2026-12-24T18:06:59.785Z",
       "Content": [
         "Text"
       ]
