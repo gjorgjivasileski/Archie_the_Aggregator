@@ -1,15 +1,6 @@
 {
   "posts": [
     {
-      "SN": "Threads",
-      "postURL": "https://www.threads.com/@gjvasile/post/DhVJqGvpF2m",
-      "category": "Art",
-      "Date": "2026-12-24T11:59:09.112Z",
-      "Content": [
-        "Image"
-      ]
-    },
-    {
       "SN": "Mastodon",
       "postURL": "https://reentry.codl.fr/@apod/statuses/01MAKRJGC0509T8GBE0YTMNKCF",
       "category": "Space",
