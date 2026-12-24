@@ -10,6 +10,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/advosart.bsky.social/post/3n5ghj56co222",
+      "category": "Art",
+      "Date": "2026-12-24T16:04:55.946Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@thejustinwelsh/post/DhVhc3BEdbR",
       "category": "Satire",
@@ -307,6 +316,15 @@
       "Date": "2026-12-23T23:00:00.561Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/pmamtraveller/status/2135868104551063651",
+      "category": "Art",
+      "Date": "2026-12-23T22:40:13.292Z",
+      "Content": [
+        "Image"
       ]
     },
     {
