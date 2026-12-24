@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mcsquared.bsky.social/post/3n5garwzknk2i",
+      "category": "Satire",
+      "Date": "2026-12-24T14:04:33.944Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/gietzschean/status/2136098953468752068",
+      "category": "Art",
+      "Date": "2026-12-24T13:57:31.963Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@sundogplanets/117841545489388343",
       "category": "Space",
@@ -14,6 +32,15 @@
       "postURL": "https://x.com/neet_sol/status/2136088250704187467",
       "category": "Satire",
       "Date": "2026-12-24T13:15:00.225Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@gjvasile/post/DhVOi8YABgm",
+      "category": "Art",
+      "Date": "2026-12-24T12:41:51.881Z",
       "Content": [
         "Image"
       ]
@@ -75,6 +102,19 @@
       "Translation": {
         "from": "Russian",
         "text": "Lately, I’ve been thinking about the origin of the universe. We’re used to looking for the first cause of everything that exists: what came before the universe appeared, and what brought the world into existence.\n\nI realize this is more of a philosophical reflection than an attempt to offer a scientific explanation. But one thought intrigues me: what if, at the very beginning, there was no plan at all?\n\nImagine an artist in front of a blank sheet of paper. They start drawing, without knowing how it will turn out."
+      }
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/yukihiro_matz/status/2136033020675338470",
+      "category": "IT",
+      "Date": "2026-12-24T09:35:32.360Z",
+      "Content": [
+        "Text"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "As of 6 p.m. JST, the number of issues and PRs submitted to Spinel has hit a new record of 860 (the previous record was 520 on October 2). It’s Christmas Eve, what are you all doing? Keep it up!"
       }
     },
     {
