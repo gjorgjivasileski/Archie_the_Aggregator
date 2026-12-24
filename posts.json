@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sundogplanets/117841545489388343",
+      "category": "Space",
+      "Date": "2026-12-24T13:34:45.421Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/neet_sol/status/2136088250704187467",
+      "category": "Satire",
+      "Date": "2026-12-24T13:15:00.225Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/bodegacats.bsky.social/post/3n5g3nhtfuc2y",
+      "category": "Satire",
+      "Date": "2026-12-24T12:32:35.248Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/legal.reuters.com/post/3n5fxutsi2i25",
       "category": "IT",
@@ -17,6 +44,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/aroussi/status/2136041366337778055",
+      "category": "Satire",
+      "Date": "2026-12-24T10:08:42.121Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -90,6 +126,15 @@
       "postURL": "https://www.threads.com/@reggiehudlin/post/DhUBjhZGZtg",
       "category": "Satire",
       "Date": "2026-12-24T01:29:06.443Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/sandislonjsak/status/2135884526974824801",
+      "category": "Satire",
+      "Date": "2026-12-23T23:45:28.703Z",
       "Content": [
         "Text"
       ]
