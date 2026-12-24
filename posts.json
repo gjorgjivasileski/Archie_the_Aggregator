@@ -39,6 +39,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/delicious_tacos/status/2136185080255259012",
+      "category": "Satire",
+      "Date": "2026-12-24T19:39:46.189Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mstdn.social/@grickle/117842381507994247",
       "category": "Art",
