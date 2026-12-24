@@ -167,7 +167,8 @@ button { font: inherit; }
   .toolbar .control-button { padding-inline: .75rem; }
 }
 
-@media (max-width: 700px) {
+/* Phones can be wider than 700px in landscape. Keep their floating controls. */
+@media (max-width: 700px), (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
   :root {
     --button-gap: .4rem;
     --mobile-toolbar-clearance: calc(5.5rem + env(safe-area-inset-bottom, 0px));
@@ -203,6 +204,12 @@ button { font: inherit; }
     pointer-events: auto;
   }
   .toolbar.is-scroll-hidden .control-button { pointer-events: none; }
+  .toolbar .control-button { min-width: 2.75rem; min-height: 2.75rem; padding: .6rem; }
+  .toolbar .control-label { display: none; }
+}
+
+/* Keep the separate narrow-screen feed and panel styles width-based. */
+@media (max-width: 700px) {
   .control-button { min-width: 2.75rem; min-height: 2.75rem; padding: .6rem; }
   .control-button .control-label { display: none; }
   .filter-button { justify-content: center; min-width: 3.25rem; min-height: 3.25rem; }

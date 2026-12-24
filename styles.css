@@ -348,10 +348,21 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 .filter-legend-content { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .filter-status { min-height: 2.9em; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #9abed329; }
 
-@media (max-width: 700px) {
-  :root { --page-gutter: 1rem; --card-gap: .35rem; --fade-duration: 325ms; --content-top-padding: .25rem; }
+/* Reserve space for the floating toolbar in both phone orientations. */
+@media (max-width: 700px), (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
   html { scroll-padding-bottom: var(--mobile-toolbar-clearance, 6rem); }
   body { padding-bottom: var(--mobile-toolbar-clearance, 6rem); }
+}
+
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  .demo, .help-page {
+    padding-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 700px) {
+  :root { --page-gutter: 1rem; --card-gap: .35rem; --fade-duration: 325ms; --content-top-padding: .25rem; }
   .demo {
     --page-gutter: .35rem;
     padding-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
