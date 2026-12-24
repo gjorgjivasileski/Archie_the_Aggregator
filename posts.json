@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/dhh/status/2136112455491481601",
+      "category": "IT",
+      "Date": "2026-12-24T14:51:11.096Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mcsquared.bsky.social/post/3n5garwzknk2i",
       "category": "Satire",
