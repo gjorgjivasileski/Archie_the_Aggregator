@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mstdn.social/@grickle/117842381507994247",
+      "category": "Art",
+      "Date": "2026-12-24T17:07:22.056Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@thejustinwelsh/post/DhVhc3BEdbR",
       "category": "Satire",
@@ -86,6 +95,15 @@
       "postURL": "https://bsky.app/profile/bodegacats.bsky.social/post/3n5g3nhtfuc2y",
       "category": "Satire",
       "Date": "2026-12-24T12:32:35.248Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/gietzschean/status/2136076083896177079",
+      "category": "Art",
+      "Date": "2026-12-24T12:26:39.432Z",
       "Content": [
         "Image"
       ]
@@ -208,6 +226,33 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/solpalaciooo/status/2135939603672469887",
+      "category": "Art",
+      "Date": "2026-12-24T03:24:20.011Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/qwantkitty/status/2135936285919637857",
+      "category": "Art",
+      "Date": "2026-12-24T03:11:08.997Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/samisa_btc/status/2135934208061153330",
+      "category": "Satire",
+      "Date": "2026-12-24T03:02:53.597Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5ewt2hbks2l",
       "category": [
@@ -242,6 +287,15 @@
       "postURL": "https://x.com/sandislonjsak/status/2135884526974824801",
       "category": "Satire",
       "Date": "2026-12-23T23:45:28.703Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://meow.social/@drmaddkap/117838138509907425",
+      "category": "Satire",
+      "Date": "2026-12-23T23:08:19.040Z",
       "Content": [
         "Text"
       ]
