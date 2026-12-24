@@ -19,6 +19,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/BreakTheCurse7/status/2136077886000136272",
+      "category": "Art",
+      "Date": "2026-12-24T12:33:49.087Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/bodegacats.bsky.social/post/3n5g3nhtfuc2y",
       "category": "Satire",
@@ -54,6 +63,19 @@
       "Content": [
         "Text"
       ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@mono_mon_/post/DhU57EZJMuo",
+      "category": "Space",
+      "Date": "2026-12-24T09:41:39.467Z",
+      "Content": [
+        "Text"
+      ],
+      "Translation": {
+        "from": "Russian",
+        "text": "Lately, I’ve been thinking about the origin of the universe. We’re used to looking for the first cause of everything that exists: what came before the universe appeared, and what brought the world into existence.\n\nI realize this is more of a philosophical reflection than an attempt to offer a scientific explanation. But one thought intrigues me: what if, at the very beginning, there was no plan at all?\n\nImagine an artist in front of a blank sheet of paper. They start drawing, without knowing how it will turn out."
+      }
     },
     {
       "SN": "X",
