@@ -79,6 +79,19 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/yukihiro_matz/status/2136033020675338470",
+      "category": "IT",
+      "Date": "2026-12-24T09:35:32.360Z",
+      "Content": [
+        "Text"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "As of 6 p.m. JST, the number of issues and PRs submitted to Spinel has hit a new record of 860 (the previous record was 520 on October 2). It’s Christmas Eve, what are you all doing? Keep it up!"
+      }
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/notch/status/2136030967932289168",
       "category": "Satire",
       "Date": "2026-12-24T09:27:22.948Z",
