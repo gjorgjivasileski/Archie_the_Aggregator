@@ -2,6 +2,15 @@
   "posts": [
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/bodegacats.bsky.social/post/3n5g3nhtfuc2y",
+      "category": "Satire",
+      "Date": "2026-12-24T12:32:35.248Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/legal.reuters.com/post/3n5fxutsi2i25",
       "category": "IT",
       "Date": "2026-12-24T11:25:07.242Z",
