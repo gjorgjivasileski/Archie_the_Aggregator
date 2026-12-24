@@ -2,6 +2,44 @@
   "posts": [
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@AbandonedAmerica/117843519222275008",
+      "category": "Art",
+      "Date": "2026-12-24T21:56:42.195Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://nondeterministic.computer/@mjg59/117843346777798718",
+      "category": "Satire",
+      "Date": "2026-12-24T21:12:50.901Z",
+      "Content": [
+        "Text",
+        "Link"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/garrison.corporate.fm/post/3n5gxjb3yx22c",
+      "category": "Satire",
+      "Date": "2026-12-24T20:51:17.650Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/foremphasis.bsky.social/post/3n5gvwgemic2a",
+      "category": "Satire",
+      "Date": "2026-12-24T20:22:52.053Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mstdn.social/@grickle/117842381507994247",
       "category": "Art",
       "Date": "2026-12-24T17:07:22.056Z",
@@ -16,6 +54,15 @@
       "Date": "2026-12-24T16:04:55.946Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/gitghxst/status/2136129853376139424",
+      "category": "Satire",
+      "Date": "2026-12-24T16:00:19.075Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -287,6 +334,15 @@
       "postURL": "https://www.threads.com/@reggiehudlin/post/DhUBjhZGZtg",
       "category": "Satire",
       "Date": "2026-12-24T01:29:06.443Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/mert/status/2135902232185037020",
+      "category": "Satire",
+      "Date": "2026-12-24T00:55:49.954Z",
       "Content": [
         "Text"
       ]
