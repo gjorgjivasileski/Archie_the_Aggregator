@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sundogplanets/117841545489388343",
+      "category": "Space",
+      "Date": "2026-12-24T13:34:45.421Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/bodegacats.bsky.social/post/3n5g3nhtfuc2y",
       "category": "Satire",
