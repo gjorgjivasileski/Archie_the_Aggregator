@@ -19,6 +19,16 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/lukolejnik/status/2136222678411301040",
+      "category": "IT",
+      "Date": "2026-12-24T22:09:10.288Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@AbandonedAmerica/117843519222275008",
       "category": "Art",
@@ -342,6 +352,15 @@
       "Date": "2026-12-24T03:02:53.597Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/the_cia_hacker/status/2135932608777433446",
+      "category": "Satire",
+      "Date": "2026-12-24T02:56:32.298Z",
+      "Content": [
+        "Image"
       ]
     },
     {
