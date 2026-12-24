@@ -1,6 +1,9 @@
 // Full-aspect Bluesky photo cards; unsupported posts retain the official embed.
 import { setPhotos } from './x-photos.js?v=bluesky-gallery-20261222';
 
+const EAGER_PHOTOS = 4;
+const MAX_GALLERY_IMAGES = 20; // AT Protocol gallery lexicon ceiling.
+
 function cdnURL(value, kind) {
   if (typeof value !== 'string') throw new Error('Invalid Bluesky media URL');
   const url = new URL(value);
@@ -59,12 +62,29 @@ async function buildPhoto(photo, index, postURL, signal) {
   image.referrerPolicy = 'no-referrer';
   // The public CDN serves display-only images without a CORS header. No pixel reads.
   link.append(image);
+  const src = cdnURL(photo.fullsize, 'feed_fullsize');
+  const { width, height } = photo.aspectRatio || {};
+  // Larger galleries can appear immediately after the first few images.
+  // Reserve the remaining images' aspect ratios and let the browser lazy-load.
+  if (index >= EAGER_PHOTOS && Number.isSafeInteger(width) && width > 0 &&
+      Number.isSafeInteger(height) && height > 0) {
+    image.width = width;
+    image.height = height;
+    image.loading = 'lazy';
+    image.onerror = () => {
+      link.classList.add('x-photo-fallback');
+      link.style.aspectRatio = String(width / height);
+      link.textContent = `View photo ${index + 1} on Bluesky ↗`;
+    };
+    image.src = src;
+    return { link, ratio: width / height };
+  }
   // Decode original-aspect fullsize media, rather than a potentially cropped thumbnail.
   const cancel = () => image.removeAttribute('src');
   signal.throwIfAborted();
   signal.addEventListener('abort', cancel, { once: true });
   try {
-    image.src = cdnURL(photo.fullsize, 'feed_fullsize');
+    image.src = src;
     await image.decode();
     signal.throwIfAborted();
     if (!image.naturalWidth || !image.naturalHeight) throw new Error('Invalid Bluesky image dimensions');
@@ -126,6 +146,27 @@ function createCard(view, photos, postURL) {
   return article;
 }
 
+// Both the original image embed and the newer gallery embed use fullsize
+// image views. Galleries may later contain non-image items; don't discard them
+// or render a partial post. Leave unsupported media to Bluesky's official UI.
+function photoViews(record, embed) {
+  if (record?.embed?.$type === 'app.bsky.embed.images' &&
+      embed?.$type === 'app.bsky.embed.images#view' &&
+      Array.isArray(embed.images) && embed.images.length > 0 && embed.images.length <= 4) {
+    return embed.images;
+  }
+  if (record?.embed?.$type === 'app.bsky.embed.gallery' &&
+      embed?.$type === 'app.bsky.embed.gallery#view' &&
+      Array.isArray(record.embed.items) && Array.isArray(embed.items) &&
+      embed.items.length > 0 && embed.items.length <= MAX_GALLERY_IMAGES &&
+      record.embed.items.length === embed.items.length &&
+      record.embed.items.every(item => item?.$type === 'app.bsky.embed.gallery#image') &&
+      embed.items.every(item => item?.$type === 'app.bsky.embed.gallery#viewImage')) {
+    return embed.items;
+  }
+  return null;
+}
+
 export async function loadBlueskyPhotoCard(post, did, signal) {
   signal.throwIfAborted();
   const uri = `at://${did}/app.bsky.feed.post/${post.id}`;
@@ -136,15 +177,13 @@ export async function loadBlueskyPhotoCard(post, did, signal) {
   const { posts } = await response.json();
   const view = posts?.[0];
   const record = view?.record;
-  const media = view?.embed?.images;
+  const media = photoViews(record, view?.embed);
   // Don't bypass labels, quotes, replies, video or external embeds; use native UI.
   if (view?.uri !== uri || view.author?.did !== did ||
       typeof view.author?.handle !== 'string' || typeof record?.text !== 'string' ||
       record.$type !== 'app.bsky.feed.post' || record.reply || view.labels?.length ||
       view.author.labels?.length || record.labels?.values?.length ||
-      record.embed?.$type !== 'app.bsky.embed.images' ||
-      view.embed?.$type !== 'app.bsky.embed.images#view' ||
-      !Array.isArray(media) || !media.length || media.length > 4 ||
+      !media ||
       !media.every(item => item && typeof item.fullsize === 'string')) return null;
   const photos = await Promise.all(media.map((photo, index) => buildPhoto(photo, index, post.url, signal)));
   signal.throwIfAborted();

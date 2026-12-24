@@ -1,0 +1,90 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Archie Bluesky gallery regression fixture</title>
+<link rel="stylesheet" href="../styles.css?v=mastodon-alt-size-20261224">
+<style>
+  #cards { display: grid; grid-template-columns: minmax(0, 360px); gap: 1rem; }
+</style>
+<p id="result">Running…</p>
+<div id="cards"></div>
+<script type="module">
+  import { loadBlueskyPhotoCard } from '../CoreJS/bluesky-photos.js?v=bluesky-gallery-20261224';
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const did = 'did:plc:testing';
+  const post = { id: '3n5gallery', url: 'https://bsky.app/profile/tester.example/post/3n5gallery' };
+  const uri = 'at://' + did + '/app.bsky.feed.post/' + post.id;
+  const base = {
+    uri, author: { did, handle: 'tester.example', labels: [] }, labels: [],
+    record: { $type: 'app.bsky.feed.post', text: 'Gallery test', createdAt: '2026-12-24T01:00:00Z' }
+  };
+  function photo(i) {
+    return { fullsize: 'https://cdn.bsky.app/img/feed_fullsize/plain/test/' + i,
+      alt: 'Photo ' + (i + 1), aspectRatio: { width: 900, height: 600 } };
+  }
+  function legacy(count) {
+    return { ...base, record: { ...base.record, embed: { $type: 'app.bsky.embed.images' } },
+      embed: { $type: 'app.bsky.embed.images#view', images: Array.from({ length: count }, (_, i) => photo(i)) } };
+  }
+  function gallery(count) {
+    const items = Array.from({ length: count }, (_, i) => ({
+      ...photo(i), $type: 'app.bsky.embed.gallery#viewImage',
+    }));
+    return { ...base, record: { ...base.record, embed: {
+      $type: 'app.bsky.embed.gallery', items: items.map(() => ({ $type: 'app.bsky.embed.gallery#image' }))
+    } }, embed: { $type: 'app.bsky.embed.gallery#view', items } };
+  }
+  const savedFetch = globalThis.fetch, SavedImage = globalThis.Image;
+  let view;
+  globalThis.fetch = async (url, options) => {
+    assert(url.endsWith(encodeURIComponent(uri)), 'Wrong API route');
+    assert(options.credentials === 'omit' && options.redirect === 'error', 'Unsafe API request');
+    return { ok: true, json: async () => ({ posts: [view] }) };
+  };
+  // Keep this fixture fully offline while using real browser image decoding.
+  globalThis.Image = function () {
+    const img = new SavedImage();
+    Object.defineProperty(img, 'src', {
+      set() {
+        img.setAttribute('src', 'data:image/svg+xml,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="teal"/></svg>'));
+      },
+      get() { return img.getAttribute('src'); }
+    });
+    return img;
+  };
+  const load = () => loadBlueskyPhotoCard(post, did, new AbortController().signal);
+  try {
+    for (const [make, count] of [[legacy, 1], [legacy, 4], [gallery, 10], [gallery, 20]]) {
+      view = make(count);
+      const card = await load();
+      assert(card, 'Expected image card');
+      document.querySelector('#cards').append(card);
+      const strip = card.querySelector('.x-photos');
+      const images = [...strip.querySelectorAll('img')];
+      assert(images.length === count && images.every((img, i) => img.alt === 'Photo ' + (i + 1)), 'Photos lost or reordered');
+      assert(images.filter(img => img.loading === 'lazy').length === Math.max(0, count - 4), 'Wrong lazy-load count');
+      if (count > 1) {
+        assert(strip.classList.contains('x-photo-strip') && strip.scrollWidth > strip.clientWidth &&
+          getComputedStyle(strip).flexDirection === 'row', 'Gallery does not scroll horizontally');
+      } else assert(!strip.classList.contains('x-photo-strip'), 'Single image should not scroll');
+    }
+    view = gallery(10); view.embed.items[3].$type = 'app.bsky.embed.gallery#viewVideo';
+    assert(await load() === null, 'Mixed gallery must retain native embed');
+    view = gallery(10); view.record.embed.items[3].$type = 'app.bsky.embed.gallery#video';
+    assert(await load() === null, 'Mixed record must retain native embed');
+    view = gallery(10); view.labels = [{ val: 'porn' }];
+    assert(await load() === null, 'Labeled post must retain native embed');
+    view = gallery(10); view.author = { ...view.author, labels: [{ val: '!no-unauthenticated' }] };
+    assert(await load() === null, 'Restricted author must retain native embed');
+    view = gallery(10); view.record = { ...view.record, reply: {} };
+    assert(await load() === null, 'Reply must retain native embed');
+    view = gallery(21);
+    assert(await load() === null, 'Oversized gallery must retain native embed');
+    view = gallery(10); view.embed.items.pop();
+    assert(await load() === null, 'Incomplete gallery must retain native embed');
+    document.querySelector('#result').textContent = 'PASS: legacy, 10/20-image gallery, lazy loads, order, horizontal scroll, native fallbacks';
+  } finally {
+    globalThis.fetch = savedFetch;
+    globalThis.Image = SavedImage;
+  }
+</script>
