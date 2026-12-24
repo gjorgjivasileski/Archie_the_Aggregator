@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@lcamtuf/117839785274640096",
+      "category": "Satire",
+      "Date": "2026-12-24T06:07:06.676Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/tedunderwood.com/post/3n5f7z3vg4k2l",
+      "category": "Satire",
+      "Date": "2026-12-24T04:17:59.379Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/HSVSphere/status/2135948422884519964",
+      "category": "Satire",
+      "Date": "2026-12-24T03:59:22.675Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5ewt2hbks2l",
       "category": [
@@ -10,6 +37,15 @@
       "Date": "2026-12-24T01:33:35.841Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/cindehaa/status/2135873084317950332",
+      "category": "Satire",
+      "Date": "2026-12-23T23:00:00.561Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -98,6 +134,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@deadlymike/post/DhTDlkVJWc2",
+      "category": "Art",
+      "Date": "2026-12-23T16:27:37.347Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/IntCyberDigest/status/2135773426468188644",
       "category": "IT",
@@ -113,6 +158,15 @@
       "Date": "2026-12-23T16:21:53.263Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@codiesanchez/post/DhTA6WfjHmD",
+      "category": "Satire",
+      "Date": "2026-12-23T16:04:14.744Z",
+      "Content": [
+        "Text"
       ]
     },
     {
