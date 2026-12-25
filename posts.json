@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@hi.im.vijay/post/DhW4Sd4CITU",
+      "category": "Satire",
+      "Date": "2026-12-25T04:05:51.433Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/naval/status/2136294647265947691",
+      "category": "Satire",
+      "Date": "2026-12-25T02:55:09.000Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@rstevens/117844452553996787",
+      "category": "Satire",
+      "Date": "2026-12-25T01:54:03.708Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/poteto/status/2136254383751098786",
       "category": "Satire",
@@ -23,6 +50,15 @@
       "postURL": "https://x.com/Reave/status/2136235539879858466",
       "category": "Satire",
       "Date": "2026-12-24T23:00:16.701Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@tsugitrades/post/DhWTDUHkxLf",
+      "category": "Satire",
+      "Date": "2026-12-24T22:40:28.648Z",
       "Content": [
         "Text"
       ]
@@ -63,6 +99,15 @@
       "Date": "2026-12-24T21:44:00.198Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sundogplanets/117843348258291941",
+      "category": "Art",
+      "Date": "2026-12-24T21:13:13.490Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -176,6 +221,15 @@
       "Date": "2026-12-24T16:29:48.710Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/sult/status/2136135082704347606",
+      "category": "Satire",
+      "Date": "2026-12-24T16:21:05.844Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -410,6 +464,15 @@
       "Date": "2026-12-24T08:50:18.977Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/alphaxiv.org/post/3n5fopw63h22u",
+      "category": "IT",
+      "Date": "2026-12-24T08:41:17.503Z",
+      "Content": [
+        "Image"
       ]
     },
     {
