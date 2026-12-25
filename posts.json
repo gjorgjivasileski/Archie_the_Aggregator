@@ -401,6 +401,18 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/iamnopilot/status/2136148611624730768",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-24T17:14:51.390Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mstdn.social/@grickle/117842381507994247",
       "category": "Art",
