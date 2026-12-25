@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5itoehrlc2s",
+      "category": "Satire",
+      "Date": "2026-12-25T14:47:53.646Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/fazforfaramir/status/2136446865075749191",
       "category": "Art",
