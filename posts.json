@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/fazforfaramir/status/2136446865075749191",
+      "category": "Art",
+      "Date": "2026-12-25T13:00:00.554Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/lispegistus.bsky.social/post/3n5ig432ndk26",
       "category": "Satire",
