@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/lispegistus.bsky.social/post/3n5ig432ndk26",
+      "category": "Satire",
+      "Date": "2026-12-25T10:45:01.746Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/nicbstme/status/2136342530455384085",
+      "category": "Satire",
+      "Date": "2026-12-25T06:05:25.242Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5hwduxxlc2l",
+      "category": "Art",
+      "Date": "2026-12-25T06:03:05.845Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@hi.im.vijay/post/DhW4Sd4CITU",
       "category": "Satire",
@@ -25,6 +52,18 @@
       "Date": "2026-12-25T01:54:03.708Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/test_tm7873/status/2136260860737663177",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-25T00:40:53.664Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -133,6 +172,15 @@
       "postURL": "https://x.com/dave_krugman/status/2136216344635064430",
       "category": "Satire",
       "Date": "2026-12-24T21:44:00.198Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/aliennoods/status/2136212370037059893",
+      "category": "Satire",
+      "Date": "2026-12-24T21:28:12.580Z",
       "Content": [
         "Text"
       ]
@@ -275,6 +323,15 @@
       "Date": "2026-12-24T16:29:48.710Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/bacardicapital/status/2136137144963891284",
+      "category": "Satire",
+      "Date": "2026-12-24T16:29:17.525Z",
+      "Content": [
+        "Image"
       ]
     },
     {
