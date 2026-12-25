@@ -11,6 +11,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/osinttechnical/status/2136468838053236773",
+      "category": "Politics",
+      "Date": "2026-12-25T14:27:19.320Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/fazforfaramir/status/2136446865075749191",
       "category": "Art",
       "Date": "2026-12-25T13:00:00.554Z",
@@ -26,6 +35,15 @@
         "Satire"
       ],
       "Date": "2026-12-25T12:44:18.954Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/pmamtraveller/status/2136432006942933372",
+      "category": "Art",
+      "Date": "2026-12-25T12:00:58.099Z",
       "Content": [
         "Image"
       ]
@@ -64,6 +82,15 @@
       "Date": "2026-12-25T05:56:57.508Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/scifried/status/2136316246958252372",
+      "category": "Art",
+      "Date": "2026-12-25T04:20:58.768Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -107,6 +134,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/icesolst/status/2136259137981825236",
+      "category": "Satire",
+      "Date": "2026-12-25T00:34:02.927Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/ivan_makarov/status/2136254816875843771",
       "category": "IT",
       "Date": "2026-12-25T00:16:52.695Z",
@@ -119,6 +155,15 @@
       "postURL": "https://x.com/poteto/status/2136254383751098786",
       "category": "Satire",
       "Date": "2026-12-25T00:15:09.430Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/trpedinwndrland/status/2136249854116712649",
+      "category": "Satire",
+      "Date": "2026-12-24T23:57:09.481Z",
       "Content": [
         "Text"
       ]
@@ -194,6 +239,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@joyousjoyness/117843534065637787",
+      "category": "Art",
+      "Date": "2026-12-24T22:00:28.687Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -338,6 +392,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@IALUCWA/117842632852086664",
+      "category": "Satire",
+      "Date": "2026-12-24T18:11:17.259Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@peterdiamandis/post/DhVzwR4CP0L",
       "category": "Satire",
@@ -351,6 +414,18 @@
       "postURL": "https://x.com/ranxdeer/status/2136148876021420328",
       "category": "Satire",
       "Date": "2026-12-24T17:15:54.427Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/iamnopilot/status/2136148611624730768",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-24T17:14:51.390Z",
       "Content": [
         "Text"
       ]
