@@ -38,6 +38,18 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/test_tm7873/status/2136260860737663177",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-25T00:40:53.664Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/ivan_makarov/status/2136254816875843771",
       "category": "IT",
       "Date": "2026-12-25T00:16:52.695Z",
