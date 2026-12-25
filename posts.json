@@ -29,6 +29,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/ivan_makarov/status/2136254816875843771",
+      "category": "IT",
+      "Date": "2026-12-25T00:16:52.695Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/poteto/status/2136254383751098786",
       "category": "Satire",
       "Date": "2026-12-25T00:15:09.430Z",
@@ -43,6 +52,24 @@
       "Date": "2026-12-24T23:42:43.996Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@careercolin/post/DhWW5valOe7",
+      "category": "Satire",
+      "Date": "2026-12-24T23:14:07.374Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/dzumq/status/2136236497049436393",
+      "category": "Satire",
+      "Date": "2026-12-24T23:04:04.908Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -136,6 +163,15 @@
       "Content": [
         "Text",
         "Link"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/redoubters.bsky.social/post/3n5gy6cyejc2g",
+      "category": "IT",
+      "Date": "2026-12-24T21:03:07.356Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -300,6 +336,24 @@
       "postURL": "https://x.com/lukashozda/status/2136110551940116635",
       "category": "Satire",
       "Date": "2026-12-24T14:43:37.254Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nabzz.1/post/DhVb0jSiq2L",
+      "category": "Sport",
+      "Date": "2026-12-24T14:37:51.870Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/renice.bsky.social/post/3n5gc7mdpd22d",
+      "category": "Satire",
+      "Date": "2026-12-24T14:29:21.246Z",
       "Content": [
         "Text"
       ]
@@ -509,6 +563,15 @@
       "Date": "2026-12-24T07:17:36.357Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/ellgreeb/status/2135993974787895684",
+      "category": "Satire",
+      "Date": "2026-12-24T07:00:23.095Z",
+      "Content": [
+        "Text"
       ]
     },
     {
