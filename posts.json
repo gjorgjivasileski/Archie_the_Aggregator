@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@thdxr/post/DhYHT0toAU8",
+      "category": "Satire",
+      "Date": "2026-12-25T15:36:21.300Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5itoehrlc2s",
       "category": "Satire",
@@ -10,10 +19,46 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/chathamharrison.bsky.social/post/3n5itjfqlfk2p",
+      "category": "Satire",
+      "Date": "2026-12-25T14:45:07.844Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@writer.arnierose/post/DhYBG-mgJfe",
+      "category": "Satire",
+      "Date": "2026-12-25T14:42:10.342Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/osinttechnical/status/2136468838053236773",
       "category": "Politics",
       "Date": "2026-12-25T14:27:19.320Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://tldr.nettime.org/@tante/117847224653500984",
+      "category": "Satire",
+      "Date": "2026-12-25T13:39:02.588Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@all0fus/post/DhX4ICLDGJO",
+      "category": "Art",
+      "Date": "2026-12-25T13:23:40.399Z",
       "Content": [
         "Image"
       ]
@@ -40,6 +85,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.green/@timsmalley/117846953725787098",
+      "category": "Art",
+      "Date": "2026-12-25T12:30:08.559Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/pmamtraveller/status/2136432006942933372",
       "category": "Art",
@@ -49,10 +103,28 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/literariium/status/2136416831053475906",
+      "category": "Satire",
+      "Date": "2026-12-25T11:00:39.885Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/lispegistus.bsky.social/post/3n5ig432ndk26",
       "category": "Satire",
       "Date": "2026-12-25T10:45:01.746Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/harshhapatel/status/2136395159487029393",
+      "category": "Satire",
+      "Date": "2026-12-25T09:34:32.981Z",
       "Content": [
         "Text"
       ]
@@ -104,6 +176,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/snqped/status/2136296440670593098",
+      "category": "Satire",
+      "Date": "2026-12-25T03:02:16.581Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/naval/status/2136294647265947691",
       "category": "Satire",
       "Date": "2026-12-25T02:55:09.000Z",
@@ -116,6 +197,15 @@
       "postURL": "https://mastodon.social/@rstevens/117844452553996787",
       "category": "Satire",
       "Date": "2026-12-25T01:54:03.708Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@herbrightself/post/DhWjC0AkQbh",
+      "category": "Satire",
+      "Date": "2026-12-25T01:00:13.146Z",
       "Content": [
         "Text"
       ]
@@ -325,6 +415,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/TheJRLuna/status/2136196701295632562",
+      "category": "Satire",
+      "Date": "2026-12-24T20:25:56.861Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/foremphasis.bsky.social/post/3n5gvwgemic2a",
       "category": "Satire",
@@ -349,6 +448,15 @@
       "Date": "2026-12-24T19:39:46.189Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nasa/post/DhV9XLaHwIA",
+      "category": "Space",
+      "Date": "2026-12-24T19:30:57.037Z",
+      "Content": [
+        "Image"
       ]
     },
     {
