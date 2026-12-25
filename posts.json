@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/lispegistus.bsky.social/post/3n5ig432ndk26",
+      "category": "Satire",
+      "Date": "2026-12-25T10:45:01.746Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/nicbstme/status/2136342530455384085",
       "category": "Satire",
