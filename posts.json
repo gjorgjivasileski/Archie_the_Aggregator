@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@thdxr/post/DhYHT0toAU8",
+      "category": "Satire",
+      "Date": "2026-12-25T15:36:21.300Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5itoehrlc2s",
       "category": "Satire",
@@ -19,10 +28,28 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@writer.arnierose/post/DhYBG-mgJfe",
+      "category": "Satire",
+      "Date": "2026-12-25T14:42:10.342Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/osinttechnical/status/2136468838053236773",
       "category": "Politics",
       "Date": "2026-12-25T14:27:19.320Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@all0fus/post/DhX4ICLDGJO",
+      "category": "Art",
+      "Date": "2026-12-25T13:23:40.399Z",
       "Content": [
         "Image"
       ]
@@ -143,6 +170,15 @@
       "postURL": "https://mastodon.social/@rstevens/117844452553996787",
       "category": "Satire",
       "Date": "2026-12-25T01:54:03.708Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@herbrightself/post/DhWjC0AkQbh",
+      "category": "Satire",
+      "Date": "2026-12-25T01:00:13.146Z",
       "Content": [
         "Text"
       ]
@@ -376,6 +412,15 @@
       "Date": "2026-12-24T19:39:46.189Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nasa/post/DhV9XLaHwIA",
+      "category": "Space",
+      "Date": "2026-12-24T19:30:57.037Z",
+      "Content": [
+        "Image"
       ]
     },
     {
