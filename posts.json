@@ -2,6 +2,36 @@
   "posts": [
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5itoehrlc2s",
+      "category": "Satire",
+      "Date": "2026-12-25T14:47:53.646Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/fazforfaramir/status/2136446865075749191",
+      "category": "Art",
+      "Date": "2026-12-25T13:00:00.554Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/suellade.bsky.social/post/3n5impwold22w",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-25T12:44:18.954Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/lispegistus.bsky.social/post/3n5ig432ndk26",
       "category": "Satire",
       "Date": "2026-12-25T10:45:01.746Z",
@@ -25,6 +55,15 @@
       "Date": "2026-12-25T06:03:05.845Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/paularambles/status/2136340400864682445",
+      "category": "Satire",
+      "Date": "2026-12-25T05:56:57.508Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -238,6 +277,15 @@
       "Date": "2026-12-24T20:22:52.053Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/xmuse_/status/2136193434436473164",
+      "category": "Art",
+      "Date": "2026-12-24T20:12:57.981Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -503,6 +551,15 @@
       "Date": "2026-12-24T12:26:39.432Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/haz.dev/post/3n5g2jprxvs22",
+      "category": "IT",
+      "Date": "2026-12-24T12:12:35.548Z",
+      "Content": [
+        "Video"
       ]
     },
     {
@@ -1114,6 +1171,18 @@
       "Date": "2026-12-23T08:15:04.041Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/valyala/status/2135641799796384028",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-23T07:40:58.034Z",
+      "Content": [
+        "Text"
       ]
     },
     {
