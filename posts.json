@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@bedroskeuilian/post/DhZgfUemaD0",
+      "category": "Satire",
+      "Date": "2026-12-26T04:35:37.110Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/GhostxSalmon/status/2136680868433272900",
       "category": "Art",
@@ -160,6 +169,15 @@
       "Date": "2026-12-25T13:39:02.588Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@heyshrutimishra/post/DhX42lSjApP",
+      "category": "Satire",
+      "Date": "2026-12-25T13:30:01.726Z",
+      "Content": [
+        "Text"
       ]
     },
     {
