@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/sakana0147/status/2136730033486287011",
+      "category": "Art",
+      "Date": "2026-12-26T07:45:13.164Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://reentry.codl.fr/@apod/statuses/01MARK2BG29VB8CCQX8WQM57Z9",
       "category": "Space",
@@ -107,6 +116,15 @@
       "Date": "2026-12-25T23:31:22.114Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/theboneys/status/2136597973001994456",
+      "category": "Satire",
+      "Date": "2026-12-25T23:00:27.491Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -219,6 +237,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/twentyone21___/status/2136521215476932665",
+      "category": "Art",
+      "Date": "2026-12-25T17:55:27.071Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/sainterosie/status/2136515204511113469",
       "category": "Satire",
       "Date": "2026-12-25T17:31:33.945Z",
@@ -261,6 +288,19 @@
       "Content": [
         "Image"
       ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/ramossdmz/status/2136479394218573975",
+      "category": "Satire",
+      "Date": "2026-12-25T15:09:16.106Z",
+      "Content": [
+        "Text"
+      ],
+      "Translation": {
+        "from": "Portuguese",
+        "text": "Marvel is lucky that DC doesn't know how to make movies."
+      }
     },
     {
       "SN": "Bluesky",
@@ -636,6 +676,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/elonmusk/status/2136222634945790377",
+      "category": "IT",
+      "Date": "2026-12-24T22:08:59.925Z",
+      "Content": [
+        "Text"
       ]
     },
     {
