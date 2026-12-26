@@ -10,6 +10,16 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@coreyspowell/117851107914817517",
+      "category": "Space",
+      "Date": "2026-12-26T06:06:36.454Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/nikitabier/status/2136695495884194135",
       "category": "Satire",
@@ -82,6 +92,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/Atmonez/status/2136574219035308289",
+      "category": "Art",
+      "Date": "2026-12-25T21:26:04.104Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/hal10000.bsky.social/post/3n5jjthyjp22z",
       "category": "Satire",
@@ -149,6 +168,15 @@
       "postURL": "https://www.threads.com/@thatclarafied/post/DhYdP2GnXpI",
       "category": "Satire",
       "Date": "2026-12-25T18:48:03.046Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/shiningdaisies/status/2136525805396144610",
+      "category": "Satire",
+      "Date": "2026-12-25T18:13:41.393Z",
       "Content": [
         "Text"
       ]
