@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MARK2BG29VB8CCQX8WQM57Z9",
+      "category": "Space",
+      "Date": "2026-12-26T07:12:00.002Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@bedroskeuilian/post/DhZgfUemaD0",
       "category": "Satire",
