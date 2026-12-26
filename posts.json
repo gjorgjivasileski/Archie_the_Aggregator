@@ -20,21 +20,21 @@
       ]
     },
     {
-      "SN": "X",
-      "postURL": "https://x.com/nikitabier/status/2136695495884194135",
-      "category": "Satire",
-      "Date": "2026-12-26T05:27:58.758Z",
-      "Content": [
-        "Text"
-      ]
-    },
-    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@bedroskeuilian/post/DhZgfUemaD0",
       "category": "Satire",
       "Date": "2026-12-26T04:35:37.110Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/alphaxiv.org/post/3n5kbswdulc2u",
+      "category": "IT",
+      "Date": "2026-12-26T04:33:41.541Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -62,6 +62,15 @@
       "Date": "2026-12-26T02:53:11.145Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/liminallogs/status/2136621579576521090",
+      "category": "Satire",
+      "Date": "2026-12-26T00:34:15.737Z",
+      "Content": [
+        "Text"
       ]
     },
     {
