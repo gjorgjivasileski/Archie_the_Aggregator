@@ -1,6 +1,51 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/GhostxSalmon/status/2136680868433272900",
+      "category": "Art",
+      "Date": "2026-12-26T04:29:51.302Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@donni/117850638890821008",
+      "category": "Satire",
+      "Date": "2026-12-26T04:07:19.715Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/usamailbox.bsky.social/post/3n5k47b565k2r",
+      "category": "Satire",
+      "Date": "2026-12-26T02:53:11.145Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@jcortesmedia/post/DhYm4B8kvAb",
+      "category": "Satire",
+      "Date": "2026-12-25T20:12:10.834Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mstdn.social/@grickle/117848041579022307",
+      "category": "Art",
+      "Date": "2026-12-25T17:06:47.883Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@thdxr/post/DhYHT0toAU8",
       "category": "Satire",
@@ -125,6 +170,15 @@
       "postURL": "https://x.com/harshhapatel/status/2136395159487029393",
       "category": "Satire",
       "Date": "2026-12-25T09:34:32.981Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/NekoMichiUBC/status/2136373273822658957",
+      "category": "Satire",
+      "Date": "2026-12-25T08:07:35.032Z",
       "Content": [
         "Text"
       ]
