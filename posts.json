@@ -55,6 +55,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/merriam-webster.com/post/3n5nwhho4os2y",
+      "category": "Satire",
+      "Date": "2026-12-27T15:21:02.156Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@herbrightself/post/DhdMx67kd7g",
       "category": "Satire",
@@ -296,6 +305,15 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5m2atxb7s2l",
+      "category": "Art",
+      "Date": "2026-12-26T21:23:36.455Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@_lextheceo/post/DhbSBgrjyxz",
       "category": "Satire",
@@ -401,6 +419,15 @@
         "Text"
       ],
       "RelatedPost": "https://x.com/mgrczyk/status/2136567667167309981"
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/komorama.bsky.social/post/3n5lha3nyss27",
+      "category": "IT",
+      "Date": "2026-12-26T15:43:08.845Z",
+      "Content": [
+        "Text"
+      ]
     },
     {
       "SN": "X",
