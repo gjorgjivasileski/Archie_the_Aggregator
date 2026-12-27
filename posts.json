@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/jawestenberg/status/2137307514500989333",
+      "category": "Satire",
+      "Date": "2026-12-27T21:59:55.367Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@Rhodium103/117860037906034254",
       "category": "Satire",
@@ -170,6 +179,15 @@
       "Date": "2026-12-27T12:00:09.273Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/blacksnapememes/status/2137149494664081419",
+      "category": "Art",
+      "Date": "2026-12-27T11:32:00.502Z",
+      "Content": [
+        "Video"
       ]
     },
     {
