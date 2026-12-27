@@ -1,10 +1,49 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@husseinnaji_/post/DhcZloAkbgD",
+      "category": "Satire",
+      "Date": "2026-12-27T07:33:02.042Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/aly.gg/post/3n5mx2nrxh22q",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-27T05:59:06.445Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@writer.arnierose/post/DhcEBPsD8iE",
+      "category": "Satire",
+      "Date": "2026-12-27T04:24:33.969Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5mn3whlzk2q",
       "category": "Satire",
       "Date": "2026-12-27T03:00:51.443Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/craigweiss/status/2137002221149786586",
+      "category": "Satire",
+      "Date": "2026-12-27T01:46:47.760Z",
       "Content": [
         "Text"
       ]
@@ -19,12 +58,30 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/GhostxSalmon/status/2136983758825783364",
+      "category": "Art",
+      "Date": "2026-12-27T00:33:25.999Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mas.to/@zzt/117855236045189511",
       "category": "IT",
       "Date": "2026-12-26T23:36:26.724Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/creativstrm/status/2136937140831289464",
+      "category": "Art",
+      "Date": "2026-12-26T21:28:11.403Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -65,9 +122,39 @@
     },
     {
       "SN": "Threads",
+      "postURL": "https://www.threads.com/@stipulus/post/DhbIry8nxu9",
+      "category": "Satire",
+      "Date": "2026-12-26T19:46:05.266Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
       "postURL": "https://www.threads.com/@openai/post/Dha9m2hI3-L",
       "category": "Satire",
       "Date": "2026-12-26T18:09:17.595Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/NousResearch/status/2136853676795002897",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-26T15:56:32.026Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/Nit0r/status/2136838629754376598",
+      "category": "Satire",
+      "Date": "2026-12-26T14:56:44.532Z",
       "Content": [
         "Image"
       ]
