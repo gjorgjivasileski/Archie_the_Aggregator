@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mas.to/@zzt/117855236045189511",
+      "category": "IT",
+      "Date": "2026-12-26T23:36:26.724Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@_lextheceo/post/DhbSBgrjyxz",
       "category": "Satire",
