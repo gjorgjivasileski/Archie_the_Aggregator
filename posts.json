@@ -46,6 +46,19 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/Fernand35932695/status/2137226923621417174",
+      "category": "Satire",
+      "Date": "2026-12-27T16:39:41.004Z",
+      "Content": [
+        "Text"
+      ],
+      "Translation": {
+        "from": "Spanish",
+        "text": "What a shitty world we're going to leave AI."
+      }
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://chaos.social/@gsuberland/117859245722799204",
       "category": "Satire",
@@ -59,6 +72,15 @@
       "postURL": "https://x.com/xygort/status/2137224389493936507",
       "category": "Satire",
       "Date": "2026-12-27T16:29:36.821Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/zoemaestra/status/2137223007877894563",
+      "category": "Satire",
+      "Date": "2026-12-27T16:24:07.418Z",
       "Content": [
         "Text"
       ]
