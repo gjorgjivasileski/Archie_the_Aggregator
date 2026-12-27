@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5mn3whlzk2q",
+      "category": "Satire",
+      "Date": "2026-12-27T03:00:51.443Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mas.to/@zzt/117855236045189511",
       "category": "IT",
@@ -52,6 +61,15 @@
       "Date": "2026-12-26T18:09:17.595Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/aviancapital/status/2136825358158831797",
+      "category": "Satire",
+      "Date": "2026-12-26T14:04:00.337Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -1881,6 +1899,15 @@
       "Date": "2026-12-23T02:41:30.882Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://beige.party/@thestrangelet/117833236937846886",
+      "category": "Satire",
+      "Date": "2026-12-23T02:21:47.023Z",
+      "Content": [
+        "Text"
       ]
     },
     {
