@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@writer.arnierose/post/DhcEBPsD8iE",
+      "category": "Satire",
+      "Date": "2026-12-27T04:24:33.969Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/mariana057.bsky.social/post/3n5mn3whlzk2q",
       "category": "Satire",
@@ -88,6 +97,15 @@
       "Date": "2026-12-26T19:47:18.349Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@stipulus/post/DhbIry8nxu9",
+      "category": "Satire",
+      "Date": "2026-12-26T19:46:05.266Z",
+      "Content": [
+        "Text"
       ]
     },
     {
