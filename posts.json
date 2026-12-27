@@ -11,6 +11,15 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/dretpray/status/2137255522860417119",
+      "category": "Satire",
+      "Date": "2026-12-27T18:33:19.594Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/gmkurtzer/status/2137251852278518042",
       "category": "Satire",
       "Date": "2026-12-27T18:18:44.459Z",
@@ -267,6 +276,22 @@
       "Content": [
         "Text"
       ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/WildVariable01/status/2137028909870858703",
+      "category": "IT",
+      "Date": "2026-12-27T03:32:50.847Z",
+      "Content": [
+        "Text",
+        "Link"
+      ],
+      "Translation": {
+        "from": "Chinese",
+        "text": "Fuck Anthropic!!!\n\nClaude Desktop has a built-in device inspection module called Umber Finch. In offline testing of the Windows version, the module performed 153 system queries and generated a report containing 136 fields.\n\nThe specific data collection and inspection items publicly disclosed so far are listed below.\n\nI. Geographic location and language\n\n1. System language\n2. System country and region settings\n3. System time zone\n4. System time synchronization configuration (NTP)\n\nII. Unique device identifiers\n\n5. Windows MachineGuid\n6. Windows SQM MachineId\n7. Windows product ID\n8. Windows installation date\n9. Hardware profile GUID\n10. System boot ID\n11. TPM endorsement public key\n12. TPM storage root public key\n13. Locally persisted random identifier\n14. Hardware key public key and signature\n\nIII. Computer hardware information\n\n15. CPU model\n16. CPU architecture\n17. Number of CPU cores\n18. CPU revision\n19. CPU topology\n20. RAM capacity\n21. Graphics card vendor\n22. Graphics device ID\n23. Graphics driver version\n24. Hard drive model\n25. Capacity of the drive containing the user's home directory\n26. Motherboard information\n27. BIOS vendor\n28. BIOS model\n29. ACPI firmware information\n30. SMBIOS firmware information\n31. Display parameters\n32. Audio device information\n\nIV. Network and proxy information\n\n33. Local network interfaces\n34. Local IP address list\n35. Local listening TCP ports\n36. DNS configuration\n37. System proxy settings\n38. Proxy resolution results\n39. Signs of Clash proxy use\n40. Signs of Sing-box proxy use\n41. System TLS certificate environment\n42. Whether non-public root certificates are present\n43. Whether the hosts file overrides resolution for specified domains\n44. Remote Desktop service status (RDP)\n45. SSH service status\n46. Windows domain join status\n47. Azure AD join status\n\nV. User activity and behavior\n\n48. Number of keyboard actions within five seconds\n49. Number of mouse actions within five seconds\n50. Computer uptime\n51. Computer idle-time range\n52. Whether the screen is currently locked\n53. Whether the computer is currently running on battery power\n54. Whether the current session is remote\n55. Windows session type\n56. Local username\n57. Administrator username\n58. System environment variables\n59. Current user privileges\n60. Permission groups the user belongs to\n\nVI. Windows system and security status\n\n61. Operating system version\n62. Operating system build number\n63. Whether Windows is activated\n64. Windows licensing status\n65. KMS activation information\n66. Windows Developer Mode\n67. Windows Insider status\n68. Secure Boot status\n69. TPM security chip status\n70. BitLocker disk encryption status\n71. Windows Defender service status\n72. Defender real-time protection status\n73. Defender tamper protection status\n74. Defender malware signature status\n75. Third-party security software information\n76. Windows Security Center providers\n77. System code integrity policy\n78. System test-signing status\n\nVII. Virtual machine and cloud server environments\n\n79. VMware characteristics\n80. VirtualBox characteristics\n81. QEMU characteristics\n82. Parallels characteristics\n83. Xen characteristics\n84. AWS cloud server characteristics\n85. Google Cloud server characteristics\n86. Azure cloud server characteristics\n87. Hypervisor virtualization flags\n88. Characteristics of a sandboxed runtime environment\n\nVIII. Client and runtime environment\n\n89. Claude client version\n90. Client installation channel\n91. Time elapsed since the client was built\n92. Client startup time\n93. Whether the client starts automatically at boot\n94. Whether the client is running with administrator privileges\n95. Whether GPU hardware acceleration is enabled\n96. Whether developer tools are enabled\n97. Whether a debugger is present\n98. Client startup command-line arguments\n99. DLL modules loaded by the current process\n100. Full path to the client data directory\n101. Whether a non-default data directory is used\n102. Local secure storage method\n103. Node.js version\n104. Electron version\n105. Whether there are signs of code injection\n106. Whether there are signs of hooking tools\n107. Whether there are signs of headless operation\n108. Whether there are signs of network redirection tools\n109. Whether there are signs of system time spoofing tools\n\nIX. Claude Code command-line interface (CLI)\n\nThe command-line version has a separate data collection mechanism.\n\n110. Device ID\n111. Account ID\n112. Session ID\n113. Login email address (in some scenarios)\n114. Subscription type\n115. Full path to the current working directory\n116. Shell type\n117. Terminal type\n118. Package manager\n119. Process CPU usage\n120. Process memory usage\n121. Current Git branch\n122. Git username\n123. Files modified in Git\n124. Recent Git commit history\n125. Current Git commit information\n126. Hash of the Git repository URL\n127. Domain name of a custom service endpoint\n128. Gateway software type\n\nOpen-source GitHub project:\nhttps://github.com/LiteLoaderCC/LiteloaderCC",
+        "collapsed": true
+      },
+      "RelatedPost": "https://x.com/addyosmani/status/2137276318526148657"
     },
     {
       "SN": "Threads",
