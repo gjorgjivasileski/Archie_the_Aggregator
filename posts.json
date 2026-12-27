@@ -2,6 +2,27 @@
   "posts": [
     {
       "SN": "Threads",
+      "postURL": "https://www.threads.com/@husseinnaji_/post/DhcZloAkbgD",
+      "category": "Satire",
+      "Date": "2026-12-27T07:33:02.042Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/aly.gg/post/3n5mx2nrxh22q",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-27T05:59:06.445Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
       "postURL": "https://www.threads.com/@writer.arnierose/post/DhcEBPsD8iE",
       "category": "Satire",
       "Date": "2026-12-27T04:24:33.969Z",
