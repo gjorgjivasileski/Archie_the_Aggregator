@@ -76,6 +76,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@baddieinbiz/post/Dhbe64iAOiq",
+      "category": "Satire",
+      "Date": "2026-12-26T23:00:23.197Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/creativstrm/status/2136937140831289464",
       "category": "Art",
@@ -146,6 +155,16 @@
         "Satire"
       ],
       "Date": "2026-12-26T15:56:32.026Z",
+      "Content": [
+        "Text"
+      ],
+      "RelatedPost": "https://x.com/mgrczyk/status/2136567667167309981"
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/sysxplore/status/2136841927005745267",
+      "category": "Satire",
+      "Date": "2026-12-26T15:09:50.658Z",
       "Content": [
         "Text"
       ]
