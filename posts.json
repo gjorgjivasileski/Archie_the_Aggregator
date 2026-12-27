@@ -1,6 +1,60 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mas.to/@zzt/117855236045189511",
+      "category": "IT",
+      "Date": "2026-12-26T23:36:26.724Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@_lextheceo/post/DhbSBgrjyxz",
+      "category": "Satire",
+      "Date": "2026-12-26T21:07:41.744Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@comics.and.cereal/post/DhbN8SboJgD",
+      "category": "Art",
+      "Date": "2026-12-26T20:32:01.808Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/davepl1968/status/2136915762849985017",
+      "category": "IT",
+      "Date": "2026-12-26T20:03:14.495Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/wendyxu.bsky.social/post/3n5lutdsnpk2a",
+      "category": "Art",
+      "Date": "2026-12-26T19:47:18.349Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@openai/post/Dha9m2hI3-L",
+      "category": "Satire",
+      "Date": "2026-12-26T18:09:17.595Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/sakana0147/status/2136730033486287011",
       "category": "Art",
