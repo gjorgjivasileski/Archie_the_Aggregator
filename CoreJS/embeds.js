@@ -64,7 +64,7 @@ export function parsePosts(data) {
         relatedPost: related && related.key !== post.key ? related : null,
         translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
           && typeof entry.Translation.from === 'string' && entry.Translation.from.trim()
-          ? { text: entry.Translation.text.trim(), from: entry.Translation.from.trim() } : null,
+          ? { text: entry.Translation.text.trim(), from: entry.Translation.from.trim(), collapsed: entry.Translation.collapsed === true } : null,
       });
     }
   }
@@ -182,8 +182,27 @@ export function createCard(post) {
     label.className = 'caption-translation-label';
     label.textContent = `Caption translated from ${post.translation.from}`;
     const text = document.createElement('p');
-    text.textContent = post.translation.text;
-    caption.append(label, text);
+    const translated = post.translation.text;
+    if (post.translation.collapsed && translated.length > 320) {
+      const paragraphBreak = translated.lastIndexOf('\n\n', 300);
+      const wordBreak = translated.lastIndexOf(' ', 300);
+      const cutoff = paragraphBreak >= 100 ? paragraphBreak : wordBreak > 0 ? wordBreak : 300;
+      text.textContent = translated.slice(0, cutoff).trimEnd();
+      const disclosure = document.createElement('details');
+      disclosure.className = 'translation-disclosure';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Show more';
+      const remainder = document.createElement('p');
+      remainder.textContent = translated.slice(cutoff).trimStart();
+      disclosure.append(summary, remainder);
+      disclosure.addEventListener('toggle', () => {
+        summary.textContent = disclosure.open ? 'Show less' : 'Show more';
+      });
+      caption.append(label, text, disclosure);
+    } else {
+      text.textContent = translated;
+      caption.append(label, text);
+    }
     surface.append(caption);
   }
   if (post.relatedPost) {

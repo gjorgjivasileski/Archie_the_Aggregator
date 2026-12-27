@@ -316,6 +316,8 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 }
 .caption-translation-label { display: block; color: #b4c9d9; font-size: .75rem; }
 .caption-translation p { margin: .25rem 0 0; white-space: pre-line; }
+.translation-disclosure > summary { margin-top: .5rem; color: #b4c9d9; cursor: pointer; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+.translation-disclosure > p { margin-top: .5rem; }
 .related-post { padding: 0; border: 0; }
 .related-post > .caption-translation-label { padding: .5rem .75rem; }
 .original-link { font-size: .8rem; text-underline-offset: .25em; }
