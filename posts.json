@@ -1,6 +1,63 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/ultraluther.bsky.social/post/3n5nws5htjk2o",
+      "category": "Art",
+      "Date": "2026-12-27T15:27:02.442Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@taylin.simmonds/post/DhdHmKHkSdV",
+      "category": "Satire",
+      "Date": "2026-12-27T14:15:03.656Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://ecoevo.social/@danmccullough/117858512899114111",
+      "category": "Art",
+      "Date": "2026-12-27T13:29:47.547Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://toad.social/@Michigander/117858261549482693",
+      "category": "Art",
+      "Date": "2026-12-27T12:25:52.256Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/gitghxst/status/2137156577882677603",
+      "category": "Satire",
+      "Date": "2026-12-27T12:00:09.273Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/demigirlboss.win/post/3n5n4ufkw4c26",
+      "category": [
+        "Satire",
+        "IT"
+      ],
+      "Date": "2026-12-27T07:42:58.944Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@husseinnaji_/post/DhcZloAkbgD",
       "category": "Satire",
@@ -28,6 +85,24 @@
       "Date": "2026-12-27T04:24:33.969Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/distributedkv/status/2137031111444459931",
+      "category": "Satire",
+      "Date": "2026-12-27T03:41:35.743Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nam5l/post/Dhb7_ApFAxX",
+      "category": "Art",
+      "Date": "2026-12-27T03:14:21.355Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -143,6 +218,15 @@
       "postURL": "https://www.threads.com/@openai/post/Dha9m2hI3-L",
       "category": "Satire",
       "Date": "2026-12-26T18:09:17.595Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/TKerouac76/status/2136877831497949551",
+      "category": "Art",
+      "Date": "2026-12-26T17:32:30.956Z",
       "Content": [
         "Image"
       ]
