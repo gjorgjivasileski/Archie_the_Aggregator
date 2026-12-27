@@ -59,6 +59,7 @@ export function parsePosts(data) {
         contentTypes,
         fullImage: ['x', 'bluesky'].includes(post.network) && contentTypes.includes('image'),
         note: typeof entry.Note === 'string' ? entry.Note.trim() : '',
+        explanation: typeof entry.Explanation === 'string' ? entry.Explanation.trim() : '',
         darkTheme: post.network === 'x' && entry.Theme === 'dark',
         relatedPost: related && related.key !== post.key ? related : null,
         translation: typeof entry.Translation?.text === 'string' && entry.Translation.text.trim()
@@ -161,6 +162,18 @@ export function createCard(post) {
     surface.append(note);
   }
   surface.append(primary.element);
+  if (post.explanation) {
+    const explanation = document.createElement('div');
+    explanation.className = 'caption-translation';
+    explanation.setAttribute('role', 'note');
+    const label = document.createElement('span');
+    label.className = 'caption-translation-label';
+    label.textContent = 'Explanation';
+    const text = document.createElement('p');
+    text.textContent = post.explanation;
+    explanation.append(label, text);
+    surface.append(explanation);
+  }
   if (post.translation) {
     const caption = document.createElement('div');
     caption.className = 'caption-translation';
