@@ -1,12 +1,48 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@ye/post/DhdhhVnCW5y",
+      "category": "Art",
+      "Date": "2026-12-27T18:01:35.655Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://chaos.social/@gsuberland/117859245722799204",
+      "category": "Satire",
+      "Date": "2026-12-27T16:36:09.549Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/_dirtyiron_/status/2137215141913800764",
+      "category": "Art",
+      "Date": "2026-12-27T15:52:52.026Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/ultraluther.bsky.social/post/3n5nws5htjk2o",
       "category": "Art",
       "Date": "2026-12-27T15:27:02.442Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@herbrightself/post/DhdMx67kd7g",
+      "category": "Satire",
+      "Date": "2026-12-27T15:00:21.456Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -19,12 +55,39 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/FrejaSmiles/status/2137181629160313045",
+      "category": "Art",
+      "Date": "2026-12-27T13:39:41.963Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://ecoevo.social/@danmccullough/117858512899114111",
       "category": "Art",
       "Date": "2026-12-27T13:29:47.547Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@paco/117858510521383428",
+      "category": "IT",
+      "Date": "2026-12-27T13:29:11.266Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@fesshole/117858494453771375",
+      "category": "Satire",
+      "Date": "2026-12-27T13:25:06.093Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -55,12 +118,30 @@
       ]
     },
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/okami.mom/post/3n5nb3447bk2z",
+      "category": "Satire",
+      "Date": "2026-12-27T08:58:18.742Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/theCaspiansea/status/2137110271080669421",
       "category": "IT",
       "Date": "2026-12-27T08:56:08.871Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/orbitremorse/status/2137108528938791185",
+      "category": "Satire",
+      "Date": "2026-12-27T08:49:13.512Z",
+      "Content": [
+        "Text"
       ]
     },
     {
