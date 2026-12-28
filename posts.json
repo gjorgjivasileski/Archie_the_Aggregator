@@ -1,12 +1,30 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sundogplanets/117864390977931048",
+      "category": "Satire",
+      "Date": "2026-12-28T14:24:39.912Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/IntCyberDigest/status/2137552650111754394",
       "category": "IT",
       "Date": "2026-12-28T14:14:00.251Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://masto.ai/@stavvers/117863951818139685",
+      "category": "Satire",
+      "Date": "2026-12-28T12:32:58.865Z",
+      "Content": [
+        "Text"
       ]
     },
     {
