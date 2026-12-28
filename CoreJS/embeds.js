@@ -145,6 +145,45 @@ function createEmbed(post) {
   };
 }
 
+// Support a deliberately small subset of Markdown in explanations. Never parse HTML.
+function appendExplanationText(target, value) {
+  const tokens = /\[([^\]\r\n]+)\]\(([^()\s]+)\)|\*\*([^*\r\n]+)\*\*/g;
+  let offset = 0;
+  for (const match of value.matchAll(tokens)) {
+    target.append(document.createTextNode(value.slice(offset, match.index)));
+    if (match[3] !== undefined) {
+      const strong = document.createElement('strong');
+      strong.textContent = match[3];
+      target.append(strong);
+    } else {
+      let url;
+      try {
+        url = new URL(match[2]);
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) url = null;
+      } catch { url = null; }
+      if (!url) {
+        target.append(document.createTextNode(match[0]));
+      } else {
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const bold = match[1].match(/^\*\*([^*]+)\*\*$/);
+        if (bold) {
+          const strong = document.createElement('strong');
+          strong.textContent = bold[1];
+          link.append(strong);
+        } else {
+          link.textContent = match[1];
+        }
+        target.append(link);
+      }
+    }
+    offset = match.index + match[0].length;
+  }
+  target.append(document.createTextNode(value.slice(offset)));
+}
+
 export function createCard(post) {
   const element = document.createElement('li');
   element.className = 'post-card';
@@ -170,7 +209,7 @@ export function createCard(post) {
     label.className = 'caption-translation-label';
     label.textContent = 'Explanation';
     const text = document.createElement('p');
-    text.textContent = post.explanation;
+    appendExplanationText(text, post.explanation);
     explanation.append(label, text);
     surface.append(explanation);
   }
