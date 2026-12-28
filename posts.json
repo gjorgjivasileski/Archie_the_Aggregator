@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAYXM9C0772HSZM6BV7V8SVB",
+      "category": "Space",
+      "Date": "2026-12-28T18:12:00.000Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@marceldeneuve/post/Dhf7OXpilEx",
       "category": "Art",
