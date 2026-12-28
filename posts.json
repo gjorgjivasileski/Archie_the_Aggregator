@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@sixers/post/Dhfyx18DFz2",
+      "category": "Sport",
+      "Date": "2026-12-28T15:10:52.625Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@Edent/117864458561900689",
       "category": "IT",
