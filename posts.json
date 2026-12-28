@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.online/@streetartutopia/117865756414801042",
+      "category": "Art",
+      "Date": "2026-12-28T20:11:54.825Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nasa/post/DhgKO2SJcyi",
       "category": "Space",
