@@ -1,12 +1,48 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@threads/post/Dhf5VXIpXew",
+      "category": "Satire",
+      "Date": "2026-12-28T16:08:09.322Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@sixers/post/Dhfyx18DFz2",
+      "category": "Sport",
+      "Date": "2026-12-28T15:10:52.625Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@disclosureorg/post/DhfydDOITin",
+      "category": "Art",
+      "Date": "2026-12-28T15:08:02.293Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@Edent/117864458561900689",
       "category": "IT",
       "Date": "2026-12-28T14:41:51.161Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@g_art_space/post/DhfvBZRmiQM",
+      "category": "Art",
+      "Date": "2026-12-28T14:38:02.876Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -28,12 +64,30 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/_yacinegti_/status/2137529096833794475",
+      "category": "Satire",
+      "Date": "2026-12-28T12:40:24.712Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://masto.ai/@stavvers/117863951818139685",
       "category": "Satire",
       "Date": "2026-12-28T12:32:58.865Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@Rachelburch/117863569587313248",
+      "category": "Art",
+      "Date": "2026-12-28T10:55:46.487Z",
+      "Content": [
+        "Image"
       ]
     },
     {
