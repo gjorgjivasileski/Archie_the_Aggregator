@@ -233,7 +233,7 @@ async function init() {
     showNextBatch();
     updateFeedStatus();
   } catch {
-    message.textContent = 'The post list couldn’t load. Check that posts.json is next to index.html and contains valid post data, then reload the page.';
+    message.textContent = 'The post list couldn’t load. Try refreshing the page, or force a refresh (Ctrl+F5 on Windows/Linux, Cmd+Shift+R on Mac). If the problem persists, check that posts.json is next to index.html and contains valid post data.';
   } finally {
     feed.setAttribute('aria-busy', 'false');
   }
