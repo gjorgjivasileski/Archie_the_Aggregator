@@ -1,5 +1,5 @@
 import { CATEGORIES, NETWORKS, CONTENT_TYPES, FILTER_STORAGE_KEY, readFilters, saveFilters, filterPosts } from '../CoreJS/filters.js?v=multi-category-20261218';
-import { parsePosts } from '../CoreJS/embeds.js?v=translation-disclosure-20261227';
+import { parsePosts } from '../CoreJS/embeds.js?v=explanation-format-20261228';
 
 const buttons = [...document.querySelectorAll('[data-filter-group]')];
 const dateButtons = [...document.querySelectorAll('[data-date-range]')];
