@@ -2,6 +2,34 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/lukOlejnik/status/2137454399236489430",
+      "category": "IT",
+      "Date": "2026-12-28T07:43:35.417Z",
+      "Content": [
+        "Link"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/raunakxc/status/2137401910768582776",
+      "category": "Satire",
+      "Date": "2026-12-28T04:15:01.191Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/andymasley.bsky.social/post/3n5p6h2knus2k",
+      "category": "Satire",
+      "Date": "2026-12-28T03:16:37.949Z",
+      "Content": [
+        "Text"
+      ],
+      "RelatedPost": "https://bsky.app/profile/znep.com/post/3n5pasnkfq22x"
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/piotrbinkowski/status/2137321234178142356",
       "category": "Art",
       "Date": "2026-12-27T22:54:26.393Z",
