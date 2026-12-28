@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/intcyberdigest/status/2137613401949868501",
+      "category": "IT",
+      "Date": "2026-12-28T18:15:24.618Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/clutchpoints.bsky.social/post/3n5qqnkqxzc25",
       "category": "Sport",
