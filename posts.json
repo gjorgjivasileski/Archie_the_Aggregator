@@ -10,6 +10,24 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/piotrbinkowski/status/2137637564794233063",
+      "category": "Art",
+      "Date": "2026-12-28T19:51:25.489Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/jawestenberg/status/2137631791347597783",
+      "category": "Satire",
+      "Date": "2026-12-28T19:28:28.992Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nasa/post/DhgKO2SJcyi",
       "category": "Space",
@@ -45,6 +63,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/culturecrave.co/post/3n5qod4tmz226",
+      "category": "Satire",
+      "Date": "2026-12-28T17:33:27.056Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -99,6 +126,15 @@
       "Date": "2026-12-28T14:38:02.876Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/Polymarket/status/2137557725118689666",
+      "category": "Satire",
+      "Date": "2026-12-28T14:34:10.227Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -200,6 +236,15 @@
         "Text"
       ],
       "RelatedPost": "https://bsky.app/profile/znep.com/post/3n5pasnkfq22x"
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/mas-bandwidth.bsky.social/post/3n5p33yt2sc2z",
+      "category": "Satire",
+      "Date": "2026-12-28T02:16:45.650Z",
+      "Content": [
+        "Image"
+      ]
     },
     {
       "SN": "X",
