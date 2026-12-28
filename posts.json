@@ -1,6 +1,51 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@Edent/117864458561900689",
+      "category": "IT",
+      "Date": "2026-12-28T14:41:51.161Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@sundogplanets/117864390977931048",
+      "category": "Satire",
+      "Date": "2026-12-28T14:24:39.912Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/IntCyberDigest/status/2137552650111754394",
+      "category": "IT",
+      "Date": "2026-12-28T14:14:00.251Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://masto.ai/@stavvers/117863951818139685",
+      "category": "Satire",
+      "Date": "2026-12-28T12:32:58.865Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@herbrightself/post/DhfIWUdkY3N",
+      "category": "Satire",
+      "Date": "2026-12-28T09:00:07.060Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/lukOlejnik/status/2137454399236489430",
       "category": "IT",
@@ -107,6 +152,15 @@
       "Date": "2026-12-27T17:23:40.725Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@anniemhuber/post/DhdcZHBmNIQ",
+      "category": "Satire",
+      "Date": "2026-12-27T17:16:46.812Z",
+      "Content": [
+        "Text"
       ]
     },
     {
