@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/xkcd.com/post/3n5r5nncnlc24",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-28T22:07:33.242Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.online/@streetartutopia/117865756414801042",
       "category": "Art",
@@ -111,6 +123,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@digitalwealthmate/post/DhfwcHqkvXF",
+      "category": "Satire",
+      "Date": "2026-12-28T14:50:26.094Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@Edent/117864458561900689",
       "category": "IT",
@@ -178,6 +199,15 @@
       "postURL": "https://masto.ai/@stavvers/117863951818139685",
       "category": "Satire",
       "Date": "2026-12-28T12:32:58.865Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/theohbui/status/2137503241705505236",
+      "category": "Satire",
+      "Date": "2026-12-28T10:57:40.369Z",
       "Content": [
         "Text"
       ]
