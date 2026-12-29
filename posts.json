@@ -2,12 +2,32 @@
   "posts": [
     {
       "SN": "X",
+      "postURL": "https://x.com/espn/status/2137978807046836459",
+      "category": "Sport",
+      "Date": "2026-12-29T18:27:23.982Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/intcyberdigest/status/2137960336473092134",
       "category": "IT",
       "Date": "2026-12-29T17:14:00.254Z",
       "Content": [
         "Image"
       ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nasa/post/Dhifk9VnhD4",
+      "category": "Space",
+      "Date": "2026-12-29T16:20:48.900Z",
+      "Content": [
+        "Video",
+        "Link"
+      ],
+      "RelatedPost": "https://www.threads.com/@nasa/post/Dhif6XSHtAO"
     },
     {
       "SN": "X",
