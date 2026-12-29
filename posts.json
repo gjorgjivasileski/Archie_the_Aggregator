@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/makinbacon21/status/2137684751716614611",
+      "category": [
+        "IT",
+        "Satire"
+      ],
+      "Date": "2026-12-28T22:58:55.728Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/xkcd.com/post/3n5r5nncnlc24",
       "category": [
