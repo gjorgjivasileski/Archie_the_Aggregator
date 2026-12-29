@@ -10,6 +10,15 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://wandering.shop/@realtegan/117870898460813147",
+      "category": "Satire",
+      "Date": "2026-12-29T17:59:36.220Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/intcyberdigest/status/2137960336473092134",
       "category": "IT",
@@ -20,14 +29,22 @@
     },
     {
       "SN": "Threads",
-      "postURL": "https://www.threads.com/@nasa/post/Dhifk9VnhD4",
+      "postURL": "https://www.threads.com/@nasa/post/Dhif6XSHtAO",
       "category": "Space",
-      "Date": "2026-12-29T16:20:48.900Z",
+      "Date": "2026-12-29T16:23:44.253Z",
       "Content": [
         "Video",
         "Link"
-      ],
-      "RelatedPost": "https://www.threads.com/@nasa/post/Dhif6XSHtAO"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/yallchemist.bsky.social/post/3n5syzwuey225",
+      "category": "Satire",
+      "Date": "2026-12-29T15:50:32.943Z",
+      "Content": [
+        "Image"
+      ]
     },
     {
       "SN": "X",
