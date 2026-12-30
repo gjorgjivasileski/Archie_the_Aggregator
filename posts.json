@@ -1,12 +1,39 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/mikemaihack/status/2138322982133248435",
+      "category": "Art",
+      "Date": "2026-12-30T17:15:01.717Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nasa/post/DhlJaDvHnwu",
+      "category": "Space",
+      "Date": "2026-12-30T17:04:48.567Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@marceldeneuve/post/DhlEY7Cirqm",
       "category": "Art",
       "Date": "2026-12-30T16:20:57.822Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://anarres.family/@theartlav/117875731107571311",
+      "category": "Satire",
+      "Date": "2026-12-30T14:28:36.558Z",
+      "Content": [
+        "Text"
       ]
     },
     {
