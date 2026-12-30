@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/willing-and-abel.bsky.social/post/3n5usayufst2s",
+      "category": "Satire",
+      "Date": "2026-12-30T08:54:32.541Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@ekis/117873933906056969",
+      "category": "Satire",
+      "Date": "2026-12-30T06:51:33.439Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/yunta_tsai/status/2138164747531104647",
       "category": "Satire",
