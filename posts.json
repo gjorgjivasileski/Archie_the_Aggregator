@@ -1,12 +1,40 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@marceldeneuve/post/DhlEY7Cirqm",
+      "category": "Art",
+      "Date": "2026-12-30T16:20:57.822Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/antoniosarosi/status/2138279374445015444",
+      "category": "Satire",
+      "Date": "2026-12-30T14:21:44.834Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/willing-and-abel.bsky.social/post/3n5usayufst2s",
       "category": "Satire",
       "Date": "2026-12-30T08:54:32.541Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@csilverman/117874392670603894",
+      "category": "Art",
+      "Date": "2026-12-30T08:48:13.631Z",
+      "Content": [
+        "Image",
+        "Link"
       ]
     },
     {
@@ -37,6 +65,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@joysonism/post/DhjgkcFmTmm",
+      "category": "Sport",
+      "Date": "2026-12-30T01:48:43.364Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/brithdaykid/status/2138085870683197543",
       "category": "Art",
@@ -55,6 +92,27 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@_lextheceo/post/DhjWQAODzRL",
+      "category": [
+        "Art",
+        "Satire"
+      ],
+      "Date": "2026-12-30T00:18:33.077Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@herbrightself/post/DhjNUVRkUs9",
+      "category": "Satire",
+      "Date": "2026-12-29T23:00:29.948Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/Zuunniii/status/2137982464488247672",
       "category": "Art",
@@ -68,6 +126,15 @@
       "postURL": "https://x.com/espn/status/2137978807046836459",
       "category": "Sport",
       "Date": "2026-12-29T18:27:23.982Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@jad_fenergi/post/DhisoQcgVvs",
+      "category": "Art",
+      "Date": "2026-12-29T18:14:51.666Z",
       "Content": [
         "Image"
       ]
