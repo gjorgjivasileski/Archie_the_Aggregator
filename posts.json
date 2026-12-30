@@ -1,6 +1,24 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/travisbaldree.bsky.social/post/3n5u4muuots25",
+      "category": "Art",
+      "Date": "2026-12-30T02:27:43.243Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/thephysicsmemes/status/2138077667735810108",
+      "category": "Satire",
+      "Date": "2026-12-30T01:00:14.207Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/Zuunniii/status/2137982464488247672",
       "category": "Art",
@@ -7334,6 +7352,15 @@
       "Date": "2026-12-17T03:04:06.240Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mas.to/@zzt/117799312552427422",
+      "category": "IT",
+      "Date": "2026-12-17T02:34:21.944Z",
+      "Content": [
+        "Text"
       ]
     },
     {
