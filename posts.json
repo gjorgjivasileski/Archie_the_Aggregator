@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/antoniosarosi/status/2138279374445015444",
+      "category": "Satire",
+      "Date": "2026-12-30T14:21:44.834Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/willing-and-abel.bsky.social/post/3n5usayufst2s",
       "category": "Satire",
