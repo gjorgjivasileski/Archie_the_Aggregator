@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "X",
+      "postURL": "https://x.com/BreakTheCurse7/status/2138771934707863994",
+      "category": "Art",
+      "Date": "2026-12-31T22:59:00.352Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/theycantalk.bsky.social/post/3n5ygccxfqc2u",
       "category": "Satire",
@@ -46,6 +55,15 @@
       "Date": "2026-12-31T18:03:44.401Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@Migueldeicaza/117881811270174709",
+      "category": "Satire",
+      "Date": "2026-12-31T16:14:52.477Z",
+      "Content": [
+        "Text"
       ]
     },
     {
