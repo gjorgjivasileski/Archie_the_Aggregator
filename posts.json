@@ -38,11 +38,38 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://cosocial.ca/@mhoye/117880177257884691",
+      "category": "Satire",
+      "Date": "2026-12-31T09:19:19.427Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@buster/post/DhmvsWeGPZ0",
+      "category": "Sport",
+      "Date": "2026-12-31T07:58:35.797Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.social/@augieray/117878912200544779",
       "category": "Satire",
       "Date": "2026-12-31T03:57:36.185Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@kateshi.music/post/DhmN3SmFQu6",
+      "category": "Art",
+      "Date": "2026-12-31T03:02:59.621Z",
+      "Content": [
+        "Video"
       ]
     },
     {
@@ -79,6 +106,15 @@
       "Date": "2026-12-30T20:24:22.194Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@carnage4life/post/DhlP3PpmJ_W",
+      "category": "Satire",
+      "Date": "2026-12-30T18:01:13.388Z",
+      "Content": [
+        "Video"
       ]
     },
     {
