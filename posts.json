@@ -2,6 +2,54 @@
   "posts": [
     {
       "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/theycantalk.bsky.social/post/3n5ygccxfqc2u",
+      "category": "Satire",
+      "Date": "2026-12-31T19:31:07.943Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/astro_anil/status/2138709723377492305",
+      "category": [
+        "Satire",
+        "Space"
+      ],
+      "Date": "2026-12-31T18:51:48.015Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@raminnasibov/post/Dhn5cfhoW2W",
+      "category": "Satire",
+      "Date": "2026-12-31T18:43:03.196Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mstdn.social/@grickle/117882257622164848",
+      "category": "Satire",
+      "Date": "2026-12-31T18:08:23.269Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/Y2John84/status/2138697628623810995",
+      "category": "Satire",
+      "Date": "2026-12-31T18:03:44.401Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/astrra.space/post/3n5xtpq6yhk2z",
       "category": "IT",
       "Date": "2026-12-31T13:58:35.450Z",
@@ -252,6 +300,15 @@
       "Content": [
         "Image",
         "Link"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n5upztbiv22x",
+      "category": "Satire",
+      "Date": "2026-12-30T08:14:41.645Z",
+      "Content": [
+        "Image"
       ]
     },
     {
