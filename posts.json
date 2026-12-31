@@ -1,12 +1,66 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://icelandphotos.co.uk/@mo/117880192178283396",
+      "category": "Art",
+      "Date": "2026-12-31T09:23:07.095Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@augieray/117878912200544779",
+      "category": "Satire",
+      "Date": "2026-12-31T03:57:36.185Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/craigweiss/status/2138425098185154892",
+      "category": "Satire",
+      "Date": "2026-12-31T00:00:48.081Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@cyb3rmaddy/post/Dhlo6zlH2KA",
+      "category": "Satire",
+      "Date": "2026-12-30T21:40:09.763Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/CodeWithTamara/status/2138370631427031227",
+      "category": "Satire",
+      "Date": "2026-12-30T20:24:22.194Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/mikemaihack/status/2138322982133248435",
       "category": "Art",
       "Date": "2026-12-30T17:15:01.717Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/dame.is/post/3n5vnxoscyk2c",
+      "category": "Satire",
+      "Date": "2026-12-30T17:10:20.963Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -41,6 +95,24 @@
       "postURL": "https://x.com/antoniosarosi/status/2138279374445015444",
       "category": "Satire",
       "Date": "2026-12-30T14:21:44.834Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@_rob.u/post/Dhk1rOOkXuF",
+      "category": "Satire",
+      "Date": "2026-12-30T14:12:23.414Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/titsay.bsky.social/post/3n5vdac24o22w",
+      "category": "Art",
+      "Date": "2026-12-30T13:58:42.952Z",
       "Content": [
         "Image"
       ]
