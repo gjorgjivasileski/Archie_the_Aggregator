@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/astrra.space/post/3n5xtpq6yhk2z",
+      "category": "IT",
+      "Date": "2026-12-31T13:58:35.450Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/twonks.bsky.social/post/3n5xt5vytj22z",
+      "category": "Art",
+      "Date": "2026-12-31T13:48:40.240Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/tolkienart99/status/2138595288206229631",
+      "category": "Art",
+      "Date": "2026-12-31T11:17:04.544Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://icelandphotos.co.uk/@mo/117880192178283396",
       "category": "Art",
@@ -52,6 +79,15 @@
       "Date": "2026-12-30T20:24:22.194Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@nba/post/DhlMU_Zjx5f",
+      "category": "Sport",
+      "Date": "2026-12-30T17:30:19.916Z",
+      "Content": [
+        "Video"
       ]
     },
     {
