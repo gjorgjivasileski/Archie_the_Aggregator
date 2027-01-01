@@ -915,6 +915,16 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAZ1250109W0SZ04ESM4PY2V",
+      "category": "Space",
+      "Date": "2026-12-28T19:12:00.001Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "Threads",
       "postURL": "https://www.threads.com/@nasa/post/DhgKO2SJcyi",
       "category": "Space",
