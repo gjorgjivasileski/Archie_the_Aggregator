@@ -1,10 +1,100 @@
 {
   "posts": [
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@all0fus/post/DhqJ83VgE-f",
+      "category": "Satire",
+      "Date": "2027-01-01T15:45:45.860Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/gordon.bsky.social/post/3n62ikr7kl223",
+      "category": "Art",
+      "Date": "2027-01-01T15:16:59.054Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/cesnaki/status/2139016291302453492",
+      "category": "Art",
+      "Date": "2027-01-01T15:09:59.504Z",
+      "Content": [
+        "Video"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@gritcultgram/post/DhqE1PgG8fW",
+      "category": "Satire",
+      "Date": "2027-01-01T15:01:01.977Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/NASA/status/2139006228885917746",
       "category": "Space",
       "Date": "2027-01-01T14:30:00.437Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/MrGeorge_Paine/status/2138998880444526996",
+      "category": "Art",
+      "Date": "2027-01-01T14:00:48.432Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/andr3jh/status/2138997616209764855",
+      "category": "Satire",
+      "Date": "2027-01-01T13:55:47.015Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@roberta.vommaro/post/Dhp15-6FjfD",
+      "category": "Satire",
+      "Date": "2027-01-01T12:50:36.493Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/tetsuoai/status/2138978136046105071",
+      "category": "Art",
+      "Date": "2027-01-01T12:38:22.582Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/tolkienart99/status/2138977203480399964",
+      "category": "Art",
+      "Date": "2027-01-01T12:34:40.241Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/fraveris/status/2138968063332553029",
+      "category": "Art",
+      "Date": "2027-01-01T11:58:21.060Z",
       "Content": [
         "Image"
       ]
@@ -25,6 +115,55 @@
       "Date": "2027-01-01T10:16:58.141Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/ehemijamk/status/2138912192812527709",
+      "category": "Satire",
+      "Date": "2027-01-01T08:16:20.490Z",
+      "Content": [
+        "Image"
+      ],
+      "Translation": {
+        "from": "Macedonian",
+        "text": "Wishing you good health, happiness, joy and plenty of positive thoughts in 2027! ❤️\nAnd if any problems do arise, may their concentrations be below the limit of detection!\nHappy New Year 2027!"
+      }
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@thefitpapichulo/post/DhpI7rykVkx",
+      "category": "Satire",
+      "Date": "2027-01-01T06:17:37.470Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://ecoevo.social/@benlockwood/117884956608046844",
+      "category": "IT",
+      "Date": "2027-01-01T05:34:46.524Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://mastodon.social/@donni/117884633748802726",
+      "category": "Satire",
+      "Date": "2027-01-01T04:12:40.083Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/vincentfanx/status/2138844209297924362",
+      "category": "Satire",
+      "Date": "2027-01-01T03:46:11.957Z",
+      "Content": [
+        "Text"
       ]
     },
     {
@@ -73,6 +212,24 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@edward.spaghedward/post/Dhof--7GCb8",
+      "category": "Satire",
+      "Date": "2027-01-01T00:19:48.687Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@kayla_gao7/post/DhoefW_IP4H",
+      "category": "Sport",
+      "Date": "2027-01-01T00:06:45.335Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/BreakTheCurse7/status/2138771934707863994",
       "category": "Art",
@@ -97,6 +254,15 @@
       "Date": "2026-12-31T21:24:52.586Z",
       "Content": [
         "Video"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/ultrnoob/status/2138741329136169463",
+      "category": "Art",
+      "Date": "2026-12-31T20:57:23.415Z",
+      "Content": [
+        "Image"
       ]
     },
     {
@@ -172,6 +338,15 @@
       "Date": "2026-12-31T15:14:48.839Z",
       "Content": [
         "Image"
+      ]
+    },
+    {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/renice.bsky.social/post/3n5xwx6lick26",
+      "category": "Satire",
+      "Date": "2026-12-31T14:52:34.350Z",
+      "Content": [
+        "Text"
       ]
     },
     {
