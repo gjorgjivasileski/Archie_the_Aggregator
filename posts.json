@@ -19,6 +19,15 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/dhh/status/2139020344216387764",
+      "category": "Satire",
+      "Date": "2027-01-01T15:26:05.794Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/gordon.bsky.social/post/3n62ikr7kl223",
       "category": "Art",
@@ -2295,6 +2304,16 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAP7HBR0DA9DA6F8019M08FN",
+      "category": "Space",
+      "Date": "2026-12-25T09:12:00.000Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/NekoMichiUBC/status/2136373273822658957",
       "category": "Satire",
@@ -3049,6 +3068,16 @@
       "Date": "2026-12-24T06:07:06.676Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAK7D6837GY8SFJEZ25V2TTN",
+      "category": "Space",
+      "Date": "2026-12-24T05:12:00.003Z",
+      "Content": [
+        "Image",
+        "Link"
       ]
     },
     {
@@ -3879,6 +3908,16 @@
       "Date": "2026-12-22T19:29:43.614Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAFJNV0087D6THC85T5KPH63",
+      "category": "Space",
+      "Date": "2026-12-22T19:12:00.000Z",
+      "Content": [
+        "Video",
+        "Link"
       ]
     },
     {
