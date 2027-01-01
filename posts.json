@@ -1,6 +1,33 @@
 {
   "posts": [
     {
+      "SN": "Bluesky",
+      "postURL": "https://bsky.app/profile/nemounruhe.bsky.social/post/3n63acp6bfc2e",
+      "category": "Sport",
+      "Date": "2027-01-01T22:21:57.351Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/jposhaughnessy/status/2139111141930315971",
+      "category": "Satire",
+      "Date": "2027-01-01T21:26:53.656Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@ryanc/117888618669624312",
+      "category": "Satire",
+      "Date": "2027-01-01T21:06:05.149Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/Iwillrug_u/status/2139101371739811896",
       "category": "Art",
@@ -14,6 +41,15 @@
       "postURL": "https://www.threads.com/@wongmjane/post/DhqqVcvGIr4",
       "category": "Satire",
       "Date": "2027-01-01T20:28:44.471Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/elonmusk/status/2139087627894603983",
+      "category": "Satire",
+      "Date": "2027-01-01T19:53:27.473Z",
       "Content": [
         "Image"
       ]
@@ -71,6 +107,15 @@
       "Date": "2027-01-01T17:56:35.446Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/dexlua/status/2139056072488886386",
+      "category": "Art",
+      "Date": "2027-01-01T17:48:04.078Z",
+      "Content": [
+        "Video"
       ]
     },
     {
