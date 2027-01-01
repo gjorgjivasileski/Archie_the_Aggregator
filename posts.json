@@ -2295,6 +2295,16 @@
       ]
     },
     {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAP7HBR0DA9DA6F8019M08FN",
+      "category": "Space",
+      "Date": "2026-12-25T09:12:00.000Z",
+      "Content": [
+        "Image",
+        "Link"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/NekoMichiUBC/status/2136373273822658957",
       "category": "Satire",
@@ -3049,6 +3059,16 @@
       "Date": "2026-12-24T06:07:06.676Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAK7D6837GY8SFJEZ25V2TTN",
+      "category": "Space",
+      "Date": "2026-12-24T05:12:00.003Z",
+      "Content": [
+        "Image",
+        "Link"
       ]
     },
     {
