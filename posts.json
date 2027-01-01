@@ -128,6 +128,19 @@
     },
     {
       "SN": "X",
+      "postURL": "https://x.com/MONO1bit/status/2138928941826298005",
+      "category": "Art",
+      "Date": "2027-01-01T09:22:53.766Z",
+      "Content": [
+        "Video"
+      ],
+      "Translation": {
+        "from": "Japanese",
+        "text": "A weathered sword"
+      }
+    },
+    {
+      "SN": "X",
       "postURL": "https://x.com/ehemijamk/status/2138912192812527709",
       "category": "Satire",
       "Date": "2027-01-01T08:16:20.490Z",
@@ -212,6 +225,15 @@
       ]
     },
     {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@workplacementalhealthresources/post/DhojIaQluHM",
+      "category": "Satire",
+      "Date": "2027-01-01T00:47:18.778Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "Mastodon",
       "postURL": "https://mastodon.social/@bagder/117883718844007173",
       "category": "Satire",
@@ -234,6 +256,15 @@
       "postURL": "https://www.threads.com/@kayla_gao7/post/DhoefW_IP4H",
       "category": "Sport",
       "Date": "2027-01-01T00:06:45.335Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "X",
+      "postURL": "https://x.com/kznsq/status/2138787834731331660",
+      "category": "Art",
+      "Date": "2027-01-01T00:02:11.213Z",
       "Content": [
         "Image"
       ]
@@ -275,10 +306,28 @@
       ]
     },
     {
+      "SN": "X",
+      "postURL": "https://x.com/uhd2020/status/2138737267027906795",
+      "category": "Space",
+      "Date": "2026-12-31T20:41:14.933Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
       "SN": "Bluesky",
       "postURL": "https://bsky.app/profile/theycantalk.bsky.social/post/3n5ygccxfqc2u",
       "category": "Satire",
       "Date": "2026-12-31T19:31:07.943Z",
+      "Content": [
+        "Image"
+      ]
+    },
+    {
+      "SN": "Threads",
+      "postURL": "https://www.threads.com/@kiuzyx/post/Dhn9CICmOJU",
+      "category": "Art",
+      "Date": "2026-12-31T19:14:24.350Z",
       "Content": [
         "Image"
       ]
@@ -863,6 +912,16 @@
       "Date": "2026-12-28T19:28:28.992Z",
       "Content": [
         "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
+      "postURL": "https://reentry.codl.fr/@apod/statuses/01MAZ1250109W0SZ04ESM4PY2V",
+      "category": "Space",
+      "Date": "2026-12-28T19:12:00.001Z",
+      "Content": [
+        "Image",
+        "Link"
       ]
     },
     {
