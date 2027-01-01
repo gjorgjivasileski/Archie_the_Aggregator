@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "SN": "Mastodon",
+      "postURL": "https://infosec.exchange/@ryanc/117888618669624312",
+      "category": "Satire",
+      "Date": "2027-01-01T21:06:05.149Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
       "SN": "X",
       "postURL": "https://x.com/Iwillrug_u/status/2139101371739811896",
       "category": "Art",
