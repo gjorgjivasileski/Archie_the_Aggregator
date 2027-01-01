@@ -228,6 +228,8 @@ a:focus-visible { outline: 2px solid #91d4ff; outline-offset: 5px; }
 }
 .bluesky-photo-card .x-mark svg { fill: none; stroke: var(--x-accent); }
 .bluesky-photo-card .x-discussion { margin-top: .5rem; }
+.bluesky-photo-card .bluesky-quote { min-width: 0; padding: .65rem; background: #f7f9fc; }
+.bluesky-photo-card .bluesky-quote p { font-size: 1rem; }
 .x-photo-card.is-dark {
   --x-muted: #a6b5c0;
   --x-divider: #36434c;

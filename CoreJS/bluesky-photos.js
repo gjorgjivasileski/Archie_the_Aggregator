@@ -116,7 +116,7 @@ function createCard(view, photos, postURL) {
   const profile = article.querySelector('.x-profile');
   profile.href = 'https://bsky.app/profile/' + encodeURIComponent(author.did);
   profile.querySelector('strong').textContent = author.displayName || author.handle;
-  profile.querySelector('span').textContent = '@' + author.handle;
+  profile.querySelector('span').textContent = '@' + author.handle + (author.labels?.some(label => label.val === 'bot') ? ' · Bot' : '');
   if (author.avatar) {
     try {
       const avatar = new Image();
@@ -132,7 +132,9 @@ function createCard(view, photos, postURL) {
   appendCaption(caption, record);
   if (!caption.textContent.trim()) caption.remove();
   else if (Array.isArray(record.langs) && typeof record.langs[0] === 'string') caption.lang = record.langs[0];
-  setPhotos(article.querySelector('.x-photos'), photos);
+  const gallery = article.querySelector('.x-photos');
+  if (photos.length) setPhotos(gallery, photos);
+  else gallery.remove();
   const date = new Date(record.createdAt);
   const time = article.querySelector('time');
   time.dateTime = date.toISOString();
@@ -167,6 +169,38 @@ function photoViews(record, embed) {
   return null;
 }
 
+// A self-declared bot is an identity badge, not a content restriction.
+// Keep every other label and any unsupported record in the official embed.
+function eligible(view, record) {
+  const author = view?.author;
+  return typeof author?.handle === 'string' && typeof record?.text === 'string' &&
+    record.$type === 'app.bsky.feed.post' && !record.reply && !view.labels?.length &&
+    !record.labels?.values?.length && (author.labels ?? []).every(label =>
+      label?.val === 'bot' && label.src === author.did &&
+      label.uri === 'at://' + author.did + '/app.bsky.actor.profile/self');
+}
+
+function quotedPost(record, embed) {
+  const ref = record?.record;
+  const quote = embed?.record;
+  const match = /^at:\/\/(did:[a-z0-9]+:[a-zA-Z0-9._:%-]+)\/app\.bsky\.feed\.post\/([a-z0-9]+)$/.exec(ref?.uri);
+  if (!match || record.$type !== 'app.bsky.embed.record' ||
+      embed?.$type !== 'app.bsky.embed.record#view' ||
+      quote?.$type !== 'app.bsky.embed.record#viewRecord' ||
+      quote.uri !== ref.uri || !ref.cid || quote.cid !== ref.cid ||
+      quote.author?.did !== match[1] || !eligible(quote, quote.value)) return null;
+
+  const embeds = quote.embeds ?? [];
+  if (!Array.isArray(embeds) || embeds.length !== (quote.value.embed ? 1 : 0)) return null;
+  const media = embeds.length ? photoViews(quote.value, embeds[0]) : [];
+  if (!media || (!media.length && !quote.value.text.trim())) return null;
+  return {
+    view: { author: quote.author, record: quote.value },
+    url: 'https://bsky.app/profile/' + encodeURIComponent(match[1]) + '/post/' + match[2],
+    media,
+  };
+}
+
 export async function loadBlueskyPhotoCard(post, did, signal) {
   signal.throwIfAborted();
   const uri = `at://${did}/app.bsky.feed.post/${post.id}`;
@@ -177,15 +211,36 @@ export async function loadBlueskyPhotoCard(post, did, signal) {
   const { posts } = await response.json();
   const view = posts?.[0];
   const record = view?.record;
-  const media = photoViews(record, view?.embed);
-  // Don't bypass labels, quotes, replies, video or external embeds; use native UI.
-  if (view?.uri !== uri || view.author?.did !== did ||
-      typeof view.author?.handle !== 'string' || typeof record?.text !== 'string' ||
-      record.$type !== 'app.bsky.feed.post' || record.reply || view.labels?.length ||
-      view.author.labels?.length || record.labels?.values?.length ||
-      !media ||
-      !media.every(item => item && typeof item.fullsize === 'string')) return null;
-  const photos = await Promise.all(media.map((photo, index) => buildPhoto(photo, index, post.url, signal)));
+  if (view?.uri !== uri || view.author?.did !== did || !eligible(view, record)) return null;
+
+  const embed = view.embed;
+  let media, quote;
+  if (record.embed?.$type === 'app.bsky.embed.recordWithMedia') {
+    if (embed?.$type !== 'app.bsky.embed.recordWithMedia#view') return null;
+    // Bluesky can omit the type on the fixed nested record wrapper.
+    quote = quotedPost(record.embed.record, { $type: 'app.bsky.embed.record#view', ...embed.record });
+    if (!quote) return null;
+    media = photoViews({ embed: record.embed.media }, embed.media);
+  } else if (record.embed?.$type === 'app.bsky.embed.record') {
+    quote = quotedPost(record.embed, embed);
+    if (!quote?.media.length) return null;
+    media = [];
+  } else {
+    media = photoViews(record, embed);
+  }
+  if (!media || [...media, ...(quote?.media ?? [])].some(item => typeof item?.fullsize !== 'string')) return null;
+
+  const build = (items, url) => Promise.all(items.map((photo, index) => buildPhoto(photo, index, url, signal)));
+  const [photos, quotedPhotos] = await Promise.all([build(media, post.url), quote && build(quote.media, quote.url)]);
   signal.throwIfAborted();
-  return createCard(view, photos, post.url);
+  const article = createCard(view, photos, post.url);
+  if (quote) {
+    // Attach after building both cards so parent selectors never rewrite quote links.
+    const nested = createCard(quote.view, quotedPhotos, quote.url);
+    nested.classList.add('bluesky-quote');
+    nested.setAttribute('aria-label', 'Quoted Bluesky post');
+    nested.querySelector('.x-discussion').remove();
+    article.querySelector('footer').before(nested);
+  }
+  return article;
 }

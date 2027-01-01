@@ -1,14 +1,14 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Archie Bluesky gallery regression fixture</title>
-<link rel="stylesheet" href="../styles.css?v=mastodon-alt-size-20261224">
+<link rel="stylesheet" href="../styles.css?v=bluesky-quotes-20270101">
 <style>
   #cards { display: grid; grid-template-columns: minmax(0, 360px); gap: 1rem; }
 </style>
 <p id="result">Running…</p>
 <div id="cards"></div>
 <script type="module">
-  import { loadBlueskyPhotoCard } from '../CoreJS/bluesky-photos.js?v=bluesky-gallery-20261224';
+  import { loadBlueskyPhotoCard } from '../CoreJS/bluesky-photos.js?v=bluesky-quotes-20270101';
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
   const did = 'did:plc:testing';
   const post = { id: '3n5gallery', url: 'https://bsky.app/profile/tester.example/post/3n5gallery' };
@@ -68,6 +68,38 @@
           getComputedStyle(strip).flexDirection === 'row', 'Gallery does not scroll horizontally');
       } else assert(!strip.classList.contains('x-photo-strip'), 'Single image should not scroll');
     }
+    // Astra's shape: a bot account with ten photos quoting a one-photo post.
+    const ref = { uri: 'at://' + did + '/app.bsky.feed.post/quoted', cid: 'quotedcid' };
+    const author = { ...base.author, labels: [{ val: 'bot', src: did, uri: 'at://' + did + '/app.bsky.actor.profile/self' }] };
+    const outer = gallery(10), inner = legacy(1);
+    const quoted = { ...ref, $type: 'app.bsky.embed.record#viewRecord', author,
+      value: { ...inner.record, text: 'Quoted caption' }, embeds: [inner.embed] };
+    const raw = { $type: 'app.bsky.embed.record', record: ref };
+    const rendered = { $type: 'app.bsky.embed.record#view', record: quoted };
+    view = { ...base, author, record: { ...base.record, text: '', embed: {
+      $type: 'app.bsky.embed.recordWithMedia', record: raw, media: outer.record.embed } },
+      embed: { $type: 'app.bsky.embed.recordWithMedia#view', record: { record: quoted }, media: outer.embed } };
+    const combined = await load();
+    document.querySelector('#cards').append(combined);
+    const main = combined.querySelector(':scope > .x-photo-strip');
+    const nested = combined.querySelector('.bluesky-quote');
+    assert(main.children.length === 10 && main.scrollWidth > main.clientWidth, 'Missing outer carousel');
+    assert(nested.querySelector('p').textContent === 'Quoted caption' &&
+      nested.querySelector('.x-photos a').href.endsWith('/post/quoted') &&
+      combined.querySelector(':scope > footer .x-date').href === post.url, 'Quote links or caption lost');
+    quoted.labels = [{ val: '!hide' }];
+    assert(await load() === null, 'Restricted quote must stay native');
+    quoted.labels = [];
+    quoted.$type = 'app.bsky.embed.record#viewBlocked';
+    assert(await load() === null, 'Blocked quote must stay native');
+    quoted.$type = 'app.bsky.embed.record#viewRecord';
+    const many = legacy(4);
+    quoted.value = many.record;
+    quoted.embeds = [many.embed];
+    view = { ...base, record: { ...base.record, embed: raw }, embed: rendered };
+    assert((await load()).querySelectorAll('.bluesky-quote .x-photo-strip img').length === 4,
+      'Images inside a quote should also scroll');
+
     view = gallery(10); view.embed.items[3].$type = 'app.bsky.embed.gallery#viewVideo';
     assert(await load() === null, 'Mixed gallery must retain native embed');
     view = gallery(10); view.record.embed.items[3].$type = 'app.bsky.embed.gallery#video';
