@@ -74,6 +74,15 @@
     },
     {
       "SN": "Mastodon",
+      "postURL": "https://mastodon.gamedev.place/@eniko/117888156082534604",
+      "category": "Satire",
+      "Date": "2027-01-01T19:08:26.630Z",
+      "Content": [
+        "Text"
+      ]
+    },
+    {
+      "SN": "Mastodon",
       "postURL": "https://mastodon.archive.org/@internetarchive/117888144560974738",
       "category": "Art",
       "Date": "2027-01-01T19:05:30.825Z",
